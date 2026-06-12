@@ -4,6 +4,9 @@ import br.com.oficina48.domain.enums.StatusOrdemServico;
 import br.com.oficina48.domain.model.OrdemServico;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
 import br.com.oficina48.infrastructure.messaging.event.DiagnosticoSolicitadoEvent;
+import br.com.oficina48.infrastructure.messaging.event.InsumoEvent;
+import br.com.oficina48.infrastructure.messaging.event.PecaEvent;
+import br.com.oficina48.infrastructure.messaging.event.ServicoEvent;
 import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -43,7 +46,34 @@ public class IniciarDiagnosticoOrdemServicoUseCase {
 
         sqsProducer.enviarDiagnosticoSolicitado(
                 new DiagnosticoSolicitadoEvent(
-                        os.getId()
+                        os.getId(),
+                        os.getVeiculo().getId(),
+                        os.getVeiculo().getPlaca(),
+                        os.getVeiculo().getModelo(),
+
+                        os.getItensServico().stream()
+                                .map(item -> new ServicoEvent(
+                                        item.getServico().getId(),
+                                        item.getServico().getDescricao(),
+                                        item.getQuantidade()
+                                ))
+                                .toList(),
+
+                        os.getItensPeca().stream()
+                                .map(item -> new PecaEvent(
+                                        item.getPeca().getId(),
+                                        item.getPeca().getNome(),
+                                        item.getQuantidade()
+                                ))
+                                .toList(),
+
+                        os.getItensInsumo().stream()
+                                .map(item -> new InsumoEvent(
+                                        item.getInsumo().getId(),
+                                        item.getInsumo().getNome(),
+                                        item.getQuantidade()
+                                ))
+                                .toList()
                 )
         );
 
