@@ -1,0 +1,2020 @@
+{
+	"info": {
+		"_postman_id": "9f5ffd9b-df7b-43de-930a-d3a01f0675c2",
+		"name": "Oficina",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "34398428"
+	},
+	"item": [
+		{
+			"name": "Usuário",
+			"item": [
+				{
+					"name": "Cadastro",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nome\": \"Teste OS\",\n    \"email\": \"TesteOS@teste.com\",\n    \"senha\": \"123456\",\n    \"perfis\": [2]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/usuarios/criar",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"usuarios",
+								"criar"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Todos",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseURL}}/api/usuarios",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"usuarios"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nome\": \"Teste Edicao\",\r\n    \"email\": \"Teste@teste.com\",\r\n    \"senha\": \"123456\",\r\n    \"perfis\": [2]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/usuarios/7",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"usuarios",
+								"7"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BaseURL}}/api/usuarios/7",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"usuarios",
+								"7"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@oficina48.com\",\n    \"senha\": \"123456\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/auth/login",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Veículo",
+			"item": [
+				{
+					"name": "Cadastro",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"marca\": \"Honda\",\n    \"modelo\": \"Civic\",\n    \"ano\": 2021,\n    \"placa\": \"XYZ5660\",\n    \"cor\": \"PRETO\",\n    \"combustivel\": \"GASOLINA\",\n    \"quilometragem\": 22000,\n    \"renavam\": \"98765432100\",\n    \"clienteId\": 3\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/veiculos",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"veiculos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Todos",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2Nzk4NSwiZXhwIjoxNzY1OTcxNTg1fQ.NjO0-hKXOnDqMfcskShGGPYK_3bihu8LLDT4KvEI8vw",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+							}
+						],
+						"url": {
+							"raw": "{{BaseURL}}/api/veiculos",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"veiculos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Por Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseURL}}/api/veiculos/1",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"veiculos",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Por Id Cliente",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+							}
+						],
+						"url": {
+							"raw": "{{BaseURL}}/api/veiculos/cliente/3",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"veiculos",
+								"cliente",
+								"3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"ano\": 1999,\r\n    \"clienteId\": 3,\r\n    \"combustivel\": \"FLEX\",\r\n    \"cor\": \"AZUL\",\r\n    \"marca\": \"Toyota\",\r\n    \"modelo\": \"Corolla\",\r\n    \"placa\": \"ABC1234\",\r\n    \"quilometragem\": 35000,\r\n    \"renavam\": \"12345678901\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/veiculos/9",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"veiculos",
+								"9"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BaseURL}}/api/veiculos/9",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"veiculos",
+								"9"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Serviço",
+			"item": [
+				{
+					"name": "Cadastro",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Revisão Completa\",\n  \"descricao\": \"Revisão Completa das rodas do veículo\",\n  \"precoBase\": 200.00\n}\n"
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/servicos/criar",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"servicos",
+								"criar"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Todos",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+							}
+						],
+						"url": {
+							"raw": "{{BaseURL}}/api/servicos",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"servicos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"nome\": \"Revisão Completa 3\",\r\n  \"descricao\": \"Revisão Completa das rodas do veículo 3\",\r\n  \"precoBase\": 200.00\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/servicos/6",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"servicos",
+								"6"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BaseURL}}/api/servicos/6",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"servicos",
+								"6"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Peça",
+			"item": [
+				{
+					"name": "Cadastro",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Filtro de Óleo 6\",\n  \"codigoFabricante\": \"FRAM-PH3387A\",\n  \"preco\": 39.50,\n  \"quantidadeEstoque\": 10\n}\n"
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/pecas",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"pecas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Todos",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+							}
+						],
+						"url": {
+							"raw": "{{BaseURL}}/api/pecas",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"pecas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Por Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+							}
+						],
+						"url": {
+							"raw": "{{BaseURL}}/api/pecas/1",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"pecas",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"codigoFabricante\": \"BOSCH-BF1234\",\r\n    \"id\": 1,\r\n    \"nome\": \"Filtro\",\r\n    \"preco\": 189.90,\r\n    \"quantidadeEstoque\": 10\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/pecas/1",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"pecas",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"codigoFabricante\": \"BOSCH-BF1234\",\r\n    \"id\": 1,\r\n    \"nome\": \"Pastilha de Freio Dianteira\",\r\n    \"preco\": 189.90\r\n}"
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/pecas/13",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"pecas",
+								"13"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Insumo",
+			"item": [
+				{
+					"name": "Cadastro",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Fluido de Freio DOT 5\",\n  \"unidade\": \"ML\",\n  \"precoUnitario\": 0.18,\n  \"quantidadeEstoque\": 10\n}\n"
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/insumos",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"insumos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Todos",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+							}
+						],
+						"url": {
+							"raw": "{{BaseURL}}/api/insumos",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"insumos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Por Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+							}
+						],
+						"url": {
+							"raw": "{{BaseURL}}/api/insumos/1",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"insumos",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"nome\": \"Fluido de Freio\",\r\n  \"unidade\": \"ML\",\r\n  \"precoUnitario\": 0.18\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/insumos/1",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"insumos",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BaseURL}}/api/insumos/9",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"insumos",
+								"9"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Cliente",
+			"item": [
+				{
+					"name": "Cadastro",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"TESTE CPF INVALIDO\",\n  \"documento\": \"48668817809\",\n  \"telefone\": \"11999998888\",\n  \"usuarioId\": 1\n}\n"
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/clientes",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"clientes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Todos",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2Nzk4NSwiZXhwIjoxNzY1OTcxNTg1fQ.NjO0-hKXOnDqMfcskShGGPYK_3bihu8LLDT4KvEI8vw",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+							}
+						],
+						"url": {
+							"raw": "{{BaseURL}}/api/clientes",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"clientes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Por Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseURL}}/api/clientes/5",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"clientes",
+								"5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar Por Documento",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseURL}}/api/clientes/documento/48668817809",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"clientes",
+								"documento",
+								"48668817809"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"nome\": \"João da Silva 2\",\r\n  \"documento\": \"10623333066\",\r\n  \"telefone\": \"11999998888\",\r\n  \"usuarioId\": 2\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/clientes/1",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"clientes",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BaseURL}}/api/clientes/6",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"clientes",
+								"6"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "OrdemServico",
+			"item": [
+				{
+					"name": "Status",
+					"item": [
+						{
+							"name": "Iniciar Diagnóstico",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{JwtToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+										"disabled": true
+									},
+									{
+										"key": "Cookie",
+										"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+									}
+								],
+								"url": {
+									"raw": "{{BaseURL}}/api/ordens-servico/5/iniciar-diagnostico",
+									"host": [
+										"{{BaseURL}}"
+									],
+									"path": [
+										"api",
+										"ordens-servico",
+										"5",
+										"iniciar-diagnostico"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Consultar Status",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{JwtToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+										"disabled": true
+									},
+									{
+										"key": "Cookie",
+										"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+									}
+								],
+								"url": {
+									"raw": "{{BaseURL}}/api/ordens-servico/3/consultar-status",
+									"host": [
+										"{{BaseURL}}"
+									],
+									"path": [
+										"api",
+										"ordens-servico",
+										"3",
+										"consultar-status"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Aguardar Aprovação",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{JwtToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{BaseURL}}/api/ordens-servico/5/aguardar-aprovacao",
+									"host": [
+										"{{BaseURL}}"
+									],
+									"path": [
+										"api",
+										"ordens-servico",
+										"5",
+										"aguardar-aprovacao"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Aprovar Orçamento",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{JwtToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+										"disabled": true
+									},
+									{
+										"key": "Cookie",
+										"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+									}
+								],
+								"url": {
+									"raw": "{{BaseURL}}/api/ordens-servico/5/aprovar-orcamento",
+									"host": [
+										"{{BaseURL}}"
+									],
+									"path": [
+										"api",
+										"ordens-servico",
+										"5",
+										"aprovar-orcamento"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Recusar Orçamento",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{JwtToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+										"disabled": true
+									},
+									{
+										"key": "Cookie",
+										"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+									}
+								],
+								"url": {
+									"raw": "{{BaseURL}}/api/ordens-servico/5/recusar-orcamento",
+									"host": [
+										"{{BaseURL}}"
+									],
+									"path": [
+										"api",
+										"ordens-servico",
+										"5",
+										"recusar-orcamento"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Finalizar",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{JwtToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{BaseURL}}/api/ordens-servico/6/finalizar",
+									"host": [
+										"{{BaseURL}}"
+									],
+									"path": [
+										"api",
+										"ordens-servico",
+										"6",
+										"finalizar"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Entregar",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{JwtToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{BaseURL}}/api/ordens-servico/5/entregar",
+									"host": [
+										"{{BaseURL}}"
+									],
+									"path": [
+										"api",
+										"ordens-servico",
+										"5",
+										"entregar"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Avançar Status (Sequencial)",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{JwtToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{BaseURL}}/api/ordens-servico/5/avancar-status",
+									"host": [
+										"{{BaseURL}}"
+									],
+									"path": [
+										"api",
+										"ordens-servico",
+										"5",
+										"avancar-status"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Cliente",
+					"item": [
+						{
+							"name": "Consulta de OS pelo Cliente",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{JwtTokenCliente}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+										"disabled": true
+									},
+									{
+										"key": "Cookie",
+										"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+									}
+								],
+								"url": {
+									"raw": "{{BaseURL}}/api/ordens-servico/2/cliente",
+									"host": [
+										"{{BaseURL}}"
+									],
+									"path": [
+										"api",
+										"ordens-servico",
+										"2",
+										"cliente"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Todos do Cliente",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{JwtTokenCliente}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2Nzk4NSwiZXhwIjoxNzY1OTcxNTg1fQ.NjO0-hKXOnDqMfcskShGGPYK_3bihu8LLDT4KvEI8vw",
+										"disabled": true
+									},
+									{
+										"key": "Cookie",
+										"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+									}
+								],
+								"url": {
+									"raw": "{{BaseURL}}/api/ordens-servico/cliente",
+									"host": [
+										"{{BaseURL}}"
+									],
+									"path": [
+										"api",
+										"ordens-servico",
+										"cliente"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Cadastro",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"veiculoId\": 3,\n  \"servicos\": [\n    { \"id\": 1, \"quantidade\": 1 }\n  ],\n  \"pecas\": [\n    { \"id\": 1, \"quantidade\": 1 }\n  ],\n  \"insumos\": [\n    { \"id\": 1, \"quantidade\": 2 }\n  ],\n  \"observacoes\": \"Trocar óleo e filtros\"\n}\n"
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/ordens-servico",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"ordens-servico"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Adicionar Item",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"tipo\": \"INSUMO\",\n  \"itens\": [\n    {\n      \"id\": 2,\n      \"quantidade\": 2\n    }\n  ]\n}\n"
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/ordens-servico/5/itens",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"ordens-servico",
+								"5",
+								"itens"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Enviar Orçamento Cliente",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+							}
+						],
+						"url": {
+							"raw": "{{BaseURL}}/api/ordens-servico/1/orcamento/arquivo",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"ordens-servico",
+								"1",
+								"orcamento",
+								"arquivo"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Todos",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+							}
+						],
+						"url": {
+							"raw": "{{BaseURL}}/api/ordens-servico",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"ordens-servico"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Ativas Ordenadas",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+							}
+						],
+						"url": {
+							"raw": "{{BaseURL}}/api/ordens-servico/ativas-ordenadas",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"ordens-servico",
+								"ativas-ordenadas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Por Id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseURL}}/api/ordens-servico/5",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"ordens-servico",
+								"5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"veiculoId\": 2,\n  \"observacoes\": \"TESTE\",\n\n  \"servicos\": [\n    {\n      \"id\": 4,\n      \"quantidade\": 3\n    }\n  ],\n\n  \"pecas\": [\n    {\n      \"id\": 3,\n      \"quantidade\": 3\n    }\n  ],\n\n  \"insumos\": [\n    {\n      \"id\": 3,\n      \"quantidade\": 3.0\n    }\n  ]\n}\n"
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/ordens-servico/5",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"ordens-servico",
+								"5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnYWJyaWVsQHRlc3RlLmNvbSIsImlhdCI6MTc2NTk2ODQzNCwiZXhwIjoxNzY1OTcyMDM0fQ.O1oTclTpfgRFsXIg8ZjHTFihDv81UBS9fb-_rQ07iWg",
+								"disabled": true
+							},
+							{
+								"key": "Cookie",
+								"value": "JSESSIONID=F3DC28D3BE22BE3C6EE64D73274F9EC0"
+							}
+						],
+						"url": {
+							"raw": "{{BaseURL}}/api/ordens-servico/5",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"ordens-servico",
+								"5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Monitorar tempo médio dos serviços",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JwtToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseURL}}/api/ordens-servico/servicos/tempo-medio",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"ordens-servico",
+								"servicos",
+								"tempo-medio"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "BaseURL",
+			"value": "localhost:8080"
+		},
+		{
+			"key": "JwtToken",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

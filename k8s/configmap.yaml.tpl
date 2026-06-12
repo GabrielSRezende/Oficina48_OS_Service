@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: oficina-config
+data:
+  APP_ENV: k8s
+  SPRING_PROFILES_ACTIVE: prod
+  SPRING_DATASOURCE_URL: jdbc:postgresql://${RDS_ENDPOINT}:5432/oficina48_db
+  SPRING_DATASOURCE_USERNAME: oficina48
