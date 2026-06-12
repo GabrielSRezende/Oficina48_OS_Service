@@ -3,6 +3,8 @@ package br.com.oficina48.application.usecase.ordemservico;
 import br.com.oficina48.domain.enums.StatusOrdemServico;
 import br.com.oficina48.domain.model.OrdemServico;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
+import br.com.oficina48.infrastructure.messaging.event.DiagnosticoSolicitadoEvent;
+import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -16,10 +18,16 @@ public class IniciarDiagnosticoOrdemServicoUseCase {
 
     private final BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase;
     private final OrdemServicoRepository repository;
+    private final SqsProducer sqsProducer;
 
-    public IniciarDiagnosticoOrdemServicoUseCase(OrdemServicoRepository repository, BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase) {
+    public IniciarDiagnosticoOrdemServicoUseCase(
+            OrdemServicoRepository repository,
+            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
+            SqsProducer sqsProducer) {
+
         this.repository = repository;
         this.buscarOrdemServicoPorIdUseCase = buscarOrdemServicoPorIdUseCase;
+        this.sqsProducer = sqsProducer;
     }
 
     public void executar(Long id) {
@@ -32,6 +40,12 @@ public class IniciarDiagnosticoOrdemServicoUseCase {
 
         os.iniciarDiagnostico();
         repository.salvar(os);
+
+        sqsProducer.enviarDiagnosticoSolicitado(
+                new DiagnosticoSolicitadoEvent(
+                        os.getId()
+                )
+        );
 
         long duracaoMs = Duration.between(entradaNoStatus, LocalDateTime.now()).toMillis();
 

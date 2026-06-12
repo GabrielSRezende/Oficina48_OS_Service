@@ -8,6 +8,7 @@ import br.com.oficina48.application.usecase.servico.BuscarServicoPorIdUseCase;
 import br.com.oficina48.application.usecase.usuario.BuscarUsuarioPorEmailUseCase;
 import br.com.oficina48.application.usecase.veiculo.BuscarVeiculoPorIdUseCase;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
+import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -69,12 +70,6 @@ public class OrdemServicoUseCaseConfig {
             OrdemServicoRepository repository) {
         return new EditarOrdemServicoUseCase(buscarOrdemServicoPorIdUseCase, buscarVeiculoPorIdUseCase,
                 buscarServicoPorIdUseCase, buscarPecaPorIdUseCase, buscarInsumoPorIdUseCase, repository);
-    }
-
-    @Bean
-    public IniciarDiagnosticoOrdemServicoUseCase iniciarDiagnosticoOrdemServicoUseCase(
-            OrdemServicoRepository repository, BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase) {
-        return new IniciarDiagnosticoOrdemServicoUseCase(repository, buscarOrdemServicoPorIdUseCase);
     }
 
     @Bean
@@ -161,5 +156,18 @@ public class OrdemServicoUseCaseConfig {
     public ListarOrdensServicoAtivasOrdenadasUseCase listarOrdensServicoAtivasOrdenadasUseCase(
             OrdemServicoRepository repository) {
         return new ListarOrdensServicoAtivasOrdenadasUseCase(repository);
+    }
+
+    @Bean
+    public IniciarDiagnosticoOrdemServicoUseCase iniciarDiagnosticoOrdemServicoUseCase(
+            OrdemServicoRepository repository,
+            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
+            SqsProducer sqsProducer) {
+
+        return new IniciarDiagnosticoOrdemServicoUseCase(
+                repository,
+                buscarOrdemServicoPorIdUseCase,
+                sqsProducer
+        );
     }
 }
