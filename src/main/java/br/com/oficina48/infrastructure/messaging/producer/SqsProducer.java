@@ -1,6 +1,7 @@
 package br.com.oficina48.infrastructure.messaging.producer;
 
 import br.com.oficina48.infrastructure.messaging.event.DiagnosticoSolicitadoEvent;
+import br.com.oficina48.infrastructure.messaging.event.OrcamentoSolicitadoEvent;
 import io.awspring.cloud.sqs.operations.SqsTemplate;
 
 public class SqsProducer {
@@ -16,6 +17,15 @@ public class SqsProducer {
 
         sqsTemplate.send(
                 "diagnostico-solicitado",
+                evento
+        );
+    }
+
+    public void enviarOrcamentoSolicitado(
+            OrcamentoSolicitadoEvent evento) {
+
+        sqsTemplate.send(
+                "orcamento-solicitado",
                 evento
         );
     }

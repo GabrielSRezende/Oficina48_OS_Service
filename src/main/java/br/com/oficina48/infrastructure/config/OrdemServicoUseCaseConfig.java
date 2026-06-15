@@ -170,4 +170,17 @@ public class OrdemServicoUseCaseConfig {
                 sqsProducer
         );
     }
+
+    @Bean
+    public FinalizarDiagnosticoOrdemServicoUseCase finalizarDiagnosticoOrdemServicoUseCase(
+            OrdemServicoRepository repository,
+            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
+            SqsProducer sqsProducer) {
+
+        return new FinalizarDiagnosticoOrdemServicoUseCase(
+                repository,
+                buscarOrdemServicoPorIdUseCase,
+                sqsProducer
+        );
+    }
 }
