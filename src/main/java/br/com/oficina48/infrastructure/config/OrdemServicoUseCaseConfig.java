@@ -141,9 +141,16 @@ public class OrdemServicoUseCaseConfig {
     }
 
     @Bean
-    public AprovarOrcamentoOdemServicoUseCase aprovarOrcamentoOdemServicoUseCase(OrdemServicoRepository repository,
-            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase) {
-        return new AprovarOrcamentoOdemServicoUseCase(repository, buscarOrdemServicoPorIdUseCase);
+    public AprovarOrcamentoOdemServicoUseCase aprovarOrcamentoOdemServicoUseCase(
+            OrdemServicoRepository repository,
+            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
+            SqsProducer sqsProducer) {
+
+        return new AprovarOrcamentoOdemServicoUseCase(
+                repository,
+                buscarOrdemServicoPorIdUseCase,
+                sqsProducer
+        );
     }
 
     @Bean
