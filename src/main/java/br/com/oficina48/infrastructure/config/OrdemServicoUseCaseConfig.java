@@ -190,4 +190,15 @@ public class OrdemServicoUseCaseConfig {
                 sqsProducer
         );
     }
+
+    @Bean
+    public CancelarOrdemServicoUseCase cancelarOrdemServicoUseCase(
+            OrdemServicoRepository repository,
+            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase) {
+
+        return new CancelarOrdemServicoUseCase(
+                repository,
+                buscarOrdemServicoPorIdUseCase
+        );
+    }
 }
