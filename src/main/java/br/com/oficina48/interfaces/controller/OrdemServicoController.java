@@ -24,7 +24,6 @@ public class OrdemServicoController {
     private final EditarOrdemServicoUseCase editarOrdemServicoUseCase;
     private final IniciarDiagnosticoOrdemServicoUseCase iniciarDiagnosticoOrdemServicoUseCase;
     private final AguardarAprovacaoOrdemServicoUseCase aguardarAprovacaoOrdemServicoUseCase;
-    private final IniciarExecucaoOrdemServicoUseCase iniciarExecucaoOrdemServicoUseCase;
     private final FinalizarOrdemServicoUseCase finalizarOrdemServicoUseCase;
     private final EntregarOrdemServicoUseCase entregarOrdemServicoUseCase;
     private final AvancarStatusOrdemServicoUseCase avancarStatusOrdemServicoUseCase;
@@ -45,7 +44,6 @@ public class OrdemServicoController {
             EditarOrdemServicoUseCase editarOrdemServicoUseCase,
             IniciarDiagnosticoOrdemServicoUseCase iniciarDiagnosticoOrdemServicoUseCase,
             AguardarAprovacaoOrdemServicoUseCase aguardarAprovacaoOrdemServicoUseCase,
-            IniciarExecucaoOrdemServicoUseCase iniciarExecucaoOrdemServicoUseCase,
             FinalizarOrdemServicoUseCase finalizarOrdemServicoUseCase,
             EntregarOrdemServicoUseCase entregarOrdemServicoUseCase,
             AvancarStatusOrdemServicoUseCase avancarStatusOrdemServicoUseCase,
@@ -66,7 +64,6 @@ public class OrdemServicoController {
         this.editarOrdemServicoUseCase = editarOrdemServicoUseCase;
         this.iniciarDiagnosticoOrdemServicoUseCase = iniciarDiagnosticoOrdemServicoUseCase;
         this.aguardarAprovacaoOrdemServicoUseCase = aguardarAprovacaoOrdemServicoUseCase;
-        this.iniciarExecucaoOrdemServicoUseCase = iniciarExecucaoOrdemServicoUseCase;
         this.finalizarOrdemServicoUseCase = finalizarOrdemServicoUseCase;
         this.entregarOrdemServicoUseCase = entregarOrdemServicoUseCase;
         this.avancarStatusOrdemServicoUseCase = avancarStatusOrdemServicoUseCase;
@@ -149,12 +146,6 @@ public class OrdemServicoController {
     @PostMapping("/{id}/aprovar")
     public ResponseEntity<Void> aprovar(@PathVariable("id") Long id) {
         aprovarOrcamentoOdemServicoUseCase.executar(id);
-        return ResponseEntity.noContent().build();
-    }
-
-    @PostMapping("/{id}/iniciar-execucao")
-    public ResponseEntity<Void> iniciarExecucao(@PathVariable("id") Long id) {
-        iniciarExecucaoOrdemServicoUseCase.executar(id);
         return ResponseEntity.noContent().build();
     }
 

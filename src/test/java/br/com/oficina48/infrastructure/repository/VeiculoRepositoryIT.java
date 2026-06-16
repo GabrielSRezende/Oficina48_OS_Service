@@ -8,6 +8,7 @@ import br.com.oficina48.domain.model.Veiculo;
 import br.com.oficina48.domain.repository.ClienteRepository;
 import br.com.oficina48.domain.repository.UsuarioRepository;
 import br.com.oficina48.domain.repository.VeiculoRepository;
+import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -15,6 +16,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
@@ -29,6 +31,9 @@ class VeiculoRepositoryIT {
 
     @Autowired
     private VeiculoRepository veiculoRepository;
+
+    @MockitoBean
+    private SqsProducer sqsProducer;
 
     @Autowired
     private ClienteRepository clienteRepository;

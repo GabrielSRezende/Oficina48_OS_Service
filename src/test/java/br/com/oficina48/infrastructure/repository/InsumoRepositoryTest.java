@@ -3,6 +3,7 @@ package br.com.oficina48.infrastructure.repository;
 import br.com.oficina48.domain.model.Insumo;
 import br.com.oficina48.domain.repository.InsumoRepository;
 import br.com.oficina48.infrastructure.entity.InsumoEntity;
+import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
 import br.com.oficina48.infrastructure.repository.jpa.InsumoJpaRepository;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.DisplayName;
@@ -10,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
@@ -27,6 +29,9 @@ class InsumoRepositoryTest {
 
     @Autowired
     private InsumoRepository insumoRepository;
+
+    @MockitoBean
+    private SqsProducer sqsProducer;
 
     @Autowired
     private InsumoJpaRepository jpaRepository;

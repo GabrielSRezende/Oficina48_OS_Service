@@ -6,6 +6,7 @@ import br.com.oficina48.domain.model.Usuario;
 import br.com.oficina48.domain.repository.ClienteRepository;
 import br.com.oficina48.domain.repository.PerfilRepository;
 import br.com.oficina48.domain.repository.UsuarioRepository;
+import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -18,6 +19,7 @@ import org.springframework.http.MediaType;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.result.MockMvcResultHandlers;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
@@ -36,6 +38,9 @@ class ClienteControllerIT {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @MockitoBean
+    private SqsProducer sqsProducer;
 
     @Autowired
     private ClienteRepository clienteRepository;
