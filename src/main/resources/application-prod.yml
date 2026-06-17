@@ -25,7 +25,7 @@ logging:
 
 security:
   jwt:
-    secret: ${JWT_SECRET}
+
 
 management:
   endpoints:

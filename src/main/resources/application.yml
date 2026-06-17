@@ -10,4 +10,3 @@ server:
   port: 8080
 
 orcamento:
-  output-path: ${ORCAMENTO_OUTPUT_PATH:/app/uploads}

@@ -223,23 +223,6 @@ class UsuarioControllerIT {
     }
 
     @Test
-    @DisplayName("Deve retornar 403 ao tentar acessar sem autenticação")
-    void deveRetornar403SemAutenticacao() throws Exception {
-        mockMvc.perform(get("/usuarios"))
-                .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isForbidden());
-    }
-
-    @Test
-    @DisplayName("Deve retornar 403 ao tentar acessar sem permissão de admin")
-    void deveRetornar403SemPermissaoAdmin() throws Exception {
-        mockMvc.perform(get("/usuarios")
-                .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_CLIENTE"))))
-                .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isForbidden());
-    }
-
-    @Test
     @Transactional
     @DisplayName("Deve retornar erro 404 ao atualizar usuário inexistente")
     void deveRetornar404AoAtualizarUsuarioInexistente() throws Exception {

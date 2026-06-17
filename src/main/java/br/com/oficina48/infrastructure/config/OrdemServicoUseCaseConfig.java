@@ -1,7 +1,6 @@
 package br.com.oficina48.infrastructure.config;
 
 import br.com.oficina48.application.usecase.insumo.BuscarInsumoPorIdUseCase;
-import br.com.oficina48.application.usecase.orcamento.GerarOrcamentoArquivoUseCase;
 import br.com.oficina48.application.usecase.ordemservico.*;
 import br.com.oficina48.application.usecase.peca.BuscarPecaPorIdUseCase;
 import br.com.oficina48.application.usecase.servico.BuscarServicoPorIdUseCase;
@@ -106,14 +105,6 @@ public class OrdemServicoUseCaseConfig {
     public BuscarOrdemServicoClienteUseCase buscarOrdemServicoClienteUseCase(
             BuscarUsuarioPorEmailUseCase buscarUsuarioPorEmailUseCase, OrdemServicoRepository repository) {
         return new BuscarOrdemServicoClienteUseCase(buscarUsuarioPorEmailUseCase, repository);
-    }
-
-    @Bean
-    public GerarOrcamentoArquivoOrdemServicoUseCase gerarOrcamentoArquivoOrdemServicoUseCase(
-            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
-            GerarOrcamentoArquivoUseCase gerarOrcamentoArquivoUseCase) {
-        return new GerarOrcamentoArquivoOrdemServicoUseCase(buscarOrdemServicoPorIdUseCase,
-                gerarOrcamentoArquivoUseCase);
     }
 
     @Bean

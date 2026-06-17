@@ -32,7 +32,6 @@ spring:
 
 security:
   jwt:
-    secret: "NDc2NjM5YTFlZjI1NzNmZWE0MjFhNjhkYWY2NGZmYzgK"
+
 
 orcamento:
-  output-path: "build/test-orcamentos"
