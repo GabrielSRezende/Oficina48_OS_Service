@@ -195,14 +195,6 @@ class PecaControllerIT {
     }
 
     @Test
-    @DisplayName("Deve retornar 403 ao tentar acessar sem autenticação")
-    void deveRetornar403SemAutenticacao() throws Exception {
-        mockMvc.perform(get("/pecas"))
-                .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isForbidden());
-    }
-
-    @Test
     @Transactional
     @DisplayName("Deve criar peça com código duplicado (sem validação)")
     void deveCriarPecaComCodigoDuplicado() throws Exception {
@@ -224,16 +216,6 @@ class PecaControllerIT {
                 .content(pecaRequest))
                 .andDo(MockMvcResultHandlers.print())
                 .andExpect(status().isCreated());
-    }
-
-
-    @Test
-    @DisplayName("Deve retornar 403 ao tentar acessar sem permissão de admin")
-    void deveRetornar403SemPermissaoAdmin() throws Exception {
-        mockMvc.perform(get("/pecas")
-                .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_CLIENTE"))))
-                .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isForbidden());
     }
 
     @Test

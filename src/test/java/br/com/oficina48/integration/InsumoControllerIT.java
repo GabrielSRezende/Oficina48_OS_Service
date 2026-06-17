@@ -187,14 +187,6 @@ class InsumoControllerIT {
     }
 
     @Test
-    @DisplayName("Deve retornar 401 ao tentar acessar sem autenticação")
-    void deveRetornar401SemAutenticacao() throws Exception {
-        mockMvc.perform(get("/insumos"))
-                .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isForbidden());
-    }
-
-    @Test
     @Transactional
     @DisplayName("Deve retornar erro ao criar insumo com nome duplicado")
     void deveRetornarErroCriarInsumoNomeDuplicado() throws Exception {

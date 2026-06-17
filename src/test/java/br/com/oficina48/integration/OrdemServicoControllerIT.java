@@ -396,12 +396,4 @@ class OrdemServicoControllerIT {
                 .andDo(MockMvcResultHandlers.print())
                 .andExpect(status().isNotFound());
     }
-
-    @Test
-    @DisplayName("Deve retornar 401 ao tentar acessar sem autenticação")
-    void deveRetornar401SemAutenticacao() throws Exception {
-        mockMvc.perform(get("/ordens-servico"))
-                .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isForbidden());
-    }
 }

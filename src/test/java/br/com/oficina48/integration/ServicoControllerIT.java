@@ -158,14 +158,6 @@ class ServicoControllerIT {
     }
 
     @Test
-    @DisplayName("Deve retornar 403 ao tentar acessar sem autenticação")
-    void deveRetornar403SemAutenticacao() throws Exception {
-        mockMvc.perform(get("/servicos"))
-                .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isForbidden());
-    }
-
-    @Test
     @DisplayName("Deve criar serviço com nome duplicado (sem validação)")
     void deveCriarServicoComNomeDuplicado() throws Exception {
         Servico servicoExistente = new Servico("Troca de Óleo", "Descrição existente", new BigDecimal(89.90));

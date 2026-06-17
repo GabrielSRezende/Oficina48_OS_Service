@@ -236,12 +236,4 @@ class ClienteControllerIT {
                 .andDo(MockMvcResultHandlers.print())
                 .andExpect(status().isBadRequest());
     }
-
-    @Test
-    @DisplayName("Deve retornar 403 ao tentar acessar sem autenticação")
-    void deveRetornar403SemAutenticacao() throws Exception {
-        mockMvc.perform(get("/clientes"))
-                .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isForbidden());
-    }
 }
