@@ -2,6 +2,7 @@ package br.com.oficina48.integration;
 
 import br.com.oficina48.domain.model.Usuario;
 import br.com.oficina48.domain.repository.UsuarioRepository;
+import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -13,6 +14,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.result.MockMvcResultHandlers;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,6 +30,9 @@ class AuthControllerIT {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @MockitoBean
+    private SqsProducer sqsProducer;
 
     @Autowired
     private UsuarioRepository usuarioRepository;

@@ -235,4 +235,15 @@ public class OrdemServico {
         }
         status = StatusOrdemServico.RECEBIDA;
     }
+
+    public void cancelar() {
+
+        if (status != StatusOrdemServico.AGUARDANDO_APROVACAO) {
+            throw new BusinessException(
+                    "Só pode cancelar uma OS aguardando aprovação");
+        }
+
+        status = StatusOrdemServico.CANCELADA;
+        this.dataUltimaAlteracao = LocalDateTime.now();
+    }
 }

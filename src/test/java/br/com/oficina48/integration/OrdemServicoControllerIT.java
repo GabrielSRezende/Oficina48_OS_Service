@@ -7,6 +7,7 @@ import br.com.oficina48.domain.enums.Cor;
 import br.com.oficina48.domain.enums.StatusOrdemServico;
 import br.com.oficina48.domain.model.*;
 import br.com.oficina48.domain.repository.*;
+import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -19,6 +20,7 @@ import org.springframework.http.MediaType;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.result.MockMvcResultHandlers;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
@@ -41,6 +43,9 @@ class OrdemServicoControllerIT {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @MockitoBean
+    private SqsProducer sqsProducer;
 
     @Autowired
     private VeiculoRepository veiculoRepository;
@@ -250,38 +255,6 @@ class OrdemServicoControllerIT {
         ordemServico = ordemServicoRepository.salvar(ordemServico);
 
         mockMvc.perform(post("/ordens-servico/%s/aguardar-aprovacao".formatted(ordemServico.getId()))
-                .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
-                .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isNoContent());
-    }
-
-    @Test
-    @Transactional
-    @DisplayName("Deve iniciar execução de uma ordem de serviço")
-    void deveIniciarExecucaoOrdemServico() throws Exception {
-        Usuario usuario = new Usuario("Nome Teste", "emailTeste@email.com", "SenhaTeste123");
-        usuario = this.usuarioRepository.salvar(usuario);
-
-        Cliente cliente = new Cliente("João da Silva", "70488722500", "11999999999");
-        cliente.setUsuario(usuario);
-        cliente = this.clienteRepository.salvar(cliente);
-
-        Veiculo veiculo = new Veiculo("Ford", "Fiesta", 2015, "BRA2E19", Cor.AZUL, Combustivel.FLEX, 20000, "12345678901", cliente);
-        veiculo = this.veiculoRepository.salvar(veiculo);
-
-        Servico servico = new Servico("Serviço 1", "Descrição Serviço 1", new BigDecimal(15.99));
-        servico = this.servicoRepository.save(servico);
-
-        ItemServico itemServico = new ItemServico(servico, 1, new BigDecimal(10.99));
-
-        OrdemServico ordemServico = new OrdemServico();
-        ordemServico.setDataAbertura(LocalDateTime.now());
-        ordemServico.setItensServico(List.of(itemServico));
-        ordemServico.setStatus(StatusOrdemServico.AGUARDANDO_APROVACAO);
-        ordemServico.setVeiculo(veiculo);
-        ordemServico = ordemServicoRepository.salvar(ordemServico);
-
-        mockMvc.perform(post("/ordens-servico/%s/iniciar-execucao".formatted(ordemServico.getId()))
                 .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
                 .andDo(MockMvcResultHandlers.print())
                 .andExpect(status().isNoContent());

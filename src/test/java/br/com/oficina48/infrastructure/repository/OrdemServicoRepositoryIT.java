@@ -13,6 +13,7 @@ import br.com.oficina48.infrastructure.entity.ClienteEntity;
 import br.com.oficina48.infrastructure.entity.OrdemServicoEntity;
 import br.com.oficina48.infrastructure.entity.UsuarioEntity;
 import br.com.oficina48.infrastructure.entity.VeiculoEntity;
+import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.BeforeEach;
@@ -21,6 +22,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -36,6 +38,9 @@ class OrdemServicoRepositoryIT {
 
     @Autowired
     private OrdemServicoRepository ordemServicoRepository;
+
+    @MockitoBean
+    private SqsProducer sqsProducer;
 
     @Autowired
     private ServicoRepository servicoRepository;

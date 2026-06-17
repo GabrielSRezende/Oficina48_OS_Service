@@ -79,12 +79,6 @@ public class OrdemServicoUseCaseConfig {
     }
 
     @Bean
-    public IniciarExecucaoOrdemServicoUseCase iniciarExecucaoOrdemServicoUseCase(OrdemServicoRepository repository,
-            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase) {
-        return new IniciarExecucaoOrdemServicoUseCase(repository, buscarOrdemServicoPorIdUseCase);
-    }
-
-    @Bean
     public FinalizarOrdemServicoUseCase finalizarOrdemServicoUseCase(OrdemServicoRepository repository,
             BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase) {
         return new FinalizarOrdemServicoUseCase(repository, buscarOrdemServicoPorIdUseCase);
@@ -188,6 +182,17 @@ public class OrdemServicoUseCaseConfig {
                 repository,
                 buscarOrdemServicoPorIdUseCase,
                 sqsProducer
+        );
+    }
+
+    @Bean
+    public CancelarOrdemServicoUseCase cancelarOrdemServicoUseCase(
+            OrdemServicoRepository repository,
+            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase) {
+
+        return new CancelarOrdemServicoUseCase(
+                repository,
+                buscarOrdemServicoPorIdUseCase
         );
     }
 }
