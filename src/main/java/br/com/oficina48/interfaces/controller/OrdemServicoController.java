@@ -29,11 +29,9 @@ public class OrdemServicoController {
     private final AvancarStatusOrdemServicoUseCase avancarStatusOrdemServicoUseCase;
     private final BuscarTodasOSClienteOrdemServicoUseCase buscarTodasOSClienteOrdemServicoUseCase;
     private final BuscarOrdemServicoClienteUseCase buscarOrdemServicoClienteUseCase;
-    private final GerarOrcamentoArquivoOrdemServicoUseCase gerarOrcamentoArquivoOrdemServicoUseCase;
     private final DeletarOrdemServicoUseCase deletarOrdemServicoUseCase;
     private final ListarTempoMedioServicosOrdemServicoUseCase listarTempoMedioServicosOrdemServicoUseCase;
     private final ConsultarStatusOrdemServicoUseCase consultarStatusOrdemServicoUseCase;
-    private final AprovarOrcamentoOdemServicoUseCase aprovarOrcamentoOdemServicoUseCase;
     private final RecusarOrcamentoOrdemServicoUseCase recusarOrcamentoOrdemServicoUseCase;
     private final ListarOrdensServicoAtivasOrdenadasUseCase listarOrdensServicoAtivasOrdenadasUseCase;
 
@@ -49,11 +47,9 @@ public class OrdemServicoController {
             AvancarStatusOrdemServicoUseCase avancarStatusOrdemServicoUseCase,
             BuscarTodasOSClienteOrdemServicoUseCase buscarTodasOSClienteOrdemServicoUseCase,
             BuscarOrdemServicoClienteUseCase buscarOrdemServicoClienteUseCase,
-            GerarOrcamentoArquivoOrdemServicoUseCase gerarOrcamentoArquivoOrdemServicoUseCase,
             DeletarOrdemServicoUseCase deletarOrdemServicoUseCase,
             ListarTempoMedioServicosOrdemServicoUseCase listarTempoMedioServicosOrdemServicoUseCase,
             ConsultarStatusOrdemServicoUseCase consultarStatusOrdemServicoUseCase,
-            AprovarOrcamentoOdemServicoUseCase aprovarOrcamentoOdemServicoUseCase,
             RecusarOrcamentoOrdemServicoUseCase recusarOrcamentoOrdemServicoUseCase,
             ListarOrdensServicoAtivasOrdenadasUseCase listarOrdensServicoAtivasOrdenadasUseCase) {
         this.mapper = mapper;
@@ -69,11 +65,9 @@ public class OrdemServicoController {
         this.avancarStatusOrdemServicoUseCase = avancarStatusOrdemServicoUseCase;
         this.buscarTodasOSClienteOrdemServicoUseCase = buscarTodasOSClienteOrdemServicoUseCase;
         this.buscarOrdemServicoClienteUseCase = buscarOrdemServicoClienteUseCase;
-        this.gerarOrcamentoArquivoOrdemServicoUseCase = gerarOrcamentoArquivoOrdemServicoUseCase;
         this.deletarOrdemServicoUseCase = deletarOrdemServicoUseCase;
         this.listarTempoMedioServicosOrdemServicoUseCase = listarTempoMedioServicosOrdemServicoUseCase;
         this.consultarStatusOrdemServicoUseCase = consultarStatusOrdemServicoUseCase;
-        this.aprovarOrcamentoOdemServicoUseCase = aprovarOrcamentoOdemServicoUseCase;
         this.recusarOrcamentoOrdemServicoUseCase = recusarOrcamentoOrdemServicoUseCase;
         this.listarOrdensServicoAtivasOrdenadasUseCase = listarOrdensServicoAtivasOrdenadasUseCase;
     }
@@ -143,12 +137,6 @@ public class OrdemServicoController {
         return ResponseEntity.noContent().build();
     }
 
-    @PostMapping("/{id}/aprovar")
-    public ResponseEntity<Void> aprovar(@PathVariable("id") Long id) {
-        aprovarOrcamentoOdemServicoUseCase.executar(id);
-        return ResponseEntity.noContent().build();
-    }
-
     @PostMapping("/{id}/finalizar")
     public ResponseEntity<Void> finalizar(@PathVariable("id") Long id) {
         finalizarOrdemServicoUseCase.executar(id);
@@ -189,13 +177,6 @@ public class OrdemServicoController {
         return ResponseEntity.ok(mapper.toResponse(ordem));
     }
 
-    @PostMapping("/{id}/orcamento/arquivo")
-    public ResponseEntity<Void> gerarOrcamentoArquivo(
-            @PathVariable("id") Long id) {
-        gerarOrcamentoArquivoOrdemServicoUseCase.executar(id);
-        return ResponseEntity.noContent().build();
-    }
-
     @GetMapping("/servicos/tempo-medio")
     public ResponseEntity<List<ServicoTempoMedioResponse>> tempoMedioServicos() {
         List<ServicoTempoMedioResponse> listServicoTempoMedioResponse = listarTempoMedioServicosOrdemServicoUseCase
@@ -207,12 +188,6 @@ public class OrdemServicoController {
     public ResponseEntity<StatusOrdemServico> consultarStatus(@PathVariable("id") Long id) {
         StatusOrdemServico status = consultarStatusOrdemServicoUseCase.executar(id);
         return ResponseEntity.ok(status);
-    }
-
-    @PostMapping("/{id}/aprovar-orcamento")
-    public ResponseEntity<Void> aprovarOrcamento(@PathVariable Long id) {
-        aprovarOrcamentoOdemServicoUseCase.executar(id);
-        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/{id}/recusar-orcamento")
