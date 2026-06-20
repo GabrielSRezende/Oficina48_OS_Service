@@ -175,7 +175,7 @@ class PecaControllerIT {
 
     @Test
     @Transactional
-    @DisplayName("Deve criar peça com dados inválidos (sem validação)")
+    @DisplayName("Deve retornar erro ao criar peça com dados inválidos")
     void deveCriarPecaComDadosInvalidos() throws Exception {
         String pecaRequest = """
             {
@@ -191,12 +191,12 @@ class PecaControllerIT {
                 .contentType(APPLICATION_JSON)
                 .content(pecaRequest))
                 .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isCreated());
+                .andExpect(status().isBadRequest());
     }
 
     @Test
     @Transactional
-    @DisplayName("Deve criar peça com código duplicado (sem validação)")
+    @DisplayName("Deve retornar conflito ao criar peça com código duplicado")
     void deveCriarPecaComCodigoDuplicado() throws Exception {
         Peca pecaExistente = new Peca("Filtro de Óleo", "FO-001", new BigDecimal("25.90"), 50);
         pecaRepository.salvar(pecaExistente);
@@ -215,7 +215,7 @@ class PecaControllerIT {
                 .contentType(APPLICATION_JSON)
                 .content(pecaRequest))
                 .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isCreated());
+                .andExpect(status().isConflict());
     }
 
     @Test
@@ -251,7 +251,7 @@ class PecaControllerIT {
 
     @Test
     @Transactional
-    @DisplayName("Deve criar peça com nome vazio (sem validação)")
+    @DisplayName("Deve retornar erro ao criar peça com nome vazio")
     void deveCriarPecaComNomeVazio() throws Exception {
         String pecaRequest = """
             {
@@ -267,12 +267,12 @@ class PecaControllerIT {
                 .contentType(APPLICATION_JSON)
                 .content(pecaRequest))
                 .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isCreated());
+                .andExpect(status().isBadRequest());
     }
 
     @Test
     @Transactional
-    @DisplayName("Deve criar peça com preço negativo (sem validação)")
+    @DisplayName("Deve retornar erro ao criar peça com preço negativo")
     void deveCriarPecaComPrecoNegativo() throws Exception {
         String pecaRequest = """
             {
@@ -288,12 +288,12 @@ class PecaControllerIT {
                 .contentType(APPLICATION_JSON)
                 .content(pecaRequest))
                 .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isCreated());
+                .andExpect(status().isBadRequest());
     }
 
     @Test
     @Transactional
-    @DisplayName("Deve criar peça com quantidade negativa (sem validação)")
+    @DisplayName("Deve retornar erro ao criar peça com quantidade negativa")
     void deveCriarPecaComQuantidadeNegativa() throws Exception {
         String pecaRequest = """
             {
@@ -309,6 +309,6 @@ class PecaControllerIT {
                 .contentType(APPLICATION_JSON)
                 .content(pecaRequest))
                 .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isCreated());
+                .andExpect(status().isBadRequest());
     }
 }

@@ -10,6 +10,7 @@ public interface PecaRepository {
     Peca salvar(Peca peca);
     Optional<Peca> buscarPorId(Long id);
     Optional<Peca> buscarPorNome(String nome);
+    Optional<Peca> buscarPorCodigoFabricante(String codigoFabricante);
     List<Peca> listarTodos();
     void deletar(Long id);
     Boolean existe(Peca peca);

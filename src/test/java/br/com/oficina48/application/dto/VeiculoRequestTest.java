@@ -2,11 +2,23 @@ package br.com.oficina48.application.dto;
 
 import br.com.oficina48.domain.enums.Combustivel;
 import br.com.oficina48.domain.enums.Cor;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
+import jakarta.validation.ValidatorFactory;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 class VeiculoRequestTest {
+
+    private Validator validator;
+
+    @BeforeEach
+    void setup() {
+        ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
+        validator = factory.getValidator();
+    }
 
     @Test
     void devePreencherVeiculoRequest() {
@@ -22,5 +34,11 @@ class VeiculoRequestTest {
         assertThat(request.renavam()).isEqualTo("123456789");
         assertThat(request.clienteId()).isEqualTo(10L);
     }
-}
 
+    @Test
+    void deveRetornarErroQuandoCamposObrigatoriosForemInvalidos() {
+        VeiculoRequest request = new VeiculoRequest("", "", 1800, "", null, null, -1, "", null);
+
+        assertThat(validator.validate(request)).isNotEmpty();
+    }
+}

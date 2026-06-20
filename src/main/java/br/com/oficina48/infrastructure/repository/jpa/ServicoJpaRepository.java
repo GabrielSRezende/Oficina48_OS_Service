@@ -10,4 +10,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface ServicoJpaRepository extends JpaRepository<ServicoEntity, Long> {
     List<ServicoEntity> findAllByDeletedAtIsNull();
     Optional<ServicoEntity> findByIdAndDeletedAtIsNull(Long id);
+    Optional<ServicoEntity> findByNomeAndDeletedAtIsNull(String nome);
 }

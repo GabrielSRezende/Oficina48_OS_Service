@@ -3,6 +3,7 @@ package br.com.oficina48.interfaces.controller;
 import java.util.List;
 
 import br.com.oficina48.application.usecase.peca.*;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -36,12 +37,12 @@ public class PecaController {
     }
 
     @PostMapping
-    public ResponseEntity<PecaResponse> criar(@RequestBody PecaRequest request) {
+    public ResponseEntity<PecaResponse> criar(@RequestBody @Valid PecaRequest request) {
         final Peca peca = request.createModel();
         final Peca pecaSalva = criarPecaUseCase.executar(peca);
         final PecaResponse pecaResponse = PecaResponse.fromModel(pecaSalva);
         final var location = ServletUriComponentsBuilder.fromCurrentRequestUri()
-                .path("/{id]")
+                .path("/{id}")
                 .buildAndExpand(pecaResponse.id())
                 .toUri();
         return ResponseEntity.created(location).body(pecaResponse);
@@ -61,7 +62,7 @@ public class PecaController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<PecaResponse> atualizar(@PathVariable("id") Long id, @RequestBody PecaRequest request) {
+    public ResponseEntity<PecaResponse> atualizar(@PathVariable("id") Long id, @RequestBody @Valid PecaRequest request) {
         Peca peca = request.createModel();
         Peca pecaAtualizada = atualizarPecaUseCase.executar(id, peca);
         PecaResponse pecaResponse = PecaResponse.fromModel(pecaAtualizada);

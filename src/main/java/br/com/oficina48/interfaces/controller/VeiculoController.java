@@ -4,6 +4,7 @@ import br.com.oficina48.application.dto.VeiculoRequest;
 import br.com.oficina48.application.dto.VeiculoResponse;
 import br.com.oficina48.application.usecase.veiculo.*;
 import br.com.oficina48.domain.model.Veiculo;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -31,7 +32,7 @@ public class VeiculoController {
     }
 
     @PostMapping
-    public ResponseEntity<VeiculoResponse> criar(@RequestBody VeiculoRequest req) {
+    public ResponseEntity<VeiculoResponse> criar(@RequestBody @Valid VeiculoRequest req) {
         final Veiculo veiculo = req.createModel();
         final Veiculo veiculoSalvo = criarVeiculoUseCase.executar(veiculo);
         final VeiculoResponse veiculoResponse = VeiculoResponse.fromModel(veiculoSalvo);
@@ -64,7 +65,7 @@ public class VeiculoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<VeiculoResponse> atualizar(@PathVariable("id") Long id, @RequestBody VeiculoRequest req) {
+    public ResponseEntity<VeiculoResponse> atualizar(@PathVariable("id") Long id, @RequestBody @Valid VeiculoRequest req) {
         final Veiculo veiculo = req.createModel();
         final Veiculo veiculoAtualizado = atualizarVeiculoUseCase.executar(id, veiculo);
         final VeiculoResponse veiculoResponse = VeiculoResponse.fromModel(veiculoAtualizado);
@@ -78,4 +79,3 @@ public class VeiculoController {
     }
 
 }
-

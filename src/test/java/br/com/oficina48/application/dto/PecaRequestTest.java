@@ -34,5 +34,11 @@ class PecaRequestTest {
 
         assertThat(validator.validate(request)).isNotEmpty();
     }
-}
 
+    @Test
+    void deveRetornarErroQuandoPrecoOuQuantidadeForemNegativos() {
+        PecaRequest request = new PecaRequest("Filtro", "ABC123", new BigDecimal("-1"), -1);
+
+        assertThat(validator.validate(request)).isNotEmpty();
+    }
+}

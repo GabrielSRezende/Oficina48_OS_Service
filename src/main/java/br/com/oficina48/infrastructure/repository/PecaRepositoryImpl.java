@@ -45,6 +45,14 @@ public class PecaRepositoryImpl implements PecaRepository {
     }
 
     @Override
+    public Optional<Peca> buscarPorCodigoFabricante(String codigoFabricante) {
+        return jpaRepository.findByCodigoFabricanteAndDeletedAtIsNull(codigoFabricante)
+                .stream()
+                .findFirst()
+                .map(mapper::toModel);
+    }
+
+    @Override
     public List<Peca> listarTodos() {
         return jpaRepository.findAllByDeletedAtIsNull()
                 .stream()

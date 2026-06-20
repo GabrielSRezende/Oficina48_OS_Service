@@ -44,6 +44,12 @@ public class ServicoRepositoryImpl implements ServicoRepository {
     }
 
     @Override
+    public Optional<Servico> buscarPorNome(String nome) {
+        return this.repository.findByNomeAndDeletedAtIsNull(nome)
+                .map(this.mapper::toModel);
+    }
+
+    @Override
     @Transactional
     public void deleteById(Long id) {
         ServicoEntity entity = repository.findByIdAndDeletedAtIsNull(id)
@@ -52,4 +58,3 @@ public class ServicoRepositoryImpl implements ServicoRepository {
         entity.setDeletedAt(LocalDateTime.now());
     }
 }
-

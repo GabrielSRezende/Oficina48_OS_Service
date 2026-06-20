@@ -158,7 +158,7 @@ class ServicoControllerIT {
     }
 
     @Test
-    @DisplayName("Deve criar serviço com nome duplicado (sem validação)")
+    @DisplayName("Deve retornar conflito ao criar serviço com nome duplicado")
     void deveCriarServicoComNomeDuplicado() throws Exception {
         Servico servicoExistente = new Servico("Troca de Óleo", "Descrição existente", new BigDecimal(89.90));
         servicoRepository.save(servicoExistente);
@@ -176,6 +176,6 @@ class ServicoControllerIT {
                 .contentType(APPLICATION_JSON)
                 .content(servicoRequest))
                 .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isCreated());
+                .andExpect(status().isConflict());
     }
 }

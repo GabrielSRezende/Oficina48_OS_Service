@@ -46,5 +46,15 @@ class ServicoRequestTest {
 
         assertThat(validator.validate(request)).isEmpty();
     }
-}
 
+    @Test
+    void deveRetornarErroQuandoPrecoForNegativo() {
+        ServicoRequest request = new ServicoRequest(
+                "Alinhamento",
+                "Completo",
+                BigDecimal.valueOf(-1)
+        );
+
+        assertThat(validator.validate(request)).isNotEmpty();
+    }
+}
