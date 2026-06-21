@@ -226,6 +226,9 @@ class OrdemServicoControllerIT {
                 .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
                 .andDo(MockMvcResultHandlers.print())
                 .andExpect(status().isNoContent());
+
+        OrdemServico atualizada = ordemServicoRepository.buscarPorId(ordemServico.getId()).orElseThrow();
+        assertEquals(StatusOrdemServico.EM_DIAGNOSTICO, atualizada.getStatus());
     }
 
     @Test
@@ -258,6 +261,9 @@ class OrdemServicoControllerIT {
                 .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
                 .andDo(MockMvcResultHandlers.print())
                 .andExpect(status().isNoContent());
+
+        OrdemServico atualizada = ordemServicoRepository.buscarPorId(ordemServico.getId()).orElseThrow();
+        assertEquals(StatusOrdemServico.AGUARDANDO_APROVACAO, atualizada.getStatus());
     }
 
     @Test
@@ -290,6 +296,9 @@ class OrdemServicoControllerIT {
                 .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
                 .andDo(MockMvcResultHandlers.print())
                 .andExpect(status().isNoContent());
+
+        OrdemServico atualizada = ordemServicoRepository.buscarPorId(ordemServico.getId()).orElseThrow();
+        assertEquals(StatusOrdemServico.FINALIZADA, atualizada.getStatus());
     }
 
     @Test
@@ -322,6 +331,9 @@ class OrdemServicoControllerIT {
                 .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
                 .andDo(MockMvcResultHandlers.print())
                 .andExpect(status().isNoContent());
+
+        OrdemServico atualizada = ordemServicoRepository.buscarPorId(ordemServico.getId()).orElseThrow();
+        assertEquals(StatusOrdemServico.ENTREGUE, atualizada.getStatus());
     }
 
     @Test
@@ -354,6 +366,9 @@ class OrdemServicoControllerIT {
                 .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
                 .andDo(MockMvcResultHandlers.print())
                 .andExpect(status().isNoContent());
+
+        OrdemServico atualizada = ordemServicoRepository.buscarPorId(ordemServico.getId()).orElseThrow();
+        assertEquals(StatusOrdemServico.EM_DIAGNOSTICO, atualizada.getStatus());
     }
 
     @Test

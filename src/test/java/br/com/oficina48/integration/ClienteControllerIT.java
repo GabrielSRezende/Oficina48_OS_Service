@@ -56,14 +56,7 @@ class ClienteControllerIT {
 
     @BeforeEach
     void setUp() {
-        // Limpar dados de teste anteriores (mas manter usuários para evitar problemas de transação)
-        clienteRepository.listarTodos().forEach(c -> {
-            try {
-                clienteRepository.deletar(c.getId());
-            } catch (Exception e) {
-                // Ignorar erros de deleção
-            }
-        });
+        clienteRepository.listarTodos().forEach(c -> clienteRepository.deletar(c.getId()));
     }
 
     @Test

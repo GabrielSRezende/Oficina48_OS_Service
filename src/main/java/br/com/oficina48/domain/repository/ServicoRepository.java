@@ -10,6 +10,6 @@ public interface ServicoRepository {
     List<Servico> findAll();
     Servico save(Servico servico);
     Optional<Servico> findById(Long id);
+    Optional<Servico> buscarPorNome(String nome);
     void deleteById(Long id);
 }
-

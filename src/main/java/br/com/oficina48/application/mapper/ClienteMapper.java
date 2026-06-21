@@ -17,7 +17,9 @@ public class ClienteMapper {
         ClienteEntity entity = new ClienteEntity();
         entity.setId(cliente.getId());
         entity.setNome(cliente.getNome());
-        entity.setDocumento(cliente.getDocumento());
+        if (cliente.getDocumento() != null) {
+            entity.setDocumento(cliente.getDocumento());
+        }
         entity.setTelefone(cliente.getTelefone());
         entity.setDataCadastro(cliente.getDataCadastro());
 
@@ -38,7 +40,9 @@ public class ClienteMapper {
         Cliente cliente = new Cliente();
         cliente.setId(entity.getId());
         cliente.setNome(entity.getNome());
-        cliente.setDocumento(entity.getDocumento());
+        if (entity.getDocumento() != null) {
+            cliente.setDocumento(entity.getDocumento());
+        }
         cliente.setTelefone(entity.getTelefone());
         cliente.setDataCadastro(entity.getDataCadastro());
 

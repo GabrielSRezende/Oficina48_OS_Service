@@ -1,6 +1,7 @@
 package br.com.oficina48.application.dto;
 
 import br.com.oficina48.domain.model.Servico;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -15,6 +16,7 @@ public record ServicoRequest (
         @Size(min = 3, max = 255, message = "Descrição deve ter entre 3 e 255 caracteres")
         String descricao,
         @NotNull(message = "Preço base não pode ser null")
+        @DecimalMin(value = "0.0", inclusive = true, message = "Preço base deve ser maior ou igual a zero")
         BigDecimal precoBase
 ) {
 

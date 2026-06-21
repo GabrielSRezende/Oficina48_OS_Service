@@ -4,7 +4,9 @@ import br.com.oficina48.infrastructure.messaging.event.DiagnosticoSolicitadoEven
 import br.com.oficina48.infrastructure.messaging.event.ExecucaoSolicitadaEvent;
 import br.com.oficina48.infrastructure.messaging.event.OrcamentoSolicitadoEvent;
 import io.awspring.cloud.sqs.operations.SqsTemplate;
+import org.springframework.stereotype.Component;
 
+@Component
 public class SqsProducer {
 
     private final SqsTemplate sqsTemplate;

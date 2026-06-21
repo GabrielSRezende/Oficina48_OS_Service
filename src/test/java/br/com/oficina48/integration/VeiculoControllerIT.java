@@ -76,18 +76,44 @@ class VeiculoControllerIT {
     }
 
     @Test
-    @DisplayName("Deve criar um novo veículo com sucesso - SKIP VALIDAÇÃO")
+    @DisplayName("Deve criar um novo veículo com sucesso")
     void deveCriarVeiculo() throws Exception {
         Usuario usuario = new Usuario("Usuário Teste", "teste@email.com", "senha123");
         usuario = usuarioRepository.salvar(usuario);
 
-        Cliente cliente = new Cliente("João da Silva", "98765432100", "11999999999");
+        Cliente cliente = new Cliente("João da Silva", "12345678909", "11999999999");
         cliente.setUsuario(usuario);
         cliente = clienteRepository.salvar(cliente);
 
-        // Teste simplificado - apenas verificar se a transação funciona
+        String veiculoRequest = """
+            {
+                "marca": "Ford",
+                "modelo": "Fiesta",
+                "ano": 2015,
+                "placa": "BRA2E19",
+                "cor": "AZUL",
+                "combustivel": "GASOLINA",
+                "quilometragem": 20000,
+                "renavam": "12345678901",
+                "clienteId": %d
+            }
+            """.formatted(cliente.getId());
+
+        mockMvc.perform(post("/veiculos")
+                .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN")))
+                .contentType(APPLICATION_JSON)
+                .content(veiculoRequest))
+                .andDo(MockMvcResultHandlers.print())
+                .andExpect(status().isCreated())
+                .andExpect(header().exists("Location"))
+                .andExpect(jsonPath("$.id").exists())
+                .andExpect(jsonPath("$.marca").value("Ford"))
+                .andExpect(jsonPath("$.modelo").value("Fiesta"))
+                .andExpect(jsonPath("$.placa").value("BRA2E19"))
+                .andExpect(jsonPath("$.clienteId").value(cliente.getId()));
+
         final var veiculos = veiculoRepository.listarTodos();
-        assertEquals(0, veiculos.size(), "Deveria não haver veículos no repositório inicialmente");
+        assertEquals(1, veiculos.size(), "Deveria haver exatamente um veículo no repositório");
     }
 
     @Test
@@ -96,7 +122,7 @@ class VeiculoControllerIT {
         Usuario usuario = new Usuario("Usuário Teste", "teste@email.com", "senha123");
         usuario = usuarioRepository.salvar(usuario);
 
-        Cliente cliente = new Cliente("João da Silva", "98765432100", "11999999999");
+        Cliente cliente = new Cliente("João da Silva", "12345678909", "11999999999");
         cliente.setUsuario(usuario);
         cliente = clienteRepository.salvar(cliente);
 
@@ -121,7 +147,7 @@ class VeiculoControllerIT {
         Usuario usuario = new Usuario("Usuário Teste", "teste@email.com", "senha123");
         usuario = usuarioRepository.salvar(usuario);
 
-        Cliente cliente = new Cliente("João da Silva", "98765432100", "11999999999");
+        Cliente cliente = new Cliente("João da Silva", "12345678909", "11999999999");
         cliente.setUsuario(usuario);
         cliente = clienteRepository.salvar(cliente);
 
@@ -140,7 +166,7 @@ class VeiculoControllerIT {
     }
 
     @Test
-    @DisplayName("Deve buscar veículos por cliente - SKIP ERRO 500")
+    @DisplayName("Deve buscar veículos por cliente")
     void deveBuscarVeiculosPorCliente() throws Exception {
         Usuario usuario = new Usuario("Usuário Teste", "teste@email.com", "senha123");
         usuario = usuarioRepository.salvar(usuario);
@@ -149,11 +175,20 @@ class VeiculoControllerIT {
         cliente.setUsuario(usuario);
         cliente = clienteRepository.salvar(cliente);
 
-        // Teste simplificado - apenas verificar se conseguimos buscar
+        Veiculo veiculo1 = new Veiculo("Ford", "Fiesta", 2015, "BRA2E19", Cor.AZUL, Combustivel.GASOLINA, 20000, "12345678901", cliente);
+        veiculoRepository.salvar(veiculo1);
+
+        Veiculo veiculo2 = new Veiculo("Chevrolet", "Onix", 2020, "XYZ3F22", Cor.VERMELHO, Combustivel.GASOLINA, 15000, "98765432109", cliente);
+        veiculoRepository.salvar(veiculo2);
+
         mockMvc.perform(get("/veiculos/cliente/{clienteId}", cliente.getId())
                 .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
                 .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isOk());
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$").isArray())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].clienteId").value(cliente.getId()));
     }
 
     @Test
@@ -162,7 +197,7 @@ class VeiculoControllerIT {
         Usuario usuario = new Usuario("Usuário Teste", "teste@email.com", "senha123");
         usuario = usuarioRepository.salvar(usuario);
 
-        Cliente cliente = new Cliente("João da Silva", "98765432100", "11999999999");
+        Cliente cliente = new Cliente("João da Silva", "12345678909", "11999999999");
         cliente.setUsuario(usuario);
         cliente = clienteRepository.salvar(cliente);
 

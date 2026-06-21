@@ -158,7 +158,7 @@ class UsuarioControllerIT {
 
     @Test
     @Transactional
-    @DisplayName("Deve criar usuário mesmo com email em formato estranho (sem validação de email)")
+    @DisplayName("Deve retornar erro ao criar usuário com email inválido")
     void deveCriarUsuarioComEmailEmFormatoEstranho() throws Exception {
         String usuarioRequest = """
             {
@@ -174,12 +174,12 @@ class UsuarioControllerIT {
                 .contentType(APPLICATION_JSON)
                 .content(usuarioRequest))
                 .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isCreated());
+                .andExpect(status().isBadRequest());
     }
 
     @Test
     @Transactional
-    @DisplayName("Deve criar usuário com senha fraca (sem validação de força)")
+    @DisplayName("Deve retornar erro ao criar usuário com senha fraca")
     void deveCriarUsuarioComSenhaFraca() throws Exception {
         String usuarioRequest = """
             {
@@ -195,12 +195,12 @@ class UsuarioControllerIT {
                 .contentType(APPLICATION_JSON)
                 .content(usuarioRequest))
                 .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isCreated());
+                .andExpect(status().isBadRequest());
     }
 
     @Test
     @Transactional
-    @DisplayName("Deve criar usuário com email duplicado (sem validação de duplicidade)")
+    @DisplayName("Deve retornar conflito ao criar usuário com email duplicado")
     void deveCriarUsuarioComEmailDuplicado() throws Exception {
         Usuario usuarioExistente = new Usuario("João da Silva", "joao@email.com", "senha123");
         usuarioRepository.salvar(usuarioExistente);
@@ -219,7 +219,7 @@ class UsuarioControllerIT {
                 .contentType(APPLICATION_JSON)
                 .content(usuarioRequest))
                 .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isCreated());
+                .andExpect(status().isConflict());
     }
 
     @Test
@@ -295,7 +295,7 @@ class UsuarioControllerIT {
     }
 
     @Test
-    @DisplayName("Deve retornar erro ao criar usuário sem perfis (perfil vazio não encontrado)")
+    @DisplayName("Deve retornar erro ao criar usuário sem perfis")
     void deveRetornarErroAoCriarUsuarioSemPerfis() throws Exception {
         String usuarioRequest = """
             {
@@ -311,12 +311,12 @@ class UsuarioControllerIT {
                 .contentType(APPLICATION_JSON)
                 .content(usuarioRequest))
                 .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isNotFound());
+                .andExpect(status().isBadRequest());
     }
 
     @Test
     @Transactional
-    @DisplayName("Deve atualizar usuário mesmo com email duplicado (sem validação)")
+    @DisplayName("Deve retornar conflito ao atualizar usuário com email duplicado")
     void deveAtualizarUsuarioComEmailDuplicado() throws Exception {
         Usuario usuario1 = new Usuario("João da Silva", "joao@email.com", "senha123");
         usuario1 = usuarioRepository.salvar(usuario1);
@@ -338,7 +338,6 @@ class UsuarioControllerIT {
                 .contentType(APPLICATION_JSON)
                 .content(usuarioUpdateRequest))
                 .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.email").value("joao@email.com"));
+                .andExpect(status().isConflict());
     }
 }

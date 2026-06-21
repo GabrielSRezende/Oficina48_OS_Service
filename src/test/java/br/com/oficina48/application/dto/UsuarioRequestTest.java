@@ -23,7 +23,7 @@ class UsuarioRequestTest {
 
     @Test
     void deveValidarUsuarioRequestValido() {
-        UsuarioRequest request = new UsuarioRequest("Gabriel", "gabriel@email.com", "123456", Set.of(2L, 10L));
+        UsuarioRequest request = new UsuarioRequest("Gabriel", "gabriel@email.com", "Senha@123", Set.of(2L, 10L));
 
 
         assertThat(validator.validate(request)).isEmpty();
@@ -35,5 +35,11 @@ class UsuarioRequestTest {
 
         assertThat(validator.validate(request)).isNotEmpty();
     }
-}
 
+    @Test
+    void deveRetornarErroQuandoEmailInvalidoOuSenhaCurta() {
+        UsuarioRequest request = new UsuarioRequest("Gabriel", "email_invalido", "123", Set.of(1L));
+
+        assertThat(validator.validate(request)).isNotEmpty();
+    }
+}
