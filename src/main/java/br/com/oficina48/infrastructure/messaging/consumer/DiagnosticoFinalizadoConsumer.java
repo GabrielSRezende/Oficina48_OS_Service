@@ -24,8 +24,6 @@ public class DiagnosticoFinalizadoConsumer {
         System.out.println("OS: " + evento.ordemServicoId());
         System.out.println("================================");
 
-        useCase.executar(
-                evento.ordemServicoId()
-        );
+        useCase.executar(evento);
     }
 }

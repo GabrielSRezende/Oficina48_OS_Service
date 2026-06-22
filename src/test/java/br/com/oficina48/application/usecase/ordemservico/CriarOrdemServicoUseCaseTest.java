@@ -6,7 +6,7 @@ import br.com.oficina48.application.usecase.peca.BuscarPecaPorIdUseCase;
 import br.com.oficina48.application.usecase.servico.BuscarServicoPorIdUseCase;
 import br.com.oficina48.application.usecase.veiculo.BuscarVeiculoPorIdUseCase;
 import br.com.oficina48.domain.enums.StatusOrdemServico;
-import br.com.oficina48.domain.enums.TipoItemOrdemServico;
+import br.com.oficina48.domain.enums.StatusSagaOrdemServico;
 import br.com.oficina48.domain.model.*;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
 import br.com.oficina48.infrastructure.exception.EntityNotFoundException;
@@ -97,6 +97,7 @@ class CriarOrdemServicoUseCaseTest {
         assertNotNull(resultado);
         assertEquals(1L, resultado.getId());
         assertEquals(StatusOrdemServico.RECEBIDA, resultado.getStatus());
+        assertEquals(StatusSagaOrdemServico.PENDENTE, resultado.getSagaStatus());
         assertEquals("Observações de teste", resultado.getObservacoes());
         assertEquals(veiculo, resultado.getVeiculo());
         assertNotNull(resultado.getDataAbertura());

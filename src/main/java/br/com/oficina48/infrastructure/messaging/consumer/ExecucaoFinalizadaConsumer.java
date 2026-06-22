@@ -19,8 +19,6 @@ public class ExecucaoFinalizadaConsumer {
     @SqsListener("execucao-finalizada")
     public void receber(ExecucaoFinalizadaEvent evento) {
 
-        useCase.executar(
-                evento.ordemServicoId()
-        );
+        useCase.executar(evento);
     }
 }

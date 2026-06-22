@@ -3,6 +3,7 @@ package br.com.oficina48.integration;
 import br.com.oficina48.domain.enums.Combustivel;
 import br.com.oficina48.domain.enums.Cor;
 import br.com.oficina48.domain.enums.StatusOrdemServico;
+import br.com.oficina48.domain.enums.StatusSagaOrdemServico;
 import br.com.oficina48.domain.model.Cliente;
 import br.com.oficina48.domain.model.ItemServico;
 import br.com.oficina48.domain.model.OrdemServico;
@@ -276,7 +277,10 @@ class OrdemServicoControllerAdditionalIT {
         Usuario usuario = criarUsuario("admin@teste.com");
         Cliente cliente = criarCliente(usuario, "70488722500");
         Veiculo veiculo = criarVeiculo(cliente, "BRA2E19");
-        OrdemServico ordem = ordemServicoRepository.salvar(criarOrdem(veiculo, StatusOrdemServico.AGUARDANDO_APROVACAO));
+        OrdemServico ordem = criarOrdem(veiculo, StatusOrdemServico.AGUARDANDO_APROVACAO);
+        ordem.setSagaId("saga-1");
+        ordem.setSagaStatus(StatusSagaOrdemServico.ORCAMENTO_SOLICITADO);
+        ordem = ordemServicoRepository.salvar(ordem);
 
         mockMvc.perform(post("/ordens-servico/{id}/recusar-orcamento", ordem.getId())
                         .with(SecurityMockMvcRequestPostProcessors.jwt()
@@ -285,6 +289,7 @@ class OrdemServicoControllerAdditionalIT {
 
         OrdemServico atualizada = ordemServicoRepository.buscarPorId(ordem.getId()).orElseThrow();
         assertEquals(StatusOrdemServico.RECEBIDA, atualizada.getStatus());
+        assertEquals(StatusSagaOrdemServico.CANCELADA, atualizada.getSagaStatus());
     }
 
     private Usuario criarUsuario(String email) {

@@ -20,8 +20,6 @@ public class OrcamentoAprovadoConsumer {
     public void receber(
             OrcamentoAprovadoEvent evento) {
 
-        useCase.executar(
-                evento.ordemServicoId()
-        );
+        useCase.executar(evento);
     }
 }

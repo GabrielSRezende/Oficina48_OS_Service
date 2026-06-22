@@ -1,6 +1,6 @@
 package br.com.oficina48.infrastructure.messaging.consumer;
 
-import br.com.oficina48.application.usecase.ordemservico.CancelarOrdemServicoUseCase;
+import br.com.oficina48.application.usecase.ordemservico.RecusarOrcamentoOrdemServicoUseCase;
 import br.com.oficina48.infrastructure.messaging.event.OrcamentoReprovadoEvent;
 import io.awspring.cloud.sqs.annotation.SqsListener;
 import org.springframework.stereotype.Component;
@@ -8,10 +8,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class OrcamentoReprovadoConsumer {
 
-    private final CancelarOrdemServicoUseCase useCase;
+    private final RecusarOrcamentoOrdemServicoUseCase useCase;
 
     public OrcamentoReprovadoConsumer(
-            CancelarOrdemServicoUseCase useCase) {
+            RecusarOrcamentoOrdemServicoUseCase useCase) {
 
         this.useCase = useCase;
     }
@@ -20,8 +20,6 @@ public class OrcamentoReprovadoConsumer {
     public void receber(
             OrcamentoReprovadoEvent evento) {
 
-        useCase.executar(
-                evento.ordemServicoId()
-        );
+        useCase.executar(evento);
     }
 }
