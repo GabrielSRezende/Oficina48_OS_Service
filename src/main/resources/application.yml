@@ -1,6 +1,8 @@
 spring:
   application:
     name: Oficina48
+  profiles:
+    default: dev
 
   mvc:
     servlet:
