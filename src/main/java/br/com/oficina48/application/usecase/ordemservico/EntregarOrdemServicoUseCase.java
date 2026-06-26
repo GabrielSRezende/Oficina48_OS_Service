@@ -3,9 +3,12 @@ package br.com.oficina48.application.usecase.ordemservico;
 import br.com.oficina48.domain.enums.StatusOrdemServico;
 import br.com.oficina48.domain.model.OrdemServico;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
+import br.com.oficina48.infrastructure.messaging.event.FaturamentoConcluidoEvent;
+import br.com.oficina48.infrastructure.messaging.event.OrcamentoAprovadoEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -22,8 +25,9 @@ public class EntregarOrdemServicoUseCase {
         this.buscarOrdemServicoPorIdUseCase = buscarOrdemServicoPorIdUseCase;
     }
 
-    public void executar(Long id) {
-        OrdemServico os = buscarOrdemServicoPorIdUseCase.executar(id);
+    @Transactional
+    public void executar(FaturamentoConcluidoEvent evento) {
+        OrdemServico os = buscarOrdemServicoPorIdUseCase.executar(evento.ordemServicoId());
         StatusOrdemServico statusAnterior = os.getStatus();
 
         LocalDateTime entradaNoStatus = os.getDataUltimaAlteracao() != null

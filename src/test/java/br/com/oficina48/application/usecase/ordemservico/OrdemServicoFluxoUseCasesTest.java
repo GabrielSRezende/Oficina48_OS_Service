@@ -5,12 +5,7 @@ import br.com.oficina48.domain.enums.StatusOrdemServico;
 import br.com.oficina48.domain.enums.StatusSagaOrdemServico;
 import br.com.oficina48.domain.model.OrdemServico;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
-import br.com.oficina48.infrastructure.messaging.event.DiagnosticoFinalizadoEvent;
-import br.com.oficina48.infrastructure.messaging.event.DiagnosticoSolicitadoEvent;
-import br.com.oficina48.infrastructure.messaging.event.ExecucaoFinalizadaEvent;
-import br.com.oficina48.infrastructure.messaging.event.ExecucaoSolicitadaEvent;
-import br.com.oficina48.infrastructure.messaging.event.OrcamentoAprovadoEvent;
-import br.com.oficina48.infrastructure.messaging.event.OrcamentoSolicitadoEvent;
+import br.com.oficina48.infrastructure.messaging.event.*;
 import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -224,7 +219,7 @@ class OrdemServicoFluxoUseCasesTest {
         ordemServico.adicionarServico(TestFixtures.servico(10L), 2);
         ordemServico.setSagaId("saga-1");
         ordemServico.setSagaStatus(StatusSagaOrdemServico.EXECUCAO_SOLICITADA);
-        FinalizarOrdemServicoUseCase useCase = new FinalizarOrdemServicoUseCase(repository, buscarOrdemServicoPorIdUseCase);
+        FinalizarOrdemServicoUseCase useCase = new FinalizarOrdemServicoUseCase(repository, buscarOrdemServicoPorIdUseCase, sqsProducer);
 
         when(buscarOrdemServicoPorIdUseCase.executar(1L)).thenReturn(ordemServico);
         when(repository.salvar(ordemServico)).thenReturn(ordemServico);
@@ -250,7 +245,14 @@ class OrdemServicoFluxoUseCasesTest {
         when(buscarOrdemServicoPorIdUseCase.executar(1L)).thenReturn(ordemServico);
         when(repository.salvar(ordemServico)).thenReturn(ordemServico);
 
-        useCase.executar(1L);
+        FaturamentoConcluidoEvent faturamentoConcluidoEvent = new FaturamentoConcluidoEvent(
+                "123",
+                "123",
+                LocalDateTime.now(),
+                1L
+        );
+
+        useCase.executar(faturamentoConcluidoEvent);
 
         assertEquals(StatusOrdemServico.ENTREGUE, ordemServico.getStatus());
         verify(repository).salvar(ordemServico);

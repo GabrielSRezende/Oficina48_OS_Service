@@ -26,6 +26,11 @@ public class OrcamentoAprovadoConsumer {
     public void receber(
             OrcamentoAprovadoEvent evento) {
 
+        System.out.println("================================");
+        System.out.println("MENSAGEM RECEBIDA APROVAÇÃO");
+        System.out.println("OS: " + evento.ordemServicoId());
+        System.out.println("================================");
+
         useCase.executar(evento);
     }
 }

@@ -79,8 +79,8 @@ public class OrdemServicoUseCaseConfig {
 
     @Bean
     public FinalizarOrdemServicoUseCase finalizarOrdemServicoUseCase(OrdemServicoRepository repository,
-            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase) {
-        return new FinalizarOrdemServicoUseCase(repository, buscarOrdemServicoPorIdUseCase);
+            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase, SqsProducer sqsProducer) {
+        return new FinalizarOrdemServicoUseCase(repository, buscarOrdemServicoPorIdUseCase, sqsProducer);
     }
 
     @Bean
