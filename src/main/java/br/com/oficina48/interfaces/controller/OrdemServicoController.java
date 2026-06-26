@@ -25,7 +25,6 @@ public class OrdemServicoController {
     private final IniciarDiagnosticoOrdemServicoUseCase iniciarDiagnosticoOrdemServicoUseCase;
     private final AguardarAprovacaoOrdemServicoUseCase aguardarAprovacaoOrdemServicoUseCase;
     private final FinalizarOrdemServicoUseCase finalizarOrdemServicoUseCase;
-    private final EntregarOrdemServicoUseCase entregarOrdemServicoUseCase;
     private final AvancarStatusOrdemServicoUseCase avancarStatusOrdemServicoUseCase;
     private final BuscarTodasOSClienteOrdemServicoUseCase buscarTodasOSClienteOrdemServicoUseCase;
     private final BuscarOrdemServicoClienteUseCase buscarOrdemServicoClienteUseCase;
@@ -43,7 +42,6 @@ public class OrdemServicoController {
             IniciarDiagnosticoOrdemServicoUseCase iniciarDiagnosticoOrdemServicoUseCase,
             AguardarAprovacaoOrdemServicoUseCase aguardarAprovacaoOrdemServicoUseCase,
             FinalizarOrdemServicoUseCase finalizarOrdemServicoUseCase,
-            EntregarOrdemServicoUseCase entregarOrdemServicoUseCase,
             AvancarStatusOrdemServicoUseCase avancarStatusOrdemServicoUseCase,
             BuscarTodasOSClienteOrdemServicoUseCase buscarTodasOSClienteOrdemServicoUseCase,
             BuscarOrdemServicoClienteUseCase buscarOrdemServicoClienteUseCase,
@@ -61,7 +59,6 @@ public class OrdemServicoController {
         this.iniciarDiagnosticoOrdemServicoUseCase = iniciarDiagnosticoOrdemServicoUseCase;
         this.aguardarAprovacaoOrdemServicoUseCase = aguardarAprovacaoOrdemServicoUseCase;
         this.finalizarOrdemServicoUseCase = finalizarOrdemServicoUseCase;
-        this.entregarOrdemServicoUseCase = entregarOrdemServicoUseCase;
         this.avancarStatusOrdemServicoUseCase = avancarStatusOrdemServicoUseCase;
         this.buscarTodasOSClienteOrdemServicoUseCase = buscarTodasOSClienteOrdemServicoUseCase;
         this.buscarOrdemServicoClienteUseCase = buscarOrdemServicoClienteUseCase;
@@ -140,12 +137,6 @@ public class OrdemServicoController {
     @PostMapping("/{id}/finalizar")
     public ResponseEntity<Void> finalizar(@PathVariable("id") Long id) {
         finalizarOrdemServicoUseCase.executar(id);
-        return ResponseEntity.noContent().build();
-    }
-
-    @PostMapping("/{id}/entregar")
-    public ResponseEntity<Void> entregar(@PathVariable("id") Long id) {
-        entregarOrdemServicoUseCase.executar(id);
         return ResponseEntity.noContent().build();
     }
 

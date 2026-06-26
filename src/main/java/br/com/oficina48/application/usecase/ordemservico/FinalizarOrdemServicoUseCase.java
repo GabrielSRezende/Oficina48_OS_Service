@@ -4,14 +4,17 @@ import br.com.oficina48.domain.enums.StatusOrdemServico;
 import br.com.oficina48.domain.enums.StatusSagaOrdemServico;
 import br.com.oficina48.domain.model.OrdemServico;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
-import br.com.oficina48.infrastructure.messaging.event.ExecucaoFinalizadaEvent;
+import br.com.oficina48.infrastructure.messaging.event.*;
+import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class FinalizarOrdemServicoUseCase {
 
@@ -19,10 +22,12 @@ public class FinalizarOrdemServicoUseCase {
 
     private final BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase;
     private final OrdemServicoRepository repository;
+    private final SqsProducer sqsProducer;
 
-    public FinalizarOrdemServicoUseCase(OrdemServicoRepository repository, BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase) {
+    public FinalizarOrdemServicoUseCase(OrdemServicoRepository repository, BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase, SqsProducer sqsProducer) {
         this.repository = repository;
         this.buscarOrdemServicoPorIdUseCase = buscarOrdemServicoPorIdUseCase;
+        this.sqsProducer = sqsProducer;
     }
 
     @Transactional
@@ -66,6 +71,14 @@ public class FinalizarOrdemServicoUseCase {
 
         repository.salvar(os);
 
+        try {
+            sqsProducer.enviarFaturamentoSolicitado(montarEvento(os));
+        } catch (RuntimeException ex) {
+            os.marcarSagaComFalha("Falha ao publicar diagnostico-solicitado");
+            repository.salvar(os);
+            throw ex;
+        }
+
         long duracaoMs = Duration.between(entradaNoStatus, LocalDateTime.now()).toMillis();
 
         MDC.put("ordemId", String.valueOf(os.getId()));
@@ -78,5 +91,58 @@ public class FinalizarOrdemServicoUseCase {
         MDC.put("duracaoMs", String.valueOf(duracaoMs));
         log.info("ordem_status_alterado");
         MDC.clear();
+    }
+
+    private FaturamentoSolicitadoEvent montarEvento(OrdemServico os) {
+        return new FaturamentoSolicitadoEvent(
+                os.getSagaId(),
+                UUID.randomUUID().toString(),
+                LocalDateTime.now(),
+                os.getId(),
+                os.getVeiculo().getId(),
+                os.getVeiculo().getPlaca(),
+
+                os.getItensServico().stream()
+                        .map(i -> new ItemFaturamentoEvent(
+                                i.getServico().getNome(),
+                                BigDecimal.valueOf(i.getQuantidade()),
+                                i.getValorUnitario(),
+                                i.getValorUnitario()
+                                        .multiply(
+                                                BigDecimal.valueOf(
+                                                        i.getQuantidade()
+                                                )
+                                        )
+                        ))
+                        .toList(),
+
+                os.getItensPeca().stream()
+                        .map(i -> new ItemFaturamentoEvent(
+                                i.getPeca().getNome(),
+                                BigDecimal.valueOf(i.getQuantidade()),
+                                i.getValorUnitario(),
+                                i.getValorUnitario()
+                                        .multiply(
+                                                BigDecimal.valueOf(
+                                                        i.getQuantidade()
+                                                )
+                                        )
+                        ))
+                        .toList(),
+
+                os.getItensInsumo().stream()
+                        .map(i -> new ItemFaturamentoEvent(
+                                i.getInsumo().getNome(),
+                                i.getQuantidade(),
+                                i.getValorUnitario(),
+                                i.getValorUnitario()
+                                        .multiply(
+                                                i.getQuantidade()
+                                        )
+                        ))
+                        .toList(),
+
+                os.calcularOrcamento()
+        );
     }
 }

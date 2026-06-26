@@ -310,41 +310,6 @@ class OrdemServicoControllerIT {
 
     @Test
     @Transactional
-    @DisplayName("Deve entregar uma ordem de serviço")
-    void deveEntregarOrdemServico() throws Exception {
-        Usuario usuario = new Usuario("Nome Teste", "emailTeste@email.com", "SenhaTeste123");
-        usuario = this.usuarioRepository.salvar(usuario);
-
-        Cliente cliente = new Cliente("João da Silva", "70488722500", "11999999999");
-        cliente.setUsuario(usuario);
-        cliente = this.clienteRepository.salvar(cliente);
-
-        Veiculo veiculo = new Veiculo("Ford", "Fiesta", 2015, "BRA2E19", Cor.AZUL, Combustivel.FLEX, 20000, "12345678901", cliente);
-        veiculo = this.veiculoRepository.salvar(veiculo);
-
-        Servico servico = new Servico("Serviço 1", "Descrição Serviço 1", new BigDecimal(15.99));
-        servico = this.servicoRepository.save(servico);
-
-        ItemServico itemServico = new ItemServico(servico, 1, new BigDecimal(10.99));
-
-        OrdemServico ordemServico = new OrdemServico();
-        ordemServico.setDataAbertura(LocalDateTime.now());
-        ordemServico.setItensServico(List.of(itemServico));
-        ordemServico.setStatus(StatusOrdemServico.FINALIZADA);
-        ordemServico.setVeiculo(veiculo);
-        ordemServico = ordemServicoRepository.salvar(ordemServico);
-
-        mockMvc.perform(post("/ordens-servico/%s/entregar".formatted(ordemServico.getId()))
-                .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
-                .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isNoContent());
-
-        OrdemServico atualizada = ordemServicoRepository.buscarPorId(ordemServico.getId()).orElseThrow();
-        assertEquals(StatusOrdemServico.ENTREGUE, atualizada.getStatus());
-    }
-
-    @Test
-    @Transactional
     @DisplayName("Deve avançar status de uma ordem de serviço")
     void deveAvancarStatusOrdemServico() throws Exception {
         Usuario usuario = new Usuario("Nome Teste", "emailTeste@email.com", "SenhaTeste123");
