@@ -1,9 +1,11 @@
 package br.com.oficina48.application.usecase.ordemservico;
 
 import br.com.oficina48.domain.enums.StatusOrdemServico;
+import br.com.oficina48.domain.enums.StatusSagaOrdemServico;
 import br.com.oficina48.domain.model.OrdemServico;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
 import br.com.oficina48.infrastructure.messaging.event.ExecucaoSolicitadaEvent;
+import br.com.oficina48.infrastructure.messaging.event.OrcamentoAprovadoEvent;
 import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class AprovarOrcamentoOdemServicoUseCase {
 
@@ -32,8 +35,21 @@ public class AprovarOrcamentoOdemServicoUseCase {
     }
 
     @Transactional
-    public void executar(Long id) {
-        OrdemServico os = buscarOrdemServicoPorIdUseCase.executar(id);
+    public void executar(OrcamentoAprovadoEvent evento) {
+        OrdemServico os = buscarOrdemServicoPorIdUseCase.executar(evento.ordemServicoId());
+
+        if (os.possuiEventoSagaDuplicado(evento.eventId())) {
+            log.info("evento_saga_duplicado_ignorado ordemId={} sagaId={} eventId={}",
+                    os.getId(), os.getSagaId(), evento.eventId());
+            return;
+        }
+
+        if (!os.estaNaEtapaSaga(StatusSagaOrdemServico.ORCAMENTO_SOLICITADO)) {
+            log.warn("evento_saga_fora_de_ordem ordemId={} sagaId={} eventId={} sagaStatus={}",
+                    os.getId(), os.getSagaId(), evento.eventId(), os.getSagaStatus());
+            return;
+        }
+
         StatusOrdemServico statusAnterior = os.getStatus();
 
         LocalDateTime entradaNoStatus = os.getDataUltimaAlteracao() != null
@@ -41,20 +57,32 @@ public class AprovarOrcamentoOdemServicoUseCase {
                 : os.getDataAbertura();
 
         os.aprovarOrcamento();
+        os.marcarExecucaoSolicitada(evento.eventId());
 
         repository.salvar(os);
 
-        sqsProducer.enviarExecucaoSolicitada(
-                new ExecucaoSolicitadaEvent(
-                        os.getId()
-                )
-        );
+        try {
+            sqsProducer.enviarExecucaoSolicitada(
+                    new ExecucaoSolicitadaEvent(
+                            os.getSagaId(),
+                            UUID.randomUUID().toString(),
+                            LocalDateTime.now(),
+                            os.getId()
+                    )
+            );
+        } catch (RuntimeException ex) {
+            os.marcarSagaComFalha("Falha ao publicar execucao-solicitada");
+            repository.salvar(os);
+            throw ex;
+        }
 
         long duracaoMs = Duration.between(entradaNoStatus, LocalDateTime.now()).toMillis();
 
         MDC.put("ordemId", String.valueOf(os.getId()));
+        MDC.put("sagaId", os.getSagaId());
         MDC.put("statusAnterior", statusAnterior.name());
         MDC.put("status", os.getStatus().name());
+        MDC.put("sagaStatus", os.getSagaStatus().name());
         MDC.put("duracaoMs", String.valueOf(duracaoMs));
         log.info("ordem_status_alterado");
         MDC.clear();

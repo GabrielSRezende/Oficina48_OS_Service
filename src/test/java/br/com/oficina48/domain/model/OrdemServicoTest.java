@@ -3,6 +3,7 @@ package br.com.oficina48.domain.model;
 import br.com.oficina48.domain.enums.Combustivel;
 import br.com.oficina48.domain.enums.Cor;
 import br.com.oficina48.domain.enums.StatusOrdemServico;
+import br.com.oficina48.domain.enums.StatusSagaOrdemServico;
 import br.com.oficina48.infrastructure.exception.BusinessException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -180,5 +181,22 @@ class OrdemServicoTest {
 
         ordem.avancarStatus();
         assertEquals(StatusOrdemServico.ENTREGUE, ordem.getStatus());
+    }
+
+    @Test
+    void deveControlarEstadoTecnicoDaSagaSemAlterarEnumDaOs() {
+        ordem.iniciarSagaDiagnostico("saga-1");
+        assertEquals(StatusSagaOrdemServico.DIAGNOSTICO_SOLICITADO, ordem.getSagaStatus());
+
+        ordem.marcarOrcamentoSolicitado("evt-1");
+        assertEquals(StatusSagaOrdemServico.ORCAMENTO_SOLICITADO, ordem.getSagaStatus());
+        assertEquals("evt-1", ordem.getUltimoEventoSagaIdProcessado());
+
+        ordem.marcarExecucaoSolicitada("evt-2");
+        assertEquals(StatusSagaOrdemServico.EXECUCAO_SOLICITADA, ordem.getSagaStatus());
+
+        ordem.finalizarSaga("evt-3");
+        assertEquals(StatusSagaOrdemServico.FINALIZADA, ordem.getSagaStatus());
+        assertEquals(StatusOrdemServico.RECEBIDA, ordem.getStatus());
     }
 }

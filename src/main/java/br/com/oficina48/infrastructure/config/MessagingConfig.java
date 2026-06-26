@@ -2,6 +2,7 @@ package br.com.oficina48.infrastructure.config;
 
 import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
 import io.awspring.cloud.sqs.operations.SqsTemplate;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -9,9 +10,23 @@ import org.springframework.context.annotation.Configuration;
 public class MessagingConfig {
 
     @Bean
+    @ConditionalOnProperty(
+            name = "app.messaging.sqs.enabled",
+            havingValue = "true",
+            matchIfMissing = true
+    )
     public SqsProducer sqsProducer(
             SqsTemplate sqsTemplate) {
 
         return new SqsProducer(sqsTemplate);
+    }
+
+    @Bean
+    @ConditionalOnProperty(
+            name = "app.messaging.sqs.enabled",
+            havingValue = "false"
+    )
+    public SqsProducer disabledSqsProducer() {
+        return SqsProducer.disabled();
     }
 }

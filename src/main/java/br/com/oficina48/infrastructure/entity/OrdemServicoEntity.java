@@ -1,6 +1,7 @@
 package br.com.oficina48.infrastructure.entity;
 
 import br.com.oficina48.domain.enums.StatusOrdemServico;
+import br.com.oficina48.domain.enums.StatusSagaOrdemServico;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
@@ -46,6 +47,19 @@ public class OrdemServicoEntity {
 
     private String observacoes;
 
+    @Column(name = "saga_id")
+    private String sagaId;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "saga_status")
+    private StatusSagaOrdemServico sagaStatus;
+
+    @Column(name = "ultimo_evento_saga_id_processado")
+    private String ultimoEventoSagaIdProcessado;
+
+    @Column(name = "motivo_falha_saga")
+    private String motivoFalhaSaga;
+
     @Column(name = "data_abertura", nullable = false)
     private LocalDateTime dataAbertura;
 
@@ -89,6 +103,22 @@ public class OrdemServicoEntity {
         return observacoes;
     }
 
+    public String getSagaId() {
+        return sagaId;
+    }
+
+    public StatusSagaOrdemServico getSagaStatus() {
+        return sagaStatus;
+    }
+
+    public String getUltimoEventoSagaIdProcessado() {
+        return ultimoEventoSagaIdProcessado;
+    }
+
+    public String getMotivoFalhaSaga() {
+        return motivoFalhaSaga;
+    }
+
     public LocalDateTime getDataAbertura() {
         return dataAbertura;
     }
@@ -123,6 +153,22 @@ public class OrdemServicoEntity {
 
     public void setObservacoes(String observacoes) {
         this.observacoes = observacoes;
+    }
+
+    public void setSagaId(String sagaId) {
+        this.sagaId = sagaId;
+    }
+
+    public void setSagaStatus(StatusSagaOrdemServico sagaStatus) {
+        this.sagaStatus = sagaStatus;
+    }
+
+    public void setUltimoEventoSagaIdProcessado(String ultimoEventoSagaIdProcessado) {
+        this.ultimoEventoSagaIdProcessado = ultimoEventoSagaIdProcessado;
+    }
+
+    public void setMotivoFalhaSaga(String motivoFalhaSaga) {
+        this.motivoFalhaSaga = motivoFalhaSaga;
     }
 
     public void setDataAbertura(LocalDateTime dataAbertura) {

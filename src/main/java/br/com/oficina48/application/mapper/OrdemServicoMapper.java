@@ -35,6 +35,10 @@ public class OrdemServicoMapper {
         entity.setVeiculo(veiculoMapper.toEntity(ordem.getVeiculo()));
         entity.setStatus(ordem.getStatus());
         entity.setObservacoes(ordem.getObservacoes());
+        entity.setSagaId(ordem.getSagaId());
+        entity.setSagaStatus(ordem.getSagaStatus());
+        entity.setUltimoEventoSagaIdProcessado(ordem.getUltimoEventoSagaIdProcessado());
+        entity.setMotivoFalhaSaga(ordem.getMotivoFalhaSaga());
         entity.setDataAbertura(ordem.getDataAbertura());
         entity.setDataFechamento(ordem.getDataFechamento());
         entity.setDataUltimaAlteracao(ordem.getDataUltimaAlteracao());
@@ -78,6 +82,10 @@ public class OrdemServicoMapper {
         ordem.setVeiculo(veiculoMapper.toModel(entity.getVeiculo()));
         ordem.setStatus(entity.getStatus());
         ordem.setObservacoes(entity.getObservacoes());
+        ordem.setSagaId(entity.getSagaId());
+        ordem.setSagaStatus(entity.getSagaStatus());
+        ordem.setUltimoEventoSagaIdProcessado(entity.getUltimoEventoSagaIdProcessado());
+        ordem.setMotivoFalhaSaga(entity.getMotivoFalhaSaga());
         ordem.setDataAbertura(entity.getDataAbertura());
         ordem.setDataFechamento(entity.getDataFechamento());
         ordem.setDataUltimaAlteracao(entity.getDataUltimaAlteracao());

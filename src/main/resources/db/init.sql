@@ -109,6 +109,10 @@ CREATE TABLE IF NOT EXISTS ordem_servico.ordem_servico (
                                                id SERIAL PRIMARY KEY,
                                                veiculo_id INT NOT NULL REFERENCES dados_veiculo.veiculo(id),
                                                status VARCHAR(50) NOT NULL,
+                                               saga_id VARCHAR(100),
+                                               saga_status VARCHAR(50),
+                                               ultimo_evento_saga_id_processado VARCHAR(100),
+                                               motivo_falha_saga TEXT,
                                                observacoes TEXT,
                                                data_abertura TIMESTAMP NOT NULL DEFAULT NOW(),
                                                data_fechamento TIMESTAMP,
@@ -490,4 +494,3 @@ SELECT setval(
   (SELECT COALESCE(MAX(id), 1) FROM ordem_servico.item_insumo),
   true
 );
-

@@ -4,19 +4,38 @@ import br.com.oficina48.infrastructure.messaging.event.DiagnosticoSolicitadoEven
 import br.com.oficina48.infrastructure.messaging.event.ExecucaoSolicitadaEvent;
 import br.com.oficina48.infrastructure.messaging.event.OrcamentoSolicitadoEvent;
 import io.awspring.cloud.sqs.operations.SqsTemplate;
-import org.springframework.stereotype.Component;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-@Component
 public class SqsProducer {
 
+    private static final Logger log =
+            LoggerFactory.getLogger(SqsProducer.class);
+
     private final SqsTemplate sqsTemplate;
+    private final boolean enabled;
 
     public SqsProducer(SqsTemplate sqsTemplate) {
         this.sqsTemplate = sqsTemplate;
+        this.enabled = true;
+    }
+
+    private SqsProducer() {
+        this.sqsTemplate = null;
+        this.enabled = false;
+    }
+
+    public static SqsProducer disabled() {
+        return new SqsProducer();
     }
 
     public void enviarDiagnosticoSolicitado(
             DiagnosticoSolicitadoEvent evento) {
+
+        if (!enabled) {
+            log.debug("SQS desabilitado; evento diagnostico-solicitado nao sera enviado.");
+            return;
+        }
 
         sqsTemplate.send(
                 "diagnostico-solicitado",
@@ -27,6 +46,11 @@ public class SqsProducer {
     public void enviarOrcamentoSolicitado(
             OrcamentoSolicitadoEvent evento) {
 
+        if (!enabled) {
+            log.debug("SQS desabilitado; evento orcamento-solicitado nao sera enviado.");
+            return;
+        }
+
         sqsTemplate.send(
                 "orcamento-solicitado",
                 evento
@@ -35,6 +59,11 @@ public class SqsProducer {
 
     public void enviarExecucaoSolicitada(
             ExecucaoSolicitadaEvent evento) {
+
+        if (!enabled) {
+            log.debug("SQS desabilitado; evento execucao-solicitada nao sera enviado.");
+            return;
+        }
 
         sqsTemplate.send(
                 "execucao-solicitada",

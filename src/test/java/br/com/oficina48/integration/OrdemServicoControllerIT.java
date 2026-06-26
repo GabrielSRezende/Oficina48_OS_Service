@@ -5,6 +5,7 @@ import br.com.oficina48.application.dto.OrdemServicoRequest;
 import br.com.oficina48.domain.enums.Combustivel;
 import br.com.oficina48.domain.enums.Cor;
 import br.com.oficina48.domain.enums.StatusOrdemServico;
+import br.com.oficina48.domain.enums.StatusSagaOrdemServico;
 import br.com.oficina48.domain.model.*;
 import br.com.oficina48.domain.repository.*;
 import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
@@ -31,6 +32,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -229,6 +231,8 @@ class OrdemServicoControllerIT {
 
         OrdemServico atualizada = ordemServicoRepository.buscarPorId(ordemServico.getId()).orElseThrow();
         assertEquals(StatusOrdemServico.EM_DIAGNOSTICO, atualizada.getStatus());
+        assertEquals(StatusSagaOrdemServico.DIAGNOSTICO_SOLICITADO, atualizada.getSagaStatus());
+        assertNotNull(atualizada.getSagaId());
     }
 
     @Test
@@ -289,6 +293,8 @@ class OrdemServicoControllerIT {
         ordemServico.setDataAbertura(LocalDateTime.now());
         ordemServico.setItensServico(List.of(itemServico));
         ordemServico.setStatus(StatusOrdemServico.EM_EXECUCAO);
+        ordemServico.setSagaId("saga-1");
+        ordemServico.setSagaStatus(StatusSagaOrdemServico.EXECUCAO_SOLICITADA);
         ordemServico.setVeiculo(veiculo);
         ordemServico = ordemServicoRepository.salvar(ordemServico);
 
@@ -299,6 +305,7 @@ class OrdemServicoControllerIT {
 
         OrdemServico atualizada = ordemServicoRepository.buscarPorId(ordemServico.getId()).orElseThrow();
         assertEquals(StatusOrdemServico.FINALIZADA, atualizada.getStatus());
+        assertEquals(StatusSagaOrdemServico.FINALIZADA, atualizada.getSagaStatus());
     }
 
     @Test
