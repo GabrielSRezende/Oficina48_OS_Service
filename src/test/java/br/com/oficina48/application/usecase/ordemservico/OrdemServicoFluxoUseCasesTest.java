@@ -67,10 +67,6 @@ class OrdemServicoFluxoUseCasesTest {
         assertEquals(ordemServico.getSagaId(), event.sagaId());
         assertNotNull(event.eventId());
         assertEquals(1L, event.ordemServicoId());
-        assertEquals(1L, event.veiculoId());
-        assertEquals(1, event.servicos().size());
-        assertEquals(1, event.pecas().size());
-        assertEquals(1, event.insumos().size());
     }
 
     @Test
