@@ -73,6 +73,7 @@ jobs:
       - name: Apply ConfigMap
         env:
           RDS_ENDPOINT: ${{ secrets.RDS_ENDPOINT }}
+          SQS_ENDPOINT: ${{ secrets.SQS_ENDPOINT }}
         run: |
           envsubst < k8s/configmap.yaml.tpl | kubectl apply -f -
 

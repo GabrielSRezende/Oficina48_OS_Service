@@ -5,6 +5,14 @@ spring:
     password: ${SPRING_DATASOURCE_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
+  cloud:
+    aws:
+      region:
+        static: us-east-1
+
+      sqs:
+        endpoint: ${SQS_ENDPOINT}
+
   jpa:
     hibernate:
       ddl-auto: update
