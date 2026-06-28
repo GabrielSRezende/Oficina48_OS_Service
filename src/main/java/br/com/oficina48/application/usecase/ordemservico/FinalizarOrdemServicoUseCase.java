@@ -95,54 +95,12 @@ public class FinalizarOrdemServicoUseCase {
 
     private FaturamentoSolicitadoEvent montarEvento(OrdemServico os) {
         return new FaturamentoSolicitadoEvent(
-                os.getSagaId(),
-                UUID.randomUUID().toString(),
-                LocalDateTime.now(),
                 os.getId(),
-                os.getVeiculo().getId(),
-                os.getVeiculo().getPlaca(),
-
-                os.getItensServico().stream()
-                        .map(i -> new ItemFaturamentoEvent(
-                                i.getServico().getNome(),
-                                BigDecimal.valueOf(i.getQuantidade()),
-                                i.getValorUnitario(),
-                                i.getValorUnitario()
-                                        .multiply(
-                                                BigDecimal.valueOf(
-                                                        i.getQuantidade()
-                                                )
-                                        )
-                        ))
-                        .toList(),
-
-                os.getItensPeca().stream()
-                        .map(i -> new ItemFaturamentoEvent(
-                                i.getPeca().getNome(),
-                                BigDecimal.valueOf(i.getQuantidade()),
-                                i.getValorUnitario(),
-                                i.getValorUnitario()
-                                        .multiply(
-                                                BigDecimal.valueOf(
-                                                        i.getQuantidade()
-                                                )
-                                        )
-                        ))
-                        .toList(),
-
-                os.getItensInsumo().stream()
-                        .map(i -> new ItemFaturamentoEvent(
-                                i.getInsumo().getNome(),
-                                i.getQuantidade(),
-                                i.getValorUnitario(),
-                                i.getValorUnitario()
-                                        .multiply(
-                                                i.getQuantidade()
-                                        )
-                        ))
-                        .toList(),
-
-                os.calcularOrcamento()
+                os.calcularOrcamento(),
+                os.getVeiculo().getCliente().getUsuario().getEmail(),
+                os.getVeiculo().getCliente().getNome(),
+                os.getVeiculo().getCliente().getDocumento(),
+                os.getObservacoes()
         );
     }
 }
