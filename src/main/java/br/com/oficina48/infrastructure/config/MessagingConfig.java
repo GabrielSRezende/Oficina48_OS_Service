@@ -6,6 +6,7 @@ import io.awspring.cloud.sqs.operations.SqsTemplate;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
 @Configuration
 public class MessagingConfig {
 
@@ -18,7 +19,6 @@ public class MessagingConfig {
     public SqsProducer sqsProducer(
             SqsTemplate sqsTemplate,
             ObjectMapper objectMapper) {
-
         return new SqsProducer(sqsTemplate, objectMapper);
     }
 
@@ -28,15 +28,6 @@ public class MessagingConfig {
             havingValue = "false"
     )
     public SqsProducer sqsProducerDisabled() {
-        return SqsProducer.disabled();
-    }
-
-    @Bean
-    @ConditionalOnProperty(
-            name = "app.messaging.sqs.enabled",
-            havingValue = "false"
-    )
-    public SqsProducer disabledSqsProducer() {
         return SqsProducer.disabled();
     }
 }

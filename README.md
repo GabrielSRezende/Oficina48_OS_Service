@@ -1,6 +1,6 @@
-# 🚗 Oficina48
+# 🚗 Oficina48 OS Service
 
-Sistema backend para gestão de uma oficina mecânica, contemplando o fluxo completo de atendimento, execução de serviços e acompanhamento de **Ordens de Serviço (OS)**.
+Microsserviço responsável pelo núcleo de **Ordens de Serviço (OS)**, **clientes**, **veículos** e **usuários/perfis** da plataforma Oficina48.
 
 Desenvolvido como parte do **Tech Challenge – Pós Tech FIAP**, a aplicação evoluiu de uma base funcional para um sistema cloud-native com práticas modernas de DevOps, IaC e orquestração de containers.
 
@@ -24,12 +24,12 @@ Desenvolvido como parte do **Tech Challenge – Pós Tech FIAP**, a aplicação 
 
 ## 📋 Descrição
 
-O **Oficina48** é um sistema REST que gerencia o ciclo completo de uma oficina mecânica:
+O **OS Service** é um sistema REST que gerencia o escopo operacional da ordem de serviço:
 
-- Cadastro de **clientes**, **peças** e **insumos**
+- Cadastro de **clientes**
+- Cadastro de **veículos**
 - Criação e acompanhamento de **Ordens de Serviço**
-- Controle de **orçamentos** (geração de arquivos)
-- Autenticação baseada em **JWT**, com perfis de **Administrador** e **Cliente**
+- Gestão de **usuários** e **perfis**
 
 A arquitetura segue os princípios de **Domain-Driven Design (DDD)** e **Arquitetura Hexagonal (Ports and Adapters)**, com regras de negócio centralizadas em Use Cases.
 

@@ -1,14 +1,9 @@
 package br.com.oficina48.domain.model;
 
-import br.com.oficina48.domain.enums.StatusOrdemServico;
-import br.com.oficina48.domain.enums.StatusSagaOrdemServico;
+import br.com.oficina48.domain.enums.*;
 import br.com.oficina48.infrastructure.exception.BusinessException;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
 
 public class OrdemServico {
 
@@ -16,17 +11,12 @@ public class OrdemServico {
     private LocalDateTime dataAbertura;
     private LocalDateTime dataFechamento;
     private LocalDateTime dataUltimaAlteracao;
+    private LocalDateTime deletedAt;
     private Veiculo veiculo;
     private StatusOrdemServico status;
     private String observacoes;
     private String sagaId;
-    private StatusSagaOrdemServico sagaStatus = StatusSagaOrdemServico.PENDENTE;
-    private String ultimoEventoSagaIdProcessado;
-    private String motivoFalhaSaga;
-
-    private List<ItemServico> itensServico = new ArrayList<>();
-    private List<ItemPeca> itensPeca = new ArrayList<>();
-    private List<ItemInsumo> itensInsumo = new ArrayList<>();
+    private MotivoErro motivoErro;
 
     public Long getId() {
         return id;
@@ -44,8 +34,16 @@ public class OrdemServico {
         return dataUltimaAlteracao;
     }
 
+    public LocalDateTime getDeletedAt() {
+        return deletedAt;
+    }
+
     public Veiculo getVeiculo() {
         return veiculo;
+    }
+
+    public String getSagaId() {
+        return sagaId;
     }
 
     public StatusOrdemServico getStatus() {
@@ -54,34 +52,6 @@ public class OrdemServico {
 
     public String getObservacoes() {
         return observacoes;
-    }
-
-    public String getSagaId() {
-        return sagaId;
-    }
-
-    public StatusSagaOrdemServico getSagaStatus() {
-        return sagaStatus;
-    }
-
-    public String getUltimoEventoSagaIdProcessado() {
-        return ultimoEventoSagaIdProcessado;
-    }
-
-    public String getMotivoFalhaSaga() {
-        return motivoFalhaSaga;
-    }
-
-    public List<ItemServico> getItensServico() {
-        return itensServico;
-    }
-
-    public List<ItemPeca> getItensPeca() {
-        return itensPeca;
-    }
-
-    public List<ItemInsumo> getItensInsumo() {
-        return itensInsumo;
     }
 
     public void setId(Long id) {
@@ -100,8 +70,16 @@ public class OrdemServico {
         this.dataUltimaAlteracao = dataUltimaAlteracao;
     }
 
+    public void setDeletedAt(LocalDateTime deletedAt) {
+        this.deletedAt = deletedAt;
+    }
+
     public void setVeiculo(Veiculo veiculo) {
         this.veiculo = veiculo;
+    }
+
+    public void setSagaId(String sagaId) {
+        this.sagaId = sagaId;
     }
 
     public void setStatus(StatusOrdemServico status) {
@@ -112,76 +90,7 @@ public class OrdemServico {
         this.observacoes = observacoes;
     }
 
-    public void setSagaId(String sagaId) {
-        this.sagaId = sagaId;
-    }
-
-    public void setSagaStatus(StatusSagaOrdemServico sagaStatus) {
-        this.sagaStatus = sagaStatus;
-    }
-
-    public void setUltimoEventoSagaIdProcessado(String ultimoEventoSagaIdProcessado) {
-        this.ultimoEventoSagaIdProcessado = ultimoEventoSagaIdProcessado;
-    }
-
-    public void setMotivoFalhaSaga(String motivoFalhaSaga) {
-        this.motivoFalhaSaga = motivoFalhaSaga;
-    }
-
-    public void setItensServico(List<ItemServico> itensServico) {
-        this.itensServico = itensServico;
-    }
-
-    public void setItensPeca(List<ItemPeca> itensPeca) {
-        this.itensPeca = itensPeca;
-    }
-
-    public void setItensInsumo(List<ItemInsumo> itensInsumo) {
-        this.itensInsumo = itensInsumo;
-    }
-
-    public BigDecimal calcularOrcamento() {
-        return calcularServicos()
-                .add(calcularPecas())
-                .add(calcularInsumos());
-    }
-
-    private BigDecimal calcularServicos() {
-        return itensServico.stream()
-                .map(ItemServico::calcularTotal)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
-    }
-
-    private BigDecimal calcularPecas() {
-        return itensPeca.stream()
-                .map(ItemPeca::calcularTotal)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
-    }
-
-    private BigDecimal calcularInsumos() {
-        return itensInsumo.stream()
-                .map(ItemInsumo::calcularTotal)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
-    }
-
-    public void adicionarServico(Servico servico, int quantidade) {
-        itensServico.add(new ItemServico(servico, quantidade, servico.getPrecoBase()));
-    }
-
-    public void adicionarPeca(Peca peca, int quantidade) {
-        itensPeca.add(new ItemPeca(peca, quantidade, peca.getPreco()));
-    }
-
-    public void adicionarInsumo(Insumo insumo, BigDecimal quantidade) {
-        itensInsumo.add(new ItemInsumo(insumo, quantidade, insumo.getPrecoUnitario()));
-    }
-
-    public void editarCompleta(
-            Veiculo veiculo,
-            String observacoes,
-            List<ItemServico> servicos,
-            List<ItemPeca> pecas,
-            List<ItemInsumo> insumos) {
+    public void editar(Veiculo veiculo, String observacoes) {
         if (!podeEditar()) {
             throw new IllegalStateException(
                     "Ordem de Serviço não pode ser editada no status " + status);
@@ -189,15 +98,7 @@ public class OrdemServico {
 
         this.veiculo = veiculo;
         this.observacoes = observacoes;
-
-        this.itensServico.clear();
-        this.itensServico.addAll(servicos);
-
-        this.itensPeca.clear();
-        this.itensPeca.addAll(pecas);
-
-        this.itensInsumo.clear();
-        this.itensInsumo.addAll(insumos);
+        this.dataUltimaAlteracao = LocalDateTime.now();
     }
 
     private boolean podeEditar() {
@@ -227,7 +128,6 @@ public class OrdemServico {
         }
         status = StatusOrdemServico.EM_EXECUCAO;
         this.dataUltimaAlteracao = LocalDateTime.now();
-        this.itensServico.forEach(ItemServico::iniciarExecucao);
     }
 
     public void finalizar() {
@@ -237,7 +137,6 @@ public class OrdemServico {
         status = StatusOrdemServico.FINALIZADA;
         this.dataUltimaAlteracao = LocalDateTime.now();
         this.dataFechamento = LocalDateTime.now();
-        this.itensServico.forEach(ItemServico::finalizarExecucao);
     }
 
     public void entregar() {
@@ -264,7 +163,7 @@ public class OrdemServico {
             throw new BusinessException("Só pode informar aprovação após aguardar aprovação");
         }
         status = StatusOrdemServico.EM_EXECUCAO;
-        this.itensServico.forEach(ItemServico::iniciarExecucao);
+        this.dataUltimaAlteracao = LocalDateTime.now();
     }
 
     public void recusarOrcamento() {
@@ -286,51 +185,15 @@ public class OrdemServico {
         this.dataUltimaAlteracao = LocalDateTime.now();
     }
 
-    public void iniciarSagaDiagnostico(String sagaId) {
-        this.sagaId = sagaId;
-        this.sagaStatus = StatusSagaOrdemServico.DIAGNOSTICO_SOLICITADO;
-        this.ultimoEventoSagaIdProcessado = null;
-        this.motivoFalhaSaga = null;
+    public MotivoErro getMotivoErro() {
+        return motivoErro;
     }
 
-    public void marcarOrcamentoSolicitado(String eventId) {
-        registrarEventoSagaProcessado(eventId);
-        this.sagaStatus = StatusSagaOrdemServico.ORCAMENTO_SOLICITADO;
-        this.motivoFalhaSaga = null;
+    public void setMotivoErro(MotivoErro motivoErro) {
+        this.motivoErro = motivoErro;
     }
 
-    public void marcarExecucaoSolicitada(String eventId) {
-        registrarEventoSagaProcessado(eventId);
-        this.sagaStatus = StatusSagaOrdemServico.EXECUCAO_SOLICITADA;
-        this.motivoFalhaSaga = null;
-    }
+    public void setMotivoErro(String motivoErroName) {
 
-    public void finalizarSaga(String eventId) {
-        registrarEventoSagaProcessado(eventId);
-        this.sagaStatus = StatusSagaOrdemServico.FINALIZADA;
-        this.motivoFalhaSaga = null;
-    }
-
-    public void cancelarSaga(String eventId, String motivo) {
-        registrarEventoSagaProcessado(eventId);
-        this.sagaStatus = StatusSagaOrdemServico.CANCELADA;
-        this.motivoFalhaSaga = motivo;
-    }
-
-    public void marcarSagaComFalha(String motivo) {
-        this.sagaStatus = StatusSagaOrdemServico.FALHA;
-        this.motivoFalhaSaga = motivo;
-    }
-
-    public boolean possuiEventoSagaDuplicado(String eventId) {
-        return eventId != null && Objects.equals(eventId, ultimoEventoSagaIdProcessado);
-    }
-
-    public boolean estaNaEtapaSaga(StatusSagaOrdemServico statusEsperado) {
-        return sagaStatus == statusEsperado;
-    }
-
-    private void registrarEventoSagaProcessado(String eventId) {
-        this.ultimoEventoSagaIdProcessado = eventId;
     }
 }

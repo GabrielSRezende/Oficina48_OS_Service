@@ -4,9 +4,6 @@ import br.com.oficina48.domain.enums.StatusOrdemServico;
 import br.com.oficina48.domain.model.OrdemServico;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
 import br.com.oficina48.infrastructure.messaging.event.DiagnosticoSolicitadoEvent;
-import br.com.oficina48.infrastructure.messaging.event.InsumoEvent;
-import br.com.oficina48.infrastructure.messaging.event.PecaEvent;
-import br.com.oficina48.infrastructure.messaging.event.ServicoEvent;
 import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,7 +25,6 @@ public class IniciarDiagnosticoOrdemServicoUseCase {
             OrdemServicoRepository repository,
             BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
             SqsProducer sqsProducer) {
-
         this.repository = repository;
         this.buscarOrdemServicoPorIdUseCase = buscarOrdemServicoPorIdUseCase;
         this.sqsProducer = sqsProducer;
@@ -44,13 +40,19 @@ public class IniciarDiagnosticoOrdemServicoUseCase {
                 : os.getDataAbertura();
 
         os.iniciarDiagnostico();
-        os.iniciarSagaDiagnostico(sagaId);
         repository.salvar(os);
 
         try {
-            sqsProducer.enviarDiagnosticoSolicitado(montarEvento(os));
+            sqsProducer.enviarDiagnosticoSolicitado(new DiagnosticoSolicitadoEvent(
+                    os.getSagaId(),
+                    UUID.randomUUID().toString(),
+                    LocalDateTime.now(),
+                    os.getId(),
+                    os.getVeiculo().getId(),
+                    os.getVeiculo().getPlaca(),
+                    os.getVeiculo().getModelo()
+            ));
         } catch (RuntimeException ex) {
-            os.marcarSagaComFalha("Falha ao publicar diagnostico-solicitado");
             repository.salvar(os);
             throw ex;
         }
@@ -61,42 +63,8 @@ public class IniciarDiagnosticoOrdemServicoUseCase {
         MDC.put("sagaId", os.getSagaId());
         MDC.put("statusAnterior", statusAnterior.name());
         MDC.put("status", os.getStatus().name());
-        MDC.put("sagaStatus", os.getSagaStatus().name());
         MDC.put("duracaoMs", String.valueOf(duracaoMs));
         log.info("ordem_status_alterado");
         MDC.clear();
-    }
-
-    private DiagnosticoSolicitadoEvent montarEvento(OrdemServico os) {
-        return new DiagnosticoSolicitadoEvent(
-                os.getSagaId(),
-                UUID.randomUUID().toString(),
-                LocalDateTime.now(),
-                os.getId()
-//                os.getVeiculo().getId(),
-//                os.getVeiculo().getPlaca(),
-//                os.getVeiculo().getModelo(),
-//                os.getItensServico().stream()
-//                        .map(item -> new ServicoEvent(
-//                                item.getServico().getId(),
-//                                item.getServico().getDescricao(),
-//                                item.getQuantidade()
-//                        ))
-//                        .toList(),
-//                os.getItensPeca().stream()
-//                        .map(item -> new PecaEvent(
-//                                item.getPeca().getId(),
-//                                item.getPeca().getNome(),
-//                                item.getQuantidade()
-//                        ))
-//                        .toList(),
-//                os.getItensInsumo().stream()
-//                        .map(item -> new InsumoEvent(
-//                                item.getInsumo().getId(),
-//                                item.getInsumo().getNome(),
-//                                item.getQuantidade()
-//                        ))
-//                        .toList()
-        );
     }
 }

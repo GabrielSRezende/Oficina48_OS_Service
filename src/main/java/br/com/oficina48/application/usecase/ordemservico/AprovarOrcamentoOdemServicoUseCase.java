@@ -28,7 +28,6 @@ public class AprovarOrcamentoOdemServicoUseCase {
             OrdemServicoRepository repository,
             BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
             SqsProducer sqsProducer) {
-
         this.repository = repository;
         this.buscarOrdemServicoPorIdUseCase = buscarOrdemServicoPorIdUseCase;
         this.sqsProducer = sqsProducer;
@@ -38,40 +37,21 @@ public class AprovarOrcamentoOdemServicoUseCase {
     public void executar(OrcamentoAprovadoEvent evento) {
         OrdemServico os = buscarOrdemServicoPorIdUseCase.executar(evento.ordemServicoId());
 
-        if (os.possuiEventoSagaDuplicado(evento.eventId())) {
-            log.info("evento_saga_duplicado_ignorado ordemId={} sagaId={} eventId={}",
-                    os.getId(), os.getSagaId(), evento.eventId());
-            return;
-        }
-
-        if (!os.estaNaEtapaSaga(StatusSagaOrdemServico.ORCAMENTO_SOLICITADO)) {
-            log.warn("evento_saga_fora_de_ordem ordemId={} sagaId={} eventId={} sagaStatus={}",
-                    os.getId(), os.getSagaId(), evento.eventId(), os.getSagaStatus());
-            return;
-        }
-
         StatusOrdemServico statusAnterior = os.getStatus();
-
         LocalDateTime entradaNoStatus = os.getDataUltimaAlteracao() != null
                 ? os.getDataUltimaAlteracao()
                 : os.getDataAbertura();
 
         os.aprovarOrcamento();
-        os.marcarExecucaoSolicitada(evento.eventId());
-
         repository.salvar(os);
 
         try {
-            sqsProducer.enviarExecucaoSolicitada(
-                    new ExecucaoSolicitadaEvent(
-                            os.getSagaId(),
-                            UUID.randomUUID().toString(),
-                            LocalDateTime.now(),
-                            os.getId()
-                    )
-            );
+            sqsProducer.enviarExecucaoSolicitada(new ExecucaoSolicitadaEvent(
+                    os.getSagaId(),
+                    LocalDateTime.now(),
+                    os.getId()
+            ));
         } catch (RuntimeException ex) {
-            os.marcarSagaComFalha("Falha ao publicar execucao-solicitada");
             repository.salvar(os);
             throw ex;
         }
@@ -82,7 +62,6 @@ public class AprovarOrcamentoOdemServicoUseCase {
         MDC.put("sagaId", os.getSagaId());
         MDC.put("statusAnterior", statusAnterior.name());
         MDC.put("status", os.getStatus().name());
-        MDC.put("sagaStatus", os.getSagaStatus().name());
         MDC.put("duracaoMs", String.valueOf(duracaoMs));
         log.info("ordem_status_alterado");
         MDC.clear();

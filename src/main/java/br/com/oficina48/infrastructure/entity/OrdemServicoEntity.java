@@ -1,13 +1,9 @@
 package br.com.oficina48.infrastructure.entity;
 
-import br.com.oficina48.domain.enums.StatusOrdemServico;
-import br.com.oficina48.domain.enums.StatusSagaOrdemServico;
+import br.com.oficina48.domain.enums.*;
 import jakarta.persistence.*;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Table(name = "ordem_servico", schema = "ordem_servico")
@@ -21,27 +17,6 @@ public class OrdemServicoEntity {
     @JoinColumn(name = "veiculo_id")
     private VeiculoEntity veiculo;
 
-    @OneToMany(
-            mappedBy = "ordemServico",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true
-    )
-    private List<ItemServicoEntity> itensServico = new ArrayList<>();
-
-    @OneToMany(
-            mappedBy = "ordemServico",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true
-    )
-    private List<ItemPecaEntity> itensPeca = new ArrayList<>();
-
-    @OneToMany(
-            mappedBy = "ordemServico",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true
-    )
-    private List<ItemInsumoEntity> itensInsumo = new ArrayList<>();
-
     @Enumerated(EnumType.STRING)
     private StatusOrdemServico status;
 
@@ -49,16 +24,6 @@ public class OrdemServicoEntity {
 
     @Column(name = "saga_id")
     private String sagaId;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "saga_status")
-    private StatusSagaOrdemServico sagaStatus;
-
-    @Column(name = "ultimo_evento_saga_id_processado")
-    private String ultimoEventoSagaIdProcessado;
-
-    @Column(name = "motivo_falha_saga")
-    private String motivoFalhaSaga;
 
     @Column(name = "data_abertura", nullable = false)
     private LocalDateTime dataAbertura;
@@ -69,11 +34,11 @@ public class OrdemServicoEntity {
     @Column(name = "data_ultima_alteracao")
     private LocalDateTime dataUltimaAlteracao;
 
-    @Column(name = "valor_orcamento", precision = 15, scale = 2)
-    private BigDecimal valorOrcamento;
-
     @Column(name = "deleted_at")
     private LocalDateTime deletedAt;
+
+    @Column(name = "motivo_erro")
+    private String motivoErro;
 
     public Long getId() {
         return id;
@@ -81,18 +46,6 @@ public class OrdemServicoEntity {
 
     public VeiculoEntity getVeiculo() {
         return veiculo;
-    }
-
-    public List<ItemServicoEntity> getItensServico() {
-        return itensServico;
-    }
-
-    public List<ItemPecaEntity> getItensPeca() {
-        return itensPeca;
-    }
-
-    public List<ItemInsumoEntity> getItensInsumo() {
-        return itensInsumo;
     }
 
     public StatusOrdemServico getStatus() {
@@ -107,18 +60,6 @@ public class OrdemServicoEntity {
         return sagaId;
     }
 
-    public StatusSagaOrdemServico getSagaStatus() {
-        return sagaStatus;
-    }
-
-    public String getUltimoEventoSagaIdProcessado() {
-        return ultimoEventoSagaIdProcessado;
-    }
-
-    public String getMotivoFalhaSaga() {
-        return motivoFalhaSaga;
-    }
-
     public LocalDateTime getDataAbertura() {
         return dataAbertura;
     }
@@ -130,15 +71,11 @@ public class OrdemServicoEntity {
     public LocalDateTime getDataUltimaAlteracao() {
         return dataUltimaAlteracao;
     }
-
-    public BigDecimal getValorOrcamento() {
-        return valorOrcamento;
-    }
     
     public LocalDateTime getDeletedAt() {
         return deletedAt;
     }
-        
+
     public void setId(Long id) {
         this.id = id;
     }
@@ -159,18 +96,6 @@ public class OrdemServicoEntity {
         this.sagaId = sagaId;
     }
 
-    public void setSagaStatus(StatusSagaOrdemServico sagaStatus) {
-        this.sagaStatus = sagaStatus;
-    }
-
-    public void setUltimoEventoSagaIdProcessado(String ultimoEventoSagaIdProcessado) {
-        this.ultimoEventoSagaIdProcessado = ultimoEventoSagaIdProcessado;
-    }
-
-    public void setMotivoFalhaSaga(String motivoFalhaSaga) {
-        this.motivoFalhaSaga = motivoFalhaSaga;
-    }
-
     public void setDataAbertura(LocalDateTime dataAbertura) {
         this.dataAbertura = dataAbertura;
     }
@@ -183,11 +108,16 @@ public class OrdemServicoEntity {
         this.dataUltimaAlteracao = dataUltimaAlteracao;
     }
 
-    public void setValorOrcamento(BigDecimal valorOrcamento) {
-        this.valorOrcamento = valorOrcamento;
-    }
-
     public void setDeletedAt(LocalDateTime deletedAt) {
         this.deletedAt = deletedAt;
+    }
+
+    public String getMotivoErro() {
+        return motivoErro;
+    }
+
+    public void setMotivoErro(MotivoErro motivoErro) {
+        if (motivoErro == null) return;
+        this.motivoErro = motivoErro.name();
     }
 }

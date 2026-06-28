@@ -1,9 +1,6 @@
 package br.com.oficina48.infrastructure.config;
 
-import br.com.oficina48.application.usecase.insumo.BuscarInsumoPorIdUseCase;
 import br.com.oficina48.application.usecase.ordemservico.*;
-import br.com.oficina48.application.usecase.peca.BuscarPecaPorIdUseCase;
-import br.com.oficina48.application.usecase.servico.BuscarServicoPorIdUseCase;
 import br.com.oficina48.application.usecase.usuario.BuscarUsuarioPorEmailUseCase;
 import br.com.oficina48.application.usecase.veiculo.BuscarVeiculoPorIdUseCase;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
@@ -15,11 +12,10 @@ import org.springframework.context.annotation.Configuration;
 public class OrdemServicoUseCaseConfig {
 
     @Bean
-    public CriarOrdemServicoUseCase criarOrdemServicoUseCase(OrdemServicoRepository repository,
-            BuscarVeiculoPorIdUseCase buscarVeiculoPorIdUseCase, BuscarServicoPorIdUseCase buscarServicoPorIdUseCase,
-            BuscarPecaPorIdUseCase buscarPecaPorIdUseCase, BuscarInsumoPorIdUseCase buscarInsumoPorIdUseCase) {
-        return new CriarOrdemServicoUseCase(repository, buscarVeiculoPorIdUseCase, buscarServicoPorIdUseCase,
-                buscarPecaPorIdUseCase, buscarInsumoPorIdUseCase);
+    public CriarOrdemServicoUseCase criarOrdemServicoUseCase(
+            OrdemServicoRepository repository,
+            BuscarVeiculoPorIdUseCase buscarVeiculoPorIdUseCase) {
+        return new CriarOrdemServicoUseCase(repository, buscarVeiculoPorIdUseCase);
     }
 
     @Bean
@@ -33,42 +29,14 @@ public class OrdemServicoUseCaseConfig {
     }
 
     @Bean
-    public AdicionarItensOrdemServicoUseCase adicionarItensOrdemServicoUseCase(OrdemServicoRepository repository,
-            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
-            AdicionarServicosOrdemServicoUseCase adicionarServicosOrdemServicoUseCase,
-            AdicionarPecasOrdemServicoUseCase adicionarPecasOrdemServicoUseCase,
-            AdicionarInsumosOrdemServicoUseCase adicionarInsumosOrdemServicoUseCase) {
-        return new AdicionarItensOrdemServicoUseCase(repository, buscarOrdemServicoPorIdUseCase,
-                adicionarServicosOrdemServicoUseCase, adicionarPecasOrdemServicoUseCase,
-                adicionarInsumosOrdemServicoUseCase);
-    }
-
-    @Bean
-    public AdicionarServicosOrdemServicoUseCase adicionarServicosOrdemServicoUseCase(
-            BuscarServicoPorIdUseCase buscarServicoPorIdUseCase) {
-        return new AdicionarServicosOrdemServicoUseCase(buscarServicoPorIdUseCase);
-    }
-
-    @Bean
-    public AdicionarPecasOrdemServicoUseCase adicionarPecasOrdemServicoUseCase(
-            BuscarPecaPorIdUseCase buscarPecaPorIdUseCase) {
-        return new AdicionarPecasOrdemServicoUseCase(buscarPecaPorIdUseCase);
-    }
-
-    @Bean
-    public AdicionarInsumosOrdemServicoUseCase adicionarInsumosOrdemServicoUseCase(
-            BuscarInsumoPorIdUseCase buscarInsumoPorIdUseCase) {
-        return new AdicionarInsumosOrdemServicoUseCase(buscarInsumoPorIdUseCase);
-    }
-
-    @Bean
     public EditarOrdemServicoUseCase editarOrdemServicoUseCase(
             BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
-            BuscarVeiculoPorIdUseCase buscarVeiculoPorIdUseCase, BuscarServicoPorIdUseCase buscarServicoPorIdUseCase,
-            BuscarPecaPorIdUseCase buscarPecaPorIdUseCase, BuscarInsumoPorIdUseCase buscarInsumoPorIdUseCase,
+            BuscarVeiculoPorIdUseCase buscarVeiculoPorIdUseCase,
             OrdemServicoRepository repository) {
-        return new EditarOrdemServicoUseCase(buscarOrdemServicoPorIdUseCase, buscarVeiculoPorIdUseCase,
-                buscarServicoPorIdUseCase, buscarPecaPorIdUseCase, buscarInsumoPorIdUseCase, repository);
+        return new EditarOrdemServicoUseCase(
+                buscarOrdemServicoPorIdUseCase,
+                buscarVeiculoPorIdUseCase,
+                repository);
     }
 
     @Bean
@@ -78,8 +46,10 @@ public class OrdemServicoUseCaseConfig {
     }
 
     @Bean
-    public FinalizarOrdemServicoUseCase finalizarOrdemServicoUseCase(OrdemServicoRepository repository,
-            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase, SqsProducer sqsProducer) {
+    public FinalizarOrdemServicoUseCase finalizarOrdemServicoUseCase(
+            OrdemServicoRepository repository,
+            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
+            SqsProducer sqsProducer) {
         return new FinalizarOrdemServicoUseCase(repository, buscarOrdemServicoPorIdUseCase, sqsProducer);
     }
 
@@ -114,28 +84,9 @@ public class OrdemServicoUseCaseConfig {
     }
 
     @Bean
-    public ListarTempoMedioServicosOrdemServicoUseCase listarTempoMedioServicosOrdemServicoUseCase(
-            OrdemServicoRepository repository) {
-        return new ListarTempoMedioServicosOrdemServicoUseCase(repository);
-    }
-
-    @Bean
     public ConsultarStatusOrdemServicoUseCase consultarStatusOrdemServicoUseCase(
             BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase) {
         return new ConsultarStatusOrdemServicoUseCase(buscarOrdemServicoPorIdUseCase);
-    }
-
-    @Bean
-    public AprovarOrcamentoOdemServicoUseCase aprovarOrcamentoOdemServicoUseCase(
-            OrdemServicoRepository repository,
-            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
-            SqsProducer sqsProducer) {
-
-        return new AprovarOrcamentoOdemServicoUseCase(
-                repository,
-                buscarOrdemServicoPorIdUseCase,
-                sqsProducer
-        );
     }
 
     @Bean
@@ -155,7 +106,6 @@ public class OrdemServicoUseCaseConfig {
             OrdemServicoRepository repository,
             BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
             SqsProducer sqsProducer) {
-
         return new IniciarDiagnosticoOrdemServicoUseCase(
                 repository,
                 buscarOrdemServicoPorIdUseCase,
@@ -168,7 +118,6 @@ public class OrdemServicoUseCaseConfig {
             OrdemServicoRepository repository,
             BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
             SqsProducer sqsProducer) {
-
         return new FinalizarDiagnosticoOrdemServicoUseCase(
                 repository,
                 buscarOrdemServicoPorIdUseCase,
@@ -177,13 +126,25 @@ public class OrdemServicoUseCaseConfig {
     }
 
     @Bean
-    public CancelarOrdemServicoUseCase cancelarOrdemServicoUseCase(
+    public AprovarOrcamentoOdemServicoUseCase aprovarOrcamentoOdemServicoUseCase(
             OrdemServicoRepository repository,
-            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase) {
-
-        return new CancelarOrdemServicoUseCase(
+            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
+            SqsProducer sqsProducer) {
+        return new AprovarOrcamentoOdemServicoUseCase(
                 repository,
-                buscarOrdemServicoPorIdUseCase
+                buscarOrdemServicoPorIdUseCase,
+                sqsProducer
+        );
+    }
+
+    @Bean
+    public TratarFalhaExecutionUseCase tratarFalhaExecutionUseCase(
+            OrdemServicoRepository repository,
+            BuscarOrdemServicoPorIdUseCase useCase,
+            SqsProducer sqsProducer
+    ) {
+        return new TratarFalhaExecutionUseCase(
+                repository, useCase, sqsProducer
         );
     }
 }

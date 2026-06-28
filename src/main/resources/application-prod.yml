@@ -51,3 +51,8 @@ management:
   metrics:
     tags:
       application: ${spring.application.name}
+
+app:
+  messaging:
+    sqs:
+      enabled: true
