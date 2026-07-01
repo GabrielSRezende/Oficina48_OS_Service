@@ -93,12 +93,22 @@ jobs:
           kubectl apply -f k8s/hpa.yaml
 
       - name: Rollout
+        id: rollout
         run: |
+          echo "🚀 Iniciando rollout restart..."
           kubectl rollout restart deployment/os-service
-
-          kubectl rollout status \
+          
+          echo "⏳ Monitorando rollout status (timeout: 600s)..."
+          if kubectl rollout status \
             deployment/os-service \
-            --timeout=600s
+            --timeout=600s; then
+            echo "✅ Rollout concluído com sucesso!"
+            echo "rollout_status=success" >> $GITHUB_OUTPUT
+          else
+            echo "❌ Rollout falhou ou timeout!"
+            echo "rollout_status=failed" >> $GITHUB_OUTPUT
+            exit 1
+          fi
 
       - name: Aguarda LoadBalancer
         id: lb
@@ -171,13 +181,82 @@ jobs:
       - name: Status do Cluster
         if: always()
         run: |
-          kubectl get pods -o wide || true
-          kubectl get svc -o wide || true
-          kubectl get hpa -o wide || true
+          mkdir -p /tmp/logs
+          
+          echo "=== PODS ===" | tee /tmp/logs/cluster-status.txt
+          kubectl get pods -o wide >> /tmp/logs/cluster-status.txt 2>&1 || true
+          echo "" >> /tmp/logs/cluster-status.txt
+          
+          echo "=== SERVICES ===" >> /tmp/logs/cluster-status.txt
+          kubectl get svc -o wide >> /tmp/logs/cluster-status.txt 2>&1 || true
+          echo "" >> /tmp/logs/cluster-status.txt
+          
+          echo "=== HPA ===" >> /tmp/logs/cluster-status.txt
+          kubectl get hpa -o wide >> /tmp/logs/cluster-status.txt 2>&1 || true
+          echo "" >> /tmp/logs/cluster-status.txt
+          
+          echo "=== DEPLOYMENT ===" >> /tmp/logs/cluster-status.txt
+          kubectl describe deployment os-service >> /tmp/logs/cluster-status.txt 2>&1 || true
+          echo "" >> /tmp/logs/cluster-status.txt
+          
+          echo "=== EVENTOS ===" >> /tmp/logs/cluster-status.txt
+          kubectl get events --sort-by='.lastTimestamp' >> /tmp/logs/cluster-status.txt 2>&1 || true
+          
+          cat /tmp/logs/cluster-status.txt
 
-      - name: Logs da Aplicacao
+      - name: Captura Logs da Aplicação
         if: always()
         run: |
-          kubectl logs \
-            -l app=os-service \
-            --tail=100 || true
+          mkdir -p /tmp/logs
+          
+          echo "=== LOGS ATUAIS ===" | tee /tmp/logs/app-logs.txt
+          kubectl logs -l app=os-service --tail=500 --timestamps=true >> /tmp/logs/app-logs.txt 2>&1 || true
+          
+          echo "" >> /tmp/logs/app-logs.txt
+          echo "=== LOGS ANTERIORES (POD QUE FALHOU) ===" >> /tmp/logs/app-logs.txt
+          kubectl logs -l app=os-service --previous --tail=500 --timestamps=true >> /tmp/logs/app-logs.txt 2>&1 || true
+          
+          echo "" >> /tmp/logs/app-logs.txt
+          echo "=== LOGS TODOS OS CONTAINERS ===" >> /tmp/logs/app-logs.txt
+          kubectl logs -l app=os-service --all-containers=true >> /tmp/logs/app-logs.txt 2>&1 || true
+          
+          cat /tmp/logs/app-logs.txt
+
+      - name: Captura Descrição dos Pods
+        if: always()
+        run: |
+          mkdir -p /tmp/logs
+          
+          echo "=== POD DETAILS ===" | tee /tmp/logs/pod-details.txt
+          kubectl describe pod -l app=os-service >> /tmp/logs/pod-details.txt 2>&1 || true
+          
+          echo "" >> /tmp/logs/pod-details.txt
+          echo "=== DEPLOYMENT DETAILS ===" >> /tmp/logs/pod-details.txt
+          kubectl describe deployment os-service >> /tmp/logs/pod-details.txt 2>&1 || true
+          
+          cat /tmp/logs/pod-details.txt
+
+      - name: Upload logs como artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-logs-${{ github.run_number }}
+          path: /tmp/logs/
+          retention-days: 7
+
+      - name: Resumo da Execução
+        if: always()
+        run: |
+          ROLLOUT_STATUS="${{ steps.rollout.outputs.rollout_status }}"
+          
+          echo "### 📊 Resumo do Deploy" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Status:** ${{ job.status }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Rollout:** ${ROLLOUT_STATUS:-pending}" >> $GITHUB_STEP_SUMMARY
+          echo "**Cluster:** $CLUSTER_NAME" >> $GITHUB_STEP_SUMMARY
+          echo "**Região:** $AWS_REGION" >> $GITHUB_STEP_SUMMARY
+          echo "**Run:** ${{ github.run_number }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "📁 **Logs disponíveis em:** Artifacts → deployment-logs-${{ github.run_number }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Arquivos:** cluster-status.txt, app-logs.txt, pod-details.txt" >> $GITHUB_STEP_SUMMARY
