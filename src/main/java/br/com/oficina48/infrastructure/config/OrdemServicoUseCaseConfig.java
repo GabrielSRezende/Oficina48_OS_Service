@@ -1,6 +1,7 @@
 package br.com.oficina48.infrastructure.config;
 
 import br.com.oficina48.application.usecase.ordemservico.*;
+import br.com.oficina48.application.service.OrcamentoTotalCalculatorService;
 import br.com.oficina48.application.usecase.usuario.BuscarUsuarioPorEmailUseCase;
 import br.com.oficina48.application.usecase.veiculo.BuscarVeiculoPorIdUseCase;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
@@ -117,11 +118,13 @@ public class OrdemServicoUseCaseConfig {
     public FinalizarDiagnosticoOrdemServicoUseCase finalizarDiagnosticoOrdemServicoUseCase(
             OrdemServicoRepository repository,
             BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
-            SqsProducer sqsProducer) {
+            SqsProducer sqsProducer,
+            OrcamentoTotalCalculatorService calculatorService) {
         return new FinalizarDiagnosticoOrdemServicoUseCase(
                 repository,
                 buscarOrdemServicoPorIdUseCase,
-                sqsProducer
+                sqsProducer,
+                calculatorService
         );
     }
 
