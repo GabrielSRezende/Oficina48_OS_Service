@@ -12,6 +12,7 @@ spring:
       sqs:
         endpoint: ${SQS_ENDPOINT}
         enabled: true
+        queue-attribute-resolution-strategy: INSPECT
       credentials:
         instance-profile: true
 
