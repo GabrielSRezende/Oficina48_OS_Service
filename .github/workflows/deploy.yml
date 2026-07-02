@@ -70,24 +70,6 @@ jobs:
             --region $AWS_REGION \
             --name $CLUSTER_NAME
 
-      - name: Debug - Validar SQS Endpoint
-        env:
-          SQS_ENDPOINT: ${{ secrets.SQS_ENDPOINT }}
-        run: |
-          echo "🔍 Validando SQS_ENDPOINT..."
-          
-          # Valida formato da URL
-          if [[ $SQS_ENDPOINT =~ ^https://sqs\. ]]; then
-            echo "✅ SQS_ENDPOINT tem formato válido"
-            echo "   Scheme: https"
-            echo "   Service: sqs"
-            echo "   Region: $(echo $SQS_ENDPOINT | cut -d. -f2)"
-          else
-            echo "❌ ERRO: SQS_ENDPOINT inválido!"
-            echo "   Esperado: https://sqs.REGION.amazonaws.com"
-            exit 1
-          fi
-
       - name: Apply ConfigMap
         env:
           RDS_ENDPOINT: ${{ secrets.RDS_ENDPOINT }}
@@ -168,6 +150,47 @@ jobs:
           echo "============================================="
           echo " LB URL: http://${URL}"
           echo "============================================="
+
+      # -------------------------
+      # 5) New Relic - Helm
+      # -------------------------
+      - name: Instala Helm
+        uses: azure/setup-helm@v3
+        with:
+          version: latest
+
+      - name: Recria secret New Relic no namespace newrelic
+        run: |
+          kubectl create namespace newrelic --dry-run=client -o yaml | kubectl apply -f -
+          kubectl create secret generic newrelic-license \
+            --from-literal=licenseKey='${{ secrets.NEW_RELIC_LICENSE_KEY }}' \
+            --namespace newrelic \
+            --dry-run=client -o yaml | kubectl apply -f -
+
+      - name: Adiciona repo New Relic no Helm
+        run: helm repo add newrelic https://helm-charts.newrelic.com && helm repo update
+
+      - name: Instala agente New Relic no EKS
+        run: |
+          helm upgrade --install newrelic-bundle newrelic/nri-bundle \
+            --namespace newrelic \
+            --create-namespace \
+            --set global.licenseKey='${{ secrets.NEW_RELIC_LICENSE_KEY }}' \
+            --set global.cluster=${{ env.CLUSTER_NAME }} \
+            --set newrelic-infrastructure.enabled=true \
+            --set newrelic-infrastructure.privileged=true \
+            --set kube-state-metrics.enabled=true \
+            --set nri-kube-events.enabled=true \
+            --set newrelic-logging.enabled=true \
+            --set newrelic-logging.fluentBit.criEnabled=true \
+            --set global.nrStaging=false \
+            --set global.endpoint=https://metric-api.newrelic.com \
+            --timeout 300s || true
+
+      - name: Restart Fluentbit
+        run: |
+          kubectl rollout restart daemonset/newrelic-bundle-newrelic-logging -n newrelic || true
+          kubectl rollout status daemonset/newrelic-bundle-newrelic-logging -n newrelic --timeout=120s || true
 
       - name: Instala PyNaCl
         run: pip install PyNaCl
