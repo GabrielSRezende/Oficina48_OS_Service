@@ -70,26 +70,23 @@ jobs:
             --region $AWS_REGION \
             --name $CLUSTER_NAME
 
-      - name: Debug - Validar Variáveis
+      - name: Debug - Validar SQS Endpoint
         env:
-          RDS_ENDPOINT: ${{ secrets.RDS_ENDPOINT }}
           SQS_ENDPOINT: ${{ secrets.SQS_ENDPOINT }}
         run: |
-          echo "📋 VARIÁVEIS DE CONFIGURAÇÃO:"
-          echo "RDS_ENDPOINT: ${RDS_ENDPOINT:0:30}..."
-          echo "SQS_ENDPOINT: ${SQS_ENDPOINT:0:50}..."
+          echo "🔍 Validando SQS_ENDPOINT..."
           
-          if [ -z "$SQS_ENDPOINT" ]; then
-            echo "❌ ERRO: SQS_ENDPOINT está vazio!"
+          # Valida formato da URL
+          if [[ $SQS_ENDPOINT =~ ^https://sqs\. ]]; then
+            echo "✅ SQS_ENDPOINT tem formato válido"
+            echo "   Scheme: https"
+            echo "   Service: sqs"
+            echo "   Region: $(echo $SQS_ENDPOINT | cut -d. -f2)"
+          else
+            echo "❌ ERRO: SQS_ENDPOINT inválido!"
+            echo "   Esperado: https://sqs.REGION.amazonaws.com"
             exit 1
           fi
-          
-          if [ -z "$RDS_ENDPOINT" ]; then
-            echo "❌ ERRO: RDS_ENDPOINT está vazio!"
-            exit 1
-          fi
-          
-          echo "✅ Variáveis validadas"
 
       - name: Apply ConfigMap
         env:
