@@ -290,6 +290,27 @@ jobs:
           path: /tmp/logs/
           retention-days: 7
 
+      - name: Debug New Relic
+        if: always()
+        run: |
+          echo "==== PODS NEWRELIC ===="
+          kubectl get pods -n newrelic -o wide
+
+          echo ""
+          echo "==== DAEMONSETS ===="
+          kubectl get daemonset -n newrelic
+
+          echo ""
+          echo "==== EVENTS ===="
+          kubectl get events -n newrelic --sort-by='.lastTimestamp' || true
+
+          echo ""
+          echo "==== LOGS FLUENTBIT ===="
+          kubectl logs \
+            -n newrelic \
+            -l app.kubernetes.io/name=newrelic-logging \
+            --tail=100 || true
+
       - name: Resumo da Execução
         if: always()
         run: |
