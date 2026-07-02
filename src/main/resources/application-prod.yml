@@ -9,9 +9,11 @@ spring:
     aws:
       region:
         static: us-east-1
-
       sqs:
         endpoint: ${SQS_ENDPOINT}
+        enabled: true
+      credentials:
+        instance-profile: true
 
   jpa:
     hibernate:
@@ -30,10 +32,10 @@ spring:
 logging:
   level:
     org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping: TRACE
+    io.awspring.cloud: DEBUG
 
 security:
   jwt:
-
 
 management:
   endpoints:
