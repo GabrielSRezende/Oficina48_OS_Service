@@ -70,12 +70,36 @@ jobs:
             --region $AWS_REGION \
             --name $CLUSTER_NAME
 
+      - name: Debug - Validar Variáveis
+        env:
+          RDS_ENDPOINT: ${{ secrets.RDS_ENDPOINT }}
+          SQS_ENDPOINT: ${{ secrets.SQS_ENDPOINT }}
+        run: |
+          echo "📋 VARIÁVEIS DE CONFIGURAÇÃO:"
+          echo "RDS_ENDPOINT: ${RDS_ENDPOINT:0:30}..."
+          echo "SQS_ENDPOINT: ${SQS_ENDPOINT:0:50}..."
+          
+          if [ -z "$SQS_ENDPOINT" ]; then
+            echo "❌ ERRO: SQS_ENDPOINT está vazio!"
+            exit 1
+          fi
+          
+          if [ -z "$RDS_ENDPOINT" ]; then
+            echo "❌ ERRO: RDS_ENDPOINT está vazio!"
+            exit 1
+          fi
+          
+          echo "✅ Variáveis validadas"
+
       - name: Apply ConfigMap
         env:
           RDS_ENDPOINT: ${{ secrets.RDS_ENDPOINT }}
           SQS_ENDPOINT: ${{ secrets.SQS_ENDPOINT }}
         run: |
+          echo "Aplicando ConfigMap com:"
+          echo "  SQS_ENDPOINT: ${SQS_ENDPOINT:0:50}..."
           envsubst < k8s/configmap.yaml.tpl | kubectl apply -f -
+          echo "✅ ConfigMap aplicado"
 
       - name: Apply Secret
         run: |
@@ -83,6 +107,7 @@ jobs:
             --from-literal=SPRING_DATASOURCE_PASSWORD='${{ secrets.DB_PASSWORD }}' \
             --from-literal=NEW_RELIC_LICENSE_KEY='${{ secrets.NEW_RELIC_LICENSE_KEY }}' \
             --dry-run=client -o yaml | kubectl apply -f -
+          echo "✅ Secret aplicado"
 
       - name: Deploy Application
         run: |
@@ -91,6 +116,7 @@ jobs:
 
           kubectl apply -f k8s/service.yaml
           kubectl apply -f k8s/hpa.yaml
+          echo "✅ Deployment aplicado"
 
       - name: Rollout
         id: rollout
@@ -98,10 +124,10 @@ jobs:
           echo "🚀 Iniciando rollout restart..."
           kubectl rollout restart deployment/os-service
           
-          echo "⏳ Monitorando rollout status (timeout: 600s)..."
+          echo "⏳ Monitorando rollout status (timeout: 180s / 3 minutos)..."
           if kubectl rollout status \
             deployment/os-service \
-            --timeout=600s; then
+            --timeout=180s; then
             echo "✅ Rollout concluído com sucesso!"
             echo "rollout_status=success" >> $GITHUB_OUTPUT
           else
