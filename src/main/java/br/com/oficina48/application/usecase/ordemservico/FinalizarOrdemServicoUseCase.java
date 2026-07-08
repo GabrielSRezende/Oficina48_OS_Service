@@ -73,4 +73,15 @@ public class FinalizarOrdemServicoUseCase {
         log.info("ordem_status_alterado");
         MDC.clear();
     }
+
+    private FaturamentoSolicitadoEvent montarEvento(OrdemServico os) {
+        return new FaturamentoSolicitadoEvent(
+                os.getId(),
+                os.calcularOrcamento(),
+                os.getVeiculo().getCliente().getUsuario().getEmail(),
+                os.getVeiculo().getCliente().getNome(),
+                os.getVeiculo().getCliente().getDocumento(),
+                os.getObservacoes()
+        );
+    }
 }
