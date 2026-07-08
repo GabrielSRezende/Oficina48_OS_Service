@@ -3,9 +3,11 @@ package br.com.oficina48.infrastructure.messaging.consumer;
 import br.com.oficina48.application.usecase.ordemservico.FinalizarDiagnosticoOrdemServicoUseCase;
 import br.com.oficina48.infrastructure.messaging.event.DiagnosticoFinalizadoEvent;
 import io.awspring.cloud.sqs.annotation.SqsListener;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
+@Slf4j
 @Component
 @ConditionalOnProperty(
         name = "app.messaging.sqs.enabled",
@@ -22,14 +24,9 @@ public class DiagnosticoFinalizadoConsumer {
         this.useCase = useCase;
     }
 
-    @SqsListener("${queue.diagnostico-finalizado}${SUFIXO_LOCAL:}")
+    @SqsListener("${queue.diagnostico-finalizado:diagnostico-finalizado}")
     public void receber(DiagnosticoFinalizadoEvent evento) {
-
-        System.out.println("================================");
-        System.out.println("MENSAGEM RECEBIDA");
-        System.out.println("OS: " + evento.ordemServicoId());
-        System.out.println("================================");
-
+        log.info("\nMensagem recebida em: diagnostico-finalizado. Mensagem: \n{}", evento);
         useCase.executar(evento);
     }
 }

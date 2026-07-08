@@ -37,14 +37,14 @@ public class FinalizarDiagnosticoOrdemServicoUseCase {
         OrdemServico os = buscarOrdemServicoPorIdUseCase.executar(evento.ordemServicoId());
 
         os.aguardarAprovacao();
-        repository.salvar(os);
 
-        var valorTotal = calculatorService.calcular(
+        os.setValorOrcamento(calculatorService.calcular(
                 evento.insumos(),
                 evento.pecas(),
                 evento.servicos()
-        );
+        ));
 
+        repository.salvar(os);
         try {
             sqsProducer.enviarOrcamentoSolicitado(new OrcamentoSolicitadoEvent(
                     os.getSagaId(),
@@ -52,7 +52,7 @@ public class FinalizarDiagnosticoOrdemServicoUseCase {
                     os.getId(),
                     os.getVeiculo().getId(),
                     os.getVeiculo().getPlaca(),
-                    valorTotal
+                    os.getValorOrcamento()
             ));
         } catch (RuntimeException ex) {
             repository.salvar(os);
