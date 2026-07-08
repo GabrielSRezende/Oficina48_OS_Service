@@ -1,7 +1,6 @@
 package br.com.oficina48.application.usecase.ordemservico;
 
 import br.com.oficina48.domain.enums.StatusOrdemServico;
-import br.com.oficina48.domain.enums.StatusSagaOrdemServico;
 import br.com.oficina48.domain.model.OrdemServico;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
 import br.com.oficina48.infrastructure.messaging.event.ExecucaoSolicitadaEvent;
@@ -14,7 +13,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 public class AprovarOrcamentoOdemServicoUseCase {
 

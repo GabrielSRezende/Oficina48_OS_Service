@@ -1,5 +1,6 @@
 package br.com.oficina48.infrastructure.messaging.event;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public record FaturamentoSolicitadoEvent(
@@ -8,6 +9,7 @@ public record FaturamentoSolicitadoEvent(
         LocalDateTime occurredAt,
         Long ordemServicoId,
         Long veiculoId,
-        String placaVeiculo
+        String placaVeiculo,
+        BigDecimal valor
 ) {
 }

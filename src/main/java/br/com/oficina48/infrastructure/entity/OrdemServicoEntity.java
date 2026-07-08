@@ -3,6 +3,7 @@ package br.com.oficina48.infrastructure.entity;
 import br.com.oficina48.domain.enums.*;
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
@@ -39,6 +40,9 @@ public class OrdemServicoEntity {
 
     @Column(name = "motivo_erro")
     private String motivoErro;
+
+    @Column(name = "valor_orcamento")
+    private BigDecimal valorOrcamento;
 
     public Long getId() {
         return id;
@@ -119,5 +123,13 @@ public class OrdemServicoEntity {
     public void setMotivoErro(MotivoErro motivoErro) {
         if (motivoErro == null) return;
         this.motivoErro = motivoErro.name();
+    }
+
+    public BigDecimal getValorOrcamento() {
+        return valorOrcamento;
+    }
+
+    public void setValorOrcamento(BigDecimal valorOrcamento) {
+        this.valorOrcamento = valorOrcamento;
     }
 }

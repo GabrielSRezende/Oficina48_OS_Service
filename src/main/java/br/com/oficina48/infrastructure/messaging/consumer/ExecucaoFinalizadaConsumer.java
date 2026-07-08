@@ -22,7 +22,7 @@ public class ExecucaoFinalizadaConsumer {
         this.useCase = useCase;
     }
 
-    @SqsListener("execucao-finalizada")
+    @SqsListener("${queue.execucao-finalizada}${SUFIXO_LOCAL:}")
     public void receber(ExecucaoFinalizadaEvent evento) {
 
         useCase.executar(evento);

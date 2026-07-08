@@ -22,7 +22,7 @@ public class OrcamentoReprovadoConsumer {
         this.useCase = useCase;
     }
 
-    @SqsListener("orcamento-reprovado")
+    @SqsListener("${queue.orcamento-reprovado}${SUFIXO_LOCAL:}")
     public void receber(
             OrcamentoReprovadoEvent evento) {
 

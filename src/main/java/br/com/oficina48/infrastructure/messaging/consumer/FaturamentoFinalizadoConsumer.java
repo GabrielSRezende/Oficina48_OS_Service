@@ -23,7 +23,7 @@ public class FaturamentoFinalizadoConsumer {
         this.useCase = useCase;
     }
 
-    @SqsListener("faturamento-concluido")
+    @SqsListener("${queue.faturamento-concluido}${SUFIXO_LOCAL:}")
     public void receber(
             FaturamentoConcluidoEvent evento) {
 

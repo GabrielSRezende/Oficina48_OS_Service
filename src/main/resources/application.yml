@@ -17,3 +17,16 @@ app:
       enabled: true
 
 orcamento:
+
+
+queue:
+  diagnostico-solicitado: "diagnostico-solicitado"
+  execucao-solicitada: "execucao-solicitada"
+  falha-execution-service: "falha-execution-service"
+  orcamento-reprovado: "orcamento-reprovado"
+  faturamento-concluido: "faturamento-concluido"
+  execucao-finalizada: "execucao-finalizada"
+  diagnostico-finalizado: "diagnostico-finalizado"
+  orcamento-aprovado: "orcamento-aprovado"
+  orcamento-solicitado: "orcamento-solicitado"
+  faturamento-solicitado: "faturamento-solicitado"

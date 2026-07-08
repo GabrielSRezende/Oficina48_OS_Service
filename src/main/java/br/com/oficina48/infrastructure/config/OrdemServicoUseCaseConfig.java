@@ -142,12 +142,8 @@ public class OrdemServicoUseCaseConfig {
 
     @Bean
     public TratarFalhaExecutionUseCase tratarFalhaExecutionUseCase(
-            OrdemServicoRepository repository,
-            BuscarOrdemServicoPorIdUseCase useCase,
-            SqsProducer sqsProducer
+            OrdemServicoRepository repository
     ) {
-        return new TratarFalhaExecutionUseCase(
-                repository, useCase, sqsProducer
-        );
+        return new TratarFalhaExecutionUseCase(repository);
     }
 }

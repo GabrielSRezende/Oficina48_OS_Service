@@ -14,6 +14,8 @@ public interface OrdemServicoJpaRepository extends JpaRepository<OrdemServicoEnt
 
     Optional<OrdemServicoEntity> findByIdAndDeletedAtIsNull(Long id);
 
+    Optional<OrdemServicoEntity> findBySagaIdAndDeletedAtIsNull(String sagaId);
+
     @Query("""
                 select os
                 from OrdemServicoEntity os

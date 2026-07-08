@@ -22,7 +22,7 @@ public class DiagnosticoFinalizadoConsumer {
         this.useCase = useCase;
     }
 
-    @SqsListener("diagnostico-finalizado")
+    @SqsListener("${queue.diagnostico-finalizado}${SUFIXO_LOCAL:}")
     public void receber(DiagnosticoFinalizadoEvent evento) {
 
         System.out.println("================================");

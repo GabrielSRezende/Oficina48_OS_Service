@@ -3,6 +3,7 @@ package br.com.oficina48.domain.model;
 import br.com.oficina48.domain.enums.*;
 import br.com.oficina48.infrastructure.exception.BusinessException;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public class OrdemServico {
@@ -17,6 +18,7 @@ public class OrdemServico {
     private String observacoes;
     private String sagaId;
     private MotivoErro motivoErro;
+    private BigDecimal valorOrcamento;
 
     public Long getId() {
         return id;
@@ -88,6 +90,14 @@ public class OrdemServico {
 
     public void setObservacoes(String observacoes) {
         this.observacoes = observacoes;
+    }
+
+    public BigDecimal getValorOrcamento() {
+        return valorOrcamento;
+    }
+
+    public void setValorOrcamento(BigDecimal valorOrcamento) {
+        this.valorOrcamento = valorOrcamento;
     }
 
     public void editar(Veiculo veiculo, String observacoes) {
@@ -194,6 +204,11 @@ public class OrdemServico {
     }
 
     public void setMotivoErro(String motivoErroName) {
+        if (motivoErroName == null || motivoErroName.isBlank()) {
+            this.motivoErro = null;
+            return;
+        }
 
+        this.motivoErro = MotivoErroExecution.valueOf(motivoErroName.trim().toUpperCase());
     }
 }

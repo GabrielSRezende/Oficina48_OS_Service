@@ -1,5 +1,6 @@
 package br.com.oficina48.infrastructure.messaging.producer;
 
+import br.com.oficina48.infrastructure.config.QueueProperties;
 import br.com.oficina48.infrastructure.messaging.event.DiagnosticoSolicitadoEvent;
 import br.com.oficina48.infrastructure.messaging.event.ExecucaoSolicitadaEvent;
 import br.com.oficina48.infrastructure.messaging.event.FaturamentoSolicitadoEvent;
@@ -16,17 +17,20 @@ public class SqsProducer {
 
     private final SqsTemplate sqsTemplate;
     private final ObjectMapper objectMapper;
+    private final QueueProperties queueProperties;
     private final boolean enabled;
 
-    public SqsProducer(SqsTemplate sqsTemplate, ObjectMapper objectMapper) {
+    public SqsProducer(SqsTemplate sqsTemplate, ObjectMapper objectMapper, QueueProperties queueProperties) {
         this.sqsTemplate = sqsTemplate;
         this.objectMapper = objectMapper;
+        this.queueProperties = queueProperties;
         this.enabled = true;
     }
 
     private SqsProducer() {
         this.sqsTemplate = null;
         this.objectMapper = null;
+        this.queueProperties = null;
         this.enabled = false;
     }
 
@@ -43,7 +47,7 @@ public class SqsProducer {
         try {
             String json = objectMapper.writeValueAsString(evento);
             sqsTemplate.send(to -> to
-                    .queue("diagnostico-solicitado")
+                    .queue(queueProperties.diagnosticoSolicitado())
                     .payload(json)
             );
         } catch (JsonProcessingException e) {
@@ -61,7 +65,7 @@ public class SqsProducer {
         try {
             String json = objectMapper.writeValueAsString(evento);
             sqsTemplate.send(to -> to
-                    .queue("orcamento-solicitado")
+                    .queue(queueProperties.orcamentoSolicitado())
                     .payload(json)
             );
         } catch (JsonProcessingException e) {
@@ -79,7 +83,7 @@ public class SqsProducer {
         try {
             String json = objectMapper.writeValueAsString(evento);
             sqsTemplate.send(to -> to
-                    .queue("execucao-solicitada")
+                    .queue(queueProperties.execucaoSolicitada())
                     .payload(json)
             );
         } catch (JsonProcessingException e) {
@@ -97,7 +101,7 @@ public class SqsProducer {
         try {
             String json = objectMapper.writeValueAsString(evento);
             sqsTemplate.send(to -> to
-                    .queue("faturamento-solicitado")
+                    .queue(queueProperties.faturamentoSolicitado())
                     .payload(json)
             );
         } catch (JsonProcessingException e) {

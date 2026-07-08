@@ -22,11 +22,12 @@ public class FalhaDiagnosticoConsumer {
         this.useCase = useCase;
     }
 
-    @SqsListener("falha-execution-service")
+    @SqsListener("${queue.falha-execution-service}${SUFIXO_LOCAL:}")
     public void receber(FalhaConsumerEvent evento) {
 
         System.out.println("================================");
-        System.out.println("MENSAGEM RECEBIDA");
+        System.out.printf("MENSAGEM RECEBIDA NA CLASSE: [%s]".formatted(this.getClass().getCanonicalName()));
+        System.out.printf("MENSAGEM: [%s]".formatted(evento));
         System.out.println("OS: " + evento.ordemServicoId());
         System.out.println("================================");
 

@@ -15,6 +15,8 @@ public interface OrdemServicoRepository {
 
     Optional<OrdemServico> buscarPorId(Long id);
 
+    Optional<OrdemServico> buscarPorSagaId(String sagaId);
+
     List<OrdemServico> buscarTodasOSCliente(Long usuarioId);
 
     Optional<OrdemServico> buscarPorIdEUsuario(Long ordemServicoId, Long usuarioId);

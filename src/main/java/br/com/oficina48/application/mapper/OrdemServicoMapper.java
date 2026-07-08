@@ -30,6 +30,7 @@ public class OrdemServicoMapper {
         entity.setDataFechamento(ordem.getDataFechamento());
         entity.setDataUltimaAlteracao(ordem.getDataUltimaAlteracao());
         entity.setDeletedAt(ordem.getDeletedAt());
+        entity.setValorOrcamento(ordem.getValorOrcamento());
         return entity;
     }
 
@@ -49,6 +50,7 @@ public class OrdemServicoMapper {
         ordem.setDataFechamento(entity.getDataFechamento());
         ordem.setDataUltimaAlteracao(entity.getDataUltimaAlteracao());
         ordem.setDeletedAt(entity.getDeletedAt());
+        ordem.setValorOrcamento(entity.getValorOrcamento());
         return ordem;
     }
 

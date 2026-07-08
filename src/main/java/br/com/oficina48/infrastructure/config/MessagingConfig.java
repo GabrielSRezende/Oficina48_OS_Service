@@ -18,8 +18,9 @@ public class MessagingConfig {
     )
     public SqsProducer sqsProducer(
             SqsTemplate sqsTemplate,
-            ObjectMapper objectMapper) {
-        return new SqsProducer(sqsTemplate, objectMapper);
+            ObjectMapper objectMapper,
+            QueueProperties queueProperties) {
+        return new SqsProducer(sqsTemplate, objectMapper, queueProperties);
     }
 
     @Bean

@@ -1,7 +1,6 @@
 package br.com.oficina48.application.usecase.ordemservico;
 
 import br.com.oficina48.domain.enums.StatusOrdemServico;
-import br.com.oficina48.domain.enums.StatusSagaOrdemServico;
 import br.com.oficina48.domain.model.OrdemServico;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
 import br.com.oficina48.infrastructure.messaging.event.ExecucaoFinalizadaEvent;
@@ -60,7 +59,8 @@ public class FinalizarOrdemServicoUseCase {
                 LocalDateTime.now(),
                 os.getId(),
                 os.getVeiculo().getId(),
-                os.getVeiculo().getPlaca()
+                os.getVeiculo().getPlaca(),
+                os.getValorOrcamento()
         ));
 
         long duracaoMs = Duration.between(entradaNoStatus, LocalDateTime.now()).toMillis();

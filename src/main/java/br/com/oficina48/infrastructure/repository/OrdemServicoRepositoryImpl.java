@@ -53,6 +53,12 @@ public class OrdemServicoRepositoryImpl implements OrdemServicoRepository {
     }
 
     @Override
+    public Optional<OrdemServico> buscarPorSagaId(String sagaId) {
+        return repo.findBySagaIdAndDeletedAtIsNull(sagaId)
+                .map(mapper::toModel);
+    }
+
+    @Override
     public List<OrdemServico> buscarTodasOSCliente(Long usuarioId) {
         return repo.buscarTodasOSCliente(usuarioId)
                 .stream()
