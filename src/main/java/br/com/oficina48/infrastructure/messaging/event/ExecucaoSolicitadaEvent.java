@@ -4,7 +4,6 @@ import java.time.LocalDateTime;
 
 public record ExecucaoSolicitadaEvent(
         String sagaId,
-        String eventId,
         LocalDateTime occurredAt,
         Long ordemServicoId
 ) {

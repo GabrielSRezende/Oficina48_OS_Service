@@ -33,5 +33,10 @@ spring:
 security:
   jwt:
 
+app:
+  messaging:
+    sqs:
+      enabled: false
+
 
 orcamento:

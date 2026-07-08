@@ -3,9 +3,11 @@ package br.com.oficina48.infrastructure.messaging.consumer;
 import br.com.oficina48.application.usecase.ordemservico.FinalizarOrdemServicoUseCase;
 import br.com.oficina48.infrastructure.messaging.event.ExecucaoFinalizadaEvent;
 import io.awspring.cloud.sqs.annotation.SqsListener;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
+@Slf4j
 @Component
 @ConditionalOnProperty(
         name = "app.messaging.sqs.enabled",
@@ -22,9 +24,9 @@ public class ExecucaoFinalizadaConsumer {
         this.useCase = useCase;
     }
 
-    @SqsListener("execucao-finalizada")
+    @SqsListener("${queue.execucao-finalizada:execucao-finalizada}")
     public void receber(ExecucaoFinalizadaEvent evento) {
-
+        log.info("\nMensagem recebida em: execucao-finalizada. Mensagem: \n{}", evento);
         useCase.executar(evento);
     }
 }

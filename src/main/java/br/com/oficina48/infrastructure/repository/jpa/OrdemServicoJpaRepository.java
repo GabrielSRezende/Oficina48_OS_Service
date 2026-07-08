@@ -14,20 +14,21 @@ public interface OrdemServicoJpaRepository extends JpaRepository<OrdemServicoEnt
 
     Optional<OrdemServicoEntity> findByIdAndDeletedAtIsNull(Long id);
 
+    Optional<OrdemServicoEntity> findBySagaIdAndDeletedAtIsNull(String sagaId);
+
     @Query("""
                 select os
                 from OrdemServicoEntity os
                 where os.status not in (
                     br.com.oficina48.domain.enums.StatusOrdemServico.FINALIZADA,
-                    br.com.oficina48.domain.enums.StatusOrdemServico.ENTREGUE
+                    br.com.oficina48.domain.enums.StatusOrdemServico.ENTREGUE,
+                    br.com.oficina48.domain.enums.StatusOrdemServico.CANCELADA
                 )
                 and os.deletedAt is null
                 order by
                     case os.status
-                        when br.com.oficina48.domain.enums.StatusOrdemServico.EM_EXECUCAO then 1
-                        when br.com.oficina48.domain.enums.StatusOrdemServico.AGUARDANDO_APROVACAO then 2
-                        when br.com.oficina48.domain.enums.StatusOrdemServico.EM_DIAGNOSTICO then 3
-                        when br.com.oficina48.domain.enums.StatusOrdemServico.RECEBIDA then 4
+                        when br.com.oficina48.domain.enums.StatusOrdemServico.AGUARDANDO_APROVACAO then 1
+                        when br.com.oficina48.domain.enums.StatusOrdemServico.RECEBIDA then 2
                         else 5
                     end asc,
                     os.dataAbertura asc
@@ -43,15 +44,14 @@ public interface OrdemServicoJpaRepository extends JpaRepository<OrdemServicoEnt
                 where u.id = :usuarioId
                 and os.status not in (
                     br.com.oficina48.domain.enums.StatusOrdemServico.FINALIZADA,
-                    br.com.oficina48.domain.enums.StatusOrdemServico.ENTREGUE
+                    br.com.oficina48.domain.enums.StatusOrdemServico.ENTREGUE,
+                    br.com.oficina48.domain.enums.StatusOrdemServico.CANCELADA
                 )
                 and os.deletedAt is null
                 order by
                     case os.status
-                        when br.com.oficina48.domain.enums.StatusOrdemServico.EM_EXECUCAO then 1
-                        when br.com.oficina48.domain.enums.StatusOrdemServico.AGUARDANDO_APROVACAO then 2
-                        when br.com.oficina48.domain.enums.StatusOrdemServico.EM_DIAGNOSTICO then 3
-                        when br.com.oficina48.domain.enums.StatusOrdemServico.RECEBIDA then 4
+                        when br.com.oficina48.domain.enums.StatusOrdemServico.AGUARDANDO_APROVACAO then 1
+                        when br.com.oficina48.domain.enums.StatusOrdemServico.RECEBIDA then 2
                         else 5
                     end asc,
                     os.dataAbertura asc
@@ -72,17 +72,4 @@ public interface OrdemServicoJpaRepository extends JpaRepository<OrdemServicoEnt
     Optional<OrdemServicoEntity> buscarPorIdEUsuario(
             @Param("ordemId") Long ordemId,
             @Param("usuarioId") Long usuarioId);
-
-    @Query(value = """
-                        select
-                            s.id as servico_id,
-                            s.nome as servico_nome,
-                            avg(extract(epoch from (i.fim_execucao - i.inicio_execucao))) as tempo_medio_segundos
-                        from ordem_servico.item_servico i
-                        join catalogo_servicos.servico s on s.id = i.servico_id
-                        where i.inicio_execucao is not null
-                          and i.fim_execucao is not null
-                        group by s.id, s.nome
-            """, nativeQuery = true)
-    List<Object[]> buscarTempoMedioPorServico();
 }

@@ -1,7 +1,6 @@
 package br.com.oficina48.application.usecase.ordemservico;
 
 import br.com.oficina48.domain.enums.StatusOrdemServico;
-import br.com.oficina48.domain.enums.StatusSagaOrdemServico;
 import br.com.oficina48.domain.model.OrdemServico;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
 import br.com.oficina48.infrastructure.messaging.event.OrcamentoReprovadoEvent;
@@ -32,19 +31,6 @@ public class RecusarOrcamentoOrdemServicoUseCase {
 
     public void executar(OrcamentoReprovadoEvent evento) {
         OrdemServico os = buscarOrdemServicoPorIdUseCase.executar(evento.ordemServicoId());
-
-        if (os.possuiEventoSagaDuplicado(evento.eventId())) {
-            log.info("evento_saga_duplicado_ignorado ordemId={} sagaId={} eventId={}",
-                    os.getId(), os.getSagaId(), evento.eventId());
-            return;
-        }
-
-        if (!os.estaNaEtapaSaga(StatusSagaOrdemServico.ORCAMENTO_SOLICITADO)) {
-            log.warn("evento_saga_fora_de_ordem ordemId={} sagaId={} eventId={} sagaStatus={}",
-                    os.getId(), os.getSagaId(), evento.eventId(), os.getSagaStatus());
-            return;
-        }
-
         recusar(os, evento.eventId());
     }
 
@@ -57,10 +43,6 @@ public class RecusarOrcamentoOrdemServicoUseCase {
 
         os.recusarOrcamento();
 
-        if (os.getSagaId() != null) {
-            os.cancelarSaga(eventId, "Orçamento recusado");
-        }
-
         repository.salvar(os);
 
         long duracaoMs = Duration.between(entradaNoStatus, LocalDateTime.now()).toMillis();
@@ -69,9 +51,6 @@ public class RecusarOrcamentoOrdemServicoUseCase {
         MDC.put("sagaId", os.getSagaId());
         MDC.put("statusAnterior", statusAnterior.name());
         MDC.put("status", os.getStatus().name());
-        if (os.getSagaStatus() != null) {
-            MDC.put("sagaStatus", os.getSagaStatus().name());
-        }
         MDC.put("duracaoMs", String.valueOf(duracaoMs));
         log.info("ordem_status_alterado");
         MDC.clear();

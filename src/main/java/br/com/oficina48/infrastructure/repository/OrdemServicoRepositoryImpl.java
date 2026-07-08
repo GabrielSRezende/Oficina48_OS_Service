@@ -1,11 +1,10 @@
 package br.com.oficina48.infrastructure.repository;
 
-import br.com.oficina48.application.dto.TempoMedioServico;
+import br.com.oficina48.application.mapper.OrdemServicoMapper;
 import br.com.oficina48.domain.model.OrdemServico;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
 import br.com.oficina48.infrastructure.entity.OrdemServicoEntity;
 import br.com.oficina48.infrastructure.repository.jpa.OrdemServicoJpaRepository;
-import br.com.oficina48.application.mapper.OrdemServicoMapper;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -54,6 +53,12 @@ public class OrdemServicoRepositoryImpl implements OrdemServicoRepository {
     }
 
     @Override
+    public Optional<OrdemServico> buscarPorSagaId(String sagaId) {
+        return repo.findBySagaIdAndDeletedAtIsNull(sagaId)
+                .map(mapper::toModel);
+    }
+
+    @Override
     public List<OrdemServico> buscarTodasOSCliente(Long usuarioId) {
         return repo.buscarTodasOSCliente(usuarioId)
                 .stream()
@@ -62,22 +67,9 @@ public class OrdemServicoRepositoryImpl implements OrdemServicoRepository {
     }
 
     @Override
-    public Optional<OrdemServico> buscarPorIdEUsuario(
-            Long ordemServicoId,
-            Long usuarioId) {
+    public Optional<OrdemServico> buscarPorIdEUsuario(Long ordemServicoId, Long usuarioId) {
         return repo.buscarPorIdEUsuario(ordemServicoId, usuarioId)
                 .map(mapper::toModel);
-    }
-
-    @Override
-    public List<TempoMedioServico> buscarTempoMedioPorServico() {
-        return repo.buscarTempoMedioPorServico()
-                .stream()
-                .map(r -> new TempoMedioServico(
-                        ((Number) r[0]).longValue(),
-                        (String) r[1],
-                        ((Number) r[2]).doubleValue()))
-                .toList();
     }
 
     @Override
@@ -85,7 +77,6 @@ public class OrdemServicoRepositoryImpl implements OrdemServicoRepository {
     public void deletar(Long id) {
         OrdemServicoEntity entity = repo.findByIdAndDeletedAtIsNull(id)
                 .orElseThrow();
-
         entity.setDeletedAt(LocalDateTime.now());
     }
 }

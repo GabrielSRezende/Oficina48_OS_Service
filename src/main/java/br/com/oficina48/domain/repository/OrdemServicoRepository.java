@@ -1,6 +1,5 @@
 package br.com.oficina48.domain.repository;
 
-import br.com.oficina48.application.dto.TempoMedioServico;
 import br.com.oficina48.domain.model.OrdemServico;
 
 import java.util.List;
@@ -16,13 +15,11 @@ public interface OrdemServicoRepository {
 
     Optional<OrdemServico> buscarPorId(Long id);
 
+    Optional<OrdemServico> buscarPorSagaId(String sagaId);
+
     List<OrdemServico> buscarTodasOSCliente(Long usuarioId);
 
-    Optional<OrdemServico> buscarPorIdEUsuario(
-            Long ordemServicoId,
-            Long usuarioId);
-
-    List<TempoMedioServico> buscarTempoMedioPorServico();
+    Optional<OrdemServico> buscarPorIdEUsuario(Long ordemServicoId, Long usuarioId);
 
     void deletar(Long id);
 }

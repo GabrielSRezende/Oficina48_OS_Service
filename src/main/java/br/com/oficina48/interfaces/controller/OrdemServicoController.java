@@ -20,7 +20,6 @@ public class OrdemServicoController {
     private final CriarOrdemServicoUseCase criarOrdemServicoUseCase;
     private final ListarOrdensServicoUseCase listarOrdensServicoUseCase;
     private final BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase;
-    private final AdicionarItensOrdemServicoUseCase adicionarItensOrdemServicoUseCase;
     private final EditarOrdemServicoUseCase editarOrdemServicoUseCase;
     private final IniciarDiagnosticoOrdemServicoUseCase iniciarDiagnosticoOrdemServicoUseCase;
     private final AguardarAprovacaoOrdemServicoUseCase aguardarAprovacaoOrdemServicoUseCase;
@@ -29,7 +28,6 @@ public class OrdemServicoController {
     private final BuscarTodasOSClienteOrdemServicoUseCase buscarTodasOSClienteOrdemServicoUseCase;
     private final BuscarOrdemServicoClienteUseCase buscarOrdemServicoClienteUseCase;
     private final DeletarOrdemServicoUseCase deletarOrdemServicoUseCase;
-    private final ListarTempoMedioServicosOrdemServicoUseCase listarTempoMedioServicosOrdemServicoUseCase;
     private final ConsultarStatusOrdemServicoUseCase consultarStatusOrdemServicoUseCase;
     private final RecusarOrcamentoOrdemServicoUseCase recusarOrcamentoOrdemServicoUseCase;
     private final ListarOrdensServicoAtivasOrdenadasUseCase listarOrdensServicoAtivasOrdenadasUseCase;
@@ -37,7 +35,6 @@ public class OrdemServicoController {
     public OrdemServicoController(OrdemServicoMapper mapper, CriarOrdemServicoUseCase criarOrdemServicoUseCase,
             ListarOrdensServicoUseCase listarOrdensServicoUseCase,
             BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
-            AdicionarItensOrdemServicoUseCase adicionarItensOrdemServicoUseCase,
             EditarOrdemServicoUseCase editarOrdemServicoUseCase,
             IniciarDiagnosticoOrdemServicoUseCase iniciarDiagnosticoOrdemServicoUseCase,
             AguardarAprovacaoOrdemServicoUseCase aguardarAprovacaoOrdemServicoUseCase,
@@ -46,7 +43,6 @@ public class OrdemServicoController {
             BuscarTodasOSClienteOrdemServicoUseCase buscarTodasOSClienteOrdemServicoUseCase,
             BuscarOrdemServicoClienteUseCase buscarOrdemServicoClienteUseCase,
             DeletarOrdemServicoUseCase deletarOrdemServicoUseCase,
-            ListarTempoMedioServicosOrdemServicoUseCase listarTempoMedioServicosOrdemServicoUseCase,
             ConsultarStatusOrdemServicoUseCase consultarStatusOrdemServicoUseCase,
             RecusarOrcamentoOrdemServicoUseCase recusarOrcamentoOrdemServicoUseCase,
             ListarOrdensServicoAtivasOrdenadasUseCase listarOrdensServicoAtivasOrdenadasUseCase) {
@@ -54,7 +50,6 @@ public class OrdemServicoController {
         this.criarOrdemServicoUseCase = criarOrdemServicoUseCase;
         this.listarOrdensServicoUseCase = listarOrdensServicoUseCase;
         this.buscarOrdemServicoPorIdUseCase = buscarOrdemServicoPorIdUseCase;
-        this.adicionarItensOrdemServicoUseCase = adicionarItensOrdemServicoUseCase;
         this.editarOrdemServicoUseCase = editarOrdemServicoUseCase;
         this.iniciarDiagnosticoOrdemServicoUseCase = iniciarDiagnosticoOrdemServicoUseCase;
         this.aguardarAprovacaoOrdemServicoUseCase = aguardarAprovacaoOrdemServicoUseCase;
@@ -63,7 +58,6 @@ public class OrdemServicoController {
         this.buscarTodasOSClienteOrdemServicoUseCase = buscarTodasOSClienteOrdemServicoUseCase;
         this.buscarOrdemServicoClienteUseCase = buscarOrdemServicoClienteUseCase;
         this.deletarOrdemServicoUseCase = deletarOrdemServicoUseCase;
-        this.listarTempoMedioServicosOrdemServicoUseCase = listarTempoMedioServicosOrdemServicoUseCase;
         this.consultarStatusOrdemServicoUseCase = consultarStatusOrdemServicoUseCase;
         this.recusarOrcamentoOrdemServicoUseCase = recusarOrcamentoOrdemServicoUseCase;
         this.listarOrdensServicoAtivasOrdenadasUseCase = listarOrdensServicoAtivasOrdenadasUseCase;
@@ -103,12 +97,9 @@ public class OrdemServicoController {
         return ResponseEntity.ok(ordemServicoResponse);
     }
 
-    @PostMapping("/{id}/itens")
-    public ResponseEntity<Void> adicionarItens(
-            @PathVariable("id") Long id,
-            @RequestBody AdicionarItensRequest request) {
-        final AdicionarItensInput input = request.toInput();
-        adicionarItensOrdemServicoUseCase.executar(id, input);
+    @PostMapping("/{id}/iniciar-diagnostico")
+    public ResponseEntity<Void> iniciarDiagnostico(@PathVariable("id") Long id) {
+        iniciarDiagnosticoOrdemServicoUseCase.executar(id);
         return ResponseEntity.noContent().build();
     }
 
@@ -120,12 +111,6 @@ public class OrdemServicoController {
         OrdemServico ordemServico = editarOrdemServicoUseCase.executar(id, input);
         OrdemServicoResponse ordemServicoResponse = OrdemServicoResponse.fromModel(ordemServico);
         return ResponseEntity.ok(ordemServicoResponse);
-    }
-
-    @PostMapping("/{id}/iniciar-diagnostico")
-    public ResponseEntity<Void> iniciarDiagnostico(@PathVariable("id") Long id) {
-        iniciarDiagnosticoOrdemServicoUseCase.executar(id);
-        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/{id}/aguardar-aprovacao")
@@ -166,13 +151,6 @@ public class OrdemServicoController {
         OrdemServico ordem = buscarOrdemServicoClienteUseCase.executar(id, usuarioLogin);
 
         return ResponseEntity.ok(mapper.toResponse(ordem));
-    }
-
-    @GetMapping("/servicos/tempo-medio")
-    public ResponseEntity<List<ServicoTempoMedioResponse>> tempoMedioServicos() {
-        List<ServicoTempoMedioResponse> listServicoTempoMedioResponse = listarTempoMedioServicosOrdemServicoUseCase
-                .executar();
-        return ResponseEntity.ok(listServicoTempoMedioResponse);
     }
 
     @GetMapping("/{id}/consultar-status")

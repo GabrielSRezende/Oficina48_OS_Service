@@ -1,14 +1,15 @@
 package br.com.oficina48.infrastructure.messaging.event;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 public record FaturamentoSolicitadoEvent(
+        String sagaId,
+        String eventId,
+        LocalDateTime occurredAt,
         Long ordemServicoId,
-        BigDecimal valor,
-        String clienteEmail,
-        String clienteNome,
-        String clienteCpf,
-        String descricao
+        Long veiculoId,
+        String placaVeiculo,
+        BigDecimal valor
 ) {
 }
-

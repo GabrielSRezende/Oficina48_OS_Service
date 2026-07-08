@@ -4,7 +4,6 @@ import br.com.oficina48.domain.enums.StatusOrdemServico;
 import br.com.oficina48.domain.model.OrdemServico;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
 import br.com.oficina48.infrastructure.messaging.event.FaturamentoConcluidoEvent;
-import br.com.oficina48.infrastructure.messaging.event.OrcamentoAprovadoEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -26,8 +25,16 @@ public class EntregarOrdemServicoUseCase {
     }
 
     @Transactional
+    public void executar(Long id) {
+        entregar(buscarOrdemServicoPorIdUseCase.executar(id));
+    }
+
+    @Transactional
     public void executar(FaturamentoConcluidoEvent evento) {
-        OrdemServico os = buscarOrdemServicoPorIdUseCase.executar(evento.ordemServicoId());
+        entregar(buscarOrdemServicoPorIdUseCase.executar(evento.ordemServicoId()));
+    }
+
+    private void entregar(OrdemServico os) {
         StatusOrdemServico statusAnterior = os.getStatus();
 
         LocalDateTime entradaNoStatus = os.getDataUltimaAlteracao() != null
