@@ -45,6 +45,7 @@ public class FinalizarDiagnosticoOrdemServicoUseCase {
         ));
 
         repository.salvar(os);
+
         try {
             sqsProducer.enviarOrcamentoSolicitado(new OrcamentoSolicitadoEvent(
                     os.getSagaId(),
@@ -52,7 +53,10 @@ public class FinalizarDiagnosticoOrdemServicoUseCase {
                     os.getId(),
                     os.getVeiculo().getId(),
                     os.getVeiculo().getPlaca(),
-                    os.getValorOrcamento()
+                    os.getValorOrcamento(),
+                    evento.insumos(),
+                    evento.pecas(),
+                    evento.servicos()
             ));
         } catch (RuntimeException ex) {
             repository.salvar(os);

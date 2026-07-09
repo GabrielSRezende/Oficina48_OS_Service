@@ -39,3 +39,4 @@ secrets.auto.tfvars
 *.tfstate.*
 .terraform/
 
+documentos/

@@ -6,6 +6,12 @@ Placa do Veículo: NOP3Q45
 Valor Total: R$ 536.3
 ----------------------------------------
 Serviços:
+  - Troca de óleo: 1 x R$ 180.0 (Subtotal: R$ 180.0)
+  - Alinhamento e balanceamento: 1 x R$ 120.0 (Subtotal: R$ 120.0)
 Peças:
+  - Filtro de óleo: 1 x R$ 35.9 (Subtotal: R$ 35.9)
+  - Pastilha de freio: 1 x R$ 149.9 (Subtotal: R$ 149.9)
 Insumos:
+  - Óleo 5W30: 1 x R$ 32.0 (Subtotal: R$ 32.0)
+  - Desengraxante: 1 x R$ 18.5 (Subtotal: R$ 18.5)
 ========================================
