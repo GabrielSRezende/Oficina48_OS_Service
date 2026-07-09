@@ -25,8 +25,8 @@ public class OrcamentoTotalCalculatorService {
         }
 
         return itens.stream()
-                .map(DiagnosticoItemEvent::preco)
-                .filter(preco -> preco != null)
+                .filter(item -> item.preco() != null)
+                .map(item -> item.preco().multiply(BigDecimal.valueOf(item.quantidade() == null ? 1 : item.quantidade())))
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 }

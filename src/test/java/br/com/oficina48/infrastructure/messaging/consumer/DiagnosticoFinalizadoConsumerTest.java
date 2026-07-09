@@ -27,9 +27,9 @@ class DiagnosticoFinalizadoConsumerTest {
                 20L,
                 "ABC1234",
                 "Modelo X",
-                List.of(new DiagnosticoItemEvent("1", "Insumo", new BigDecimal("10.00"))),
-                List.of(new DiagnosticoItemEvent("2", "Peca", new BigDecimal("20.00"))),
-                List.of(new DiagnosticoItemEvent("3", "Servico", new BigDecimal("30.00")))
+                List.of(new DiagnosticoItemEvent("1", "Insumo", new BigDecimal("10.00"), 1)),
+                List.of(new DiagnosticoItemEvent("2", "Peca", new BigDecimal("20.00"), 1)),
+                List.of(new DiagnosticoItemEvent("3", "Servico", new BigDecimal("30.00"), 1))
         );
 
         consumer.receber(evento);

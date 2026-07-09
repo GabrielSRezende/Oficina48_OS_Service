@@ -2,6 +2,7 @@ package br.com.oficina48.infrastructure.messaging.producer;
 
 import br.com.oficina48.infrastructure.config.QueueProperties;
 import br.com.oficina48.infrastructure.messaging.event.DiagnosticoSolicitadoEvent;
+import br.com.oficina48.infrastructure.messaging.event.DiagnosticoItemEvent;
 import br.com.oficina48.infrastructure.messaging.event.ExecucaoSolicitadaEvent;
 import br.com.oficina48.infrastructure.messaging.event.FaturamentoSolicitadoEvent;
 import br.com.oficina48.infrastructure.messaging.event.OrcamentoSolicitadoEvent;
@@ -13,6 +14,7 @@ import org.mockito.ArgumentCaptor;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.function.Consumer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -59,7 +61,10 @@ class SqsProducerTest {
                         10L,
                         20L,
                         "ABC1234",
-                        new BigDecimal("100.00")
+                        new BigDecimal("100.00"),
+                        List.of(new DiagnosticoItemEvent("1", "Insumo", new BigDecimal("10.00"), 1)),
+                        List.of(new DiagnosticoItemEvent("2", "Peca", new BigDecimal("20.00"), 1)),
+                        List.of(new DiagnosticoItemEvent("3", "Servico", new BigDecimal("30.00"), 1))
                 )),
                 QUEUE_PROPERTIES.orcamentoSolicitado()
         );

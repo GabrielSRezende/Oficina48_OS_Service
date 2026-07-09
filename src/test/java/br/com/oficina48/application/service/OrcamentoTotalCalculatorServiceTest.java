@@ -16,14 +16,14 @@ class OrcamentoTotalCalculatorServiceTest {
 
         BigDecimal total = service.calcular(
                 List.of(
-                        new DiagnosticoItemEvent("1", "Insumo 1", new BigDecimal("10.50")),
-                        new DiagnosticoItemEvent("2", "Insumo 2", new BigDecimal("4.50"))
+                        new DiagnosticoItemEvent("1", "Insumo 1", new BigDecimal("10.50"), 2),
+                        new DiagnosticoItemEvent("2", "Insumo 2", new BigDecimal("4.50"), 3)
                 ),
-                List.of(new DiagnosticoItemEvent("3", "Peca 1", new BigDecimal("20.00"))),
-                List.of(new DiagnosticoItemEvent("4", "Servico 1", new BigDecimal("15.25")))
+                List.of(new DiagnosticoItemEvent("3", "Peca 1", new BigDecimal("20.00"), 1)),
+                List.of(new DiagnosticoItemEvent("4", "Servico 1", new BigDecimal("15.25"), 2))
         );
 
-        assertEquals(new BigDecimal("50.25"), total);
+        assertEquals(new BigDecimal("85.00"), total);
     }
 
     @Test
