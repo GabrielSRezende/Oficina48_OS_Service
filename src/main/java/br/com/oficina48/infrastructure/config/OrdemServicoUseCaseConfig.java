@@ -61,12 +61,6 @@ public class OrdemServicoUseCaseConfig {
     }
 
     @Bean
-    public AvancarStatusOrdemServicoUseCase avancarStatusOrdemServicoUseCase(OrdemServicoRepository repository,
-            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase) {
-        return new AvancarStatusOrdemServicoUseCase(repository, buscarOrdemServicoPorIdUseCase);
-    }
-
-    @Bean
     public BuscarTodasOSClienteOrdemServicoUseCase buscarTodasOSClienteOrdemServicoUseCase(
             BuscarUsuarioPorEmailUseCase buscarUsuarioPorEmailUseCase, OrdemServicoRepository repository) {
         return new BuscarTodasOSClienteOrdemServicoUseCase(buscarUsuarioPorEmailUseCase, repository);
@@ -92,8 +86,8 @@ public class OrdemServicoUseCaseConfig {
 
     @Bean
     public RecusarOrcamentoOrdemServicoUseCase recusarOrcamentoOrdemServicoUseCase(OrdemServicoRepository repository,
-            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase) {
-        return new RecusarOrcamentoOrdemServicoUseCase(repository, buscarOrdemServicoPorIdUseCase);
+            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase, SqsProducer sqsProducer) {
+        return new RecusarOrcamentoOrdemServicoUseCase(repository, buscarOrdemServicoPorIdUseCase, sqsProducer);
     }
 
     @Bean

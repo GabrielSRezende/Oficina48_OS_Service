@@ -13,6 +13,7 @@ public record QueueProperties(
         String diagnosticoFinalizado,
         String orcamentoAprovado,
         String orcamentoSolicitado,
-        String faturamentoSolicitado
+        String faturamentoSolicitado,
+        String orcamentoReprovadoExecution
 ) {
 }

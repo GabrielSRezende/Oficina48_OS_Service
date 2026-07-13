@@ -71,7 +71,7 @@ public class ClienteController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletar(@PathVariable("id")  Long id) {
+    public ResponseEntity<Void> deletar(@PathVariable("id") Long id) {
         this.deletarClienteUseCase.executar(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }

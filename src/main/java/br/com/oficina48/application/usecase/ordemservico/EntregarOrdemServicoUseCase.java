@@ -37,9 +37,7 @@ public class EntregarOrdemServicoUseCase {
     private void entregar(OrdemServico os) {
         StatusOrdemServico statusAnterior = os.getStatus();
 
-        LocalDateTime entradaNoStatus = os.getDataUltimaAlteracao() != null
-                ? os.getDataUltimaAlteracao()
-                : os.getDataAbertura();
+        LocalDateTime entradaNoStatus = os.getDataUltimaAlteracaoOuAbertura();
 
         os.entregar();
         repository.salvar(os);

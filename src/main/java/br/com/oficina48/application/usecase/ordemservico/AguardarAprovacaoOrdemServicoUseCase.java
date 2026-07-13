@@ -6,6 +6,7 @@ import br.com.oficina48.domain.repository.OrdemServicoRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -22,14 +23,12 @@ public class AguardarAprovacaoOrdemServicoUseCase {
         this.buscarOrdemServicoPorIdUseCase = buscarOrdemServicoPorIdUseCase;
     }
 
+    @Transactional
     public void executar(Long id) {
         OrdemServico os = buscarOrdemServicoPorIdUseCase.executar(id);
         StatusOrdemServico statusAnterior = os.getStatus();
 
-        LocalDateTime entradaNoStatus = os.getDataUltimaAlteracao() != null
-                ? os.getDataUltimaAlteracao()
-                : os.getDataAbertura();
-
+        LocalDateTime entradaNoStatus = os.getDataUltimaAlteracaoOuAbertura();
 
         os.aguardarAprovacao();
         repository.salvar(os);

@@ -36,9 +36,7 @@ public class AprovarOrcamentoOdemServicoUseCase {
         OrdemServico os = buscarOrdemServicoPorIdUseCase.executar(evento.ordemServicoId());
 
         StatusOrdemServico statusAnterior = os.getStatus();
-        LocalDateTime entradaNoStatus = os.getDataUltimaAlteracao() != null
-                ? os.getDataUltimaAlteracao()
-                : os.getDataAbertura();
+        LocalDateTime entradaNoStatus = os.getDataUltimaAlteracaoOuAbertura();
 
         os.aprovarOrcamento();
         repository.salvar(os);
