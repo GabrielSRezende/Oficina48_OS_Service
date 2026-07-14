@@ -3,6 +3,7 @@ package br.com.oficina48.application.usecase.ordemservico;
 import br.com.oficina48.domain.enums.StatusOrdemServico;
 import br.com.oficina48.domain.model.OrdemServico;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
+import br.com.oficina48.infrastructure.messaging.event.DiagnosticoSolicitadoEvent;
 import br.com.oficina48.infrastructure.messaging.event.OrcamentoReprovadoEvent;
 import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
 import lombok.extern.slf4j.Slf4j;
@@ -16,16 +17,19 @@ import java.time.LocalDateTime;
 public class RecusarOrcamentoOrdemServicoUseCase {
 
     private final BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase;
+    private final CriarOrdemServicoUseCase criarOrdemServicoUseCase;
     private final OrdemServicoRepository repository;
     private final SqsProducer sqsProducer;
 
     public RecusarOrcamentoOrdemServicoUseCase(
             OrdemServicoRepository repository,
             BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
+            CriarOrdemServicoUseCase criarOrdemServicoUseCase,
             SqsProducer sqsProducer
     ) {
         this.repository = repository;
         this.buscarOrdemServicoPorIdUseCase = buscarOrdemServicoPorIdUseCase;
+        this.criarOrdemServicoUseCase = criarOrdemServicoUseCase;
         this.sqsProducer = sqsProducer;
     }
 
@@ -46,6 +50,8 @@ public class RecusarOrcamentoOrdemServicoUseCase {
 
         this.repository.salvar(ordemServico);
 
+        this.criaNovaOrdemServicoEEnviaDiagnosticoSolicitado(ordemServico);
+
         long duracaoMs = Duration.between(entradaNoStatus, LocalDateTime.now()).toMillis();
 
         MDC.put("ordemId", String.valueOf(ordemServico.getId()));
@@ -55,5 +61,18 @@ public class RecusarOrcamentoOrdemServicoUseCase {
         MDC.put("duracaoMs", String.valueOf(duracaoMs));
         log.info("ordem_status_alterado");
         MDC.clear();
+    }
+
+    private void criaNovaOrdemServicoEEnviaDiagnosticoSolicitado(OrdemServico ordemServicoCancelada) {
+        final var novaOrdemServico = this.criarOrdemServicoUseCase.executar(ordemServicoCancelada);
+
+        this.sqsProducer.enviarDiagnosticoSolicitado(new DiagnosticoSolicitadoEvent(
+                novaOrdemServico.getSagaId(),
+                LocalDateTime.now(),
+                novaOrdemServico.getId(),
+                novaOrdemServico.getVeiculo().getId(),
+                novaOrdemServico.getVeiculo().getPlaca(),
+                novaOrdemServico.getVeiculo().getModelo()
+        ));
     }
 }

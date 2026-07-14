@@ -44,7 +44,6 @@ public class IniciarDiagnosticoOrdemServicoUseCase {
         try {
             sqsProducer.enviarDiagnosticoSolicitado(new DiagnosticoSolicitadoEvent(
                     os.getSagaId(),
-                    UUID.randomUUID().toString(),
                     LocalDateTime.now(),
                     os.getId(),
                     os.getVeiculo().getId(),

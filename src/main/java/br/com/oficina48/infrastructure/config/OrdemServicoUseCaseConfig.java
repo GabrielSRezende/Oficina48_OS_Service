@@ -85,9 +85,12 @@ public class OrdemServicoUseCaseConfig {
     }
 
     @Bean
-    public RecusarOrcamentoOrdemServicoUseCase recusarOrcamentoOrdemServicoUseCase(OrdemServicoRepository repository,
-            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase, SqsProducer sqsProducer) {
-        return new RecusarOrcamentoOrdemServicoUseCase(repository, buscarOrdemServicoPorIdUseCase, sqsProducer);
+    public RecusarOrcamentoOrdemServicoUseCase recusarOrcamentoOrdemServicoUseCase(
+            OrdemServicoRepository repository,
+            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
+            CriarOrdemServicoUseCase criarOrdemServicoUseCase,
+            SqsProducer sqsProducer) {
+        return new RecusarOrcamentoOrdemServicoUseCase(repository, buscarOrdemServicoPorIdUseCase, criarOrdemServicoUseCase, sqsProducer);
     }
 
     @Bean
@@ -139,5 +142,12 @@ public class OrdemServicoUseCaseConfig {
             OrdemServicoRepository repository
     ) {
         return new TratarFalhaExecutionUseCase(repository);
+    }
+
+    @Bean
+    public ReverterFinalizacaoPorFalhaFaturamentoUseCase reverterFinalizacaoPorFalhaFaturamentoUseCase(
+            OrdemServicoRepository repository
+    ) {
+        return new ReverterFinalizacaoPorFalhaFaturamentoUseCase(repository);
     }
 }

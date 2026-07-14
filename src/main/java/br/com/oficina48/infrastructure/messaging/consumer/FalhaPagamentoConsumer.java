@@ -1,9 +1,10 @@
 package br.com.oficina48.infrastructure.messaging.consumer;
 
+import br.com.oficina48.application.usecase.ordemservico.ReverterFinalizacaoPorFalhaFaturamentoUseCase;
+import br.com.oficina48.infrastructure.messaging.event.FalhaPagamentoEvent;
 import io.awspring.cloud.sqs.annotation.SqsListener;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.messaging.Message;
 import org.springframework.stereotype.Component;
 
 @Slf4j
@@ -15,8 +16,15 @@ import org.springframework.stereotype.Component;
 )
 public class FalhaPagamentoConsumer {
 
-    @SqsListener("${queue.falha-pagamento:falha-pagamento}${SUFIXO_LOCAL:}")
-    public void receber(Message<String> message) {
-        log.info("\nMensagem recebida em: falha-pagamento. Mensagem: \n{}", message);
+    private final ReverterFinalizacaoPorFalhaFaturamentoUseCase useCase;
+
+    public FalhaPagamentoConsumer(ReverterFinalizacaoPorFalhaFaturamentoUseCase useCase) {
+        this.useCase = useCase;
+    }
+
+    @SqsListener("${queue.falha-pagamento:falha-pagamento}")
+    public void receber(FalhaPagamentoEvent evento) {
+        log.info("\nMensagem recebida em: falha-pagamento. Mensagem: \n{}", evento);
+        useCase.executar(evento);
     }
 }

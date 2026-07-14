@@ -24,6 +24,19 @@ public class OrdemServico {
     private MotivoErro motivoErro;
     private BigDecimal valorOrcamento;
 
+    public OrdemServico() {
+    }
+
+    //CRIAR COPIA
+    public OrdemServico (OrdemServico other) {
+        this.dataAbertura = other.dataAbertura;
+        this.dataFechamento = other.dataFechamento;
+        this.dataUltimaAlteracao = other.dataUltimaAlteracao;
+        this.veiculo = other.veiculo;
+        this.observacoes = other.observacoes;
+        this.motivoErro = other.motivoErro;
+    }
+
     public void editar(Veiculo veiculo, String observacoes) {
         if (!podeEditar()) {
             throw new IllegalStateException("Ordem de Serviço não pode ser editada no status " + status);
@@ -90,7 +103,7 @@ public class OrdemServico {
         if (!this.isAguardandoAprovacao()) {
             throw new BusinessException("Só pode recusar orçamento após aguardar aprovação");
         }
-        this.status = StatusOrdemServico.RECEBIDA;
+        this.status = StatusOrdemServico.CANCELADA;
         this.dataUltimaAlteracao = LocalDateTime.now();
     }
 

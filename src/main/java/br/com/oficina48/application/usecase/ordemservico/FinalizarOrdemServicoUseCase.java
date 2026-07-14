@@ -53,7 +53,6 @@ public class FinalizarOrdemServicoUseCase {
 
         sqsProducer.enviarFaturamentoSolicitado(new FaturamentoSolicitadoEvent(
                 os.getSagaId(),
-                UUID.randomUUID().toString(),
                 LocalDateTime.now(),
                 os.getId(),
                 os.getVeiculo().getId(),

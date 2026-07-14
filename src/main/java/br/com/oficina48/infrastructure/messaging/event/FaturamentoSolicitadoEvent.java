@@ -5,7 +5,6 @@ import java.time.LocalDateTime;
 
 public record FaturamentoSolicitadoEvent(
         String sagaId,
-        String eventId,
         LocalDateTime occurredAt,
         Long ordemServicoId,
         Long veiculoId,

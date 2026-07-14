@@ -49,4 +49,20 @@ public class CriarOrdemServicoUseCase {
 
         return ordemSalva;
     }
+
+    @Transactional
+    public OrdemServico executar(OrdemServico baseOrdemServico) {
+        OrdemServico ordem = new OrdemServico(baseOrdemServico);
+        ordem.setStatus(StatusOrdemServico.EM_EXECUCAO);
+        ordem.setSagaId(UUID.randomUUID().toString());
+
+        OrdemServico ordemSalva = this.repository.salvar(ordem);
+
+        MDC.put("ordemId", String.valueOf(ordemSalva.getId()));
+        MDC.put("status", ordemSalva.getStatus().name());
+        log.info("ordem_criada");
+        MDC.clear();
+
+        return ordemSalva;
+    }
 }
