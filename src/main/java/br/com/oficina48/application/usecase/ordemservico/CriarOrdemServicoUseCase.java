@@ -53,8 +53,10 @@ public class CriarOrdemServicoUseCase {
     @Transactional
     public OrdemServico executar(OrdemServico baseOrdemServico) {
         OrdemServico ordem = new OrdemServico(baseOrdemServico);
-        ordem.setStatus(StatusOrdemServico.EM_EXECUCAO);
+        ordem.setStatus(StatusOrdemServico.EM_DIAGNOSTICO);
         ordem.setSagaId(UUID.randomUUID().toString());
+        ordem.setDataAbertura(LocalDateTime.now());
+        ordem.setDataUltimaAlteracao(LocalDateTime.now());
 
         OrdemServico ordemSalva = this.repository.salvar(ordem);
 

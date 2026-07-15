@@ -45,7 +45,7 @@ public class TratarFalhaExecutionUseCase {
                 break;
         }
 
-        os.setMotivoErro(motivoErro.name());
+        os.setMotivoErro(motivoErro);
 
         repository.salvar(os);
     }

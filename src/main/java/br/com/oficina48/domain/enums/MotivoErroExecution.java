@@ -1,10 +1,5 @@
 package br.com.oficina48.domain.enums;
 
-import java.util.Arrays;
-import java.util.Map;
-import java.util.function.Function;
-import java.util.stream.Collectors;
-
 public enum MotivoErroExecution implements MotivoErro<MotivoErroExecution> {
 
     ORDEM_SERVICO_NAO_ENCONTRADA("A ordem de serviço não foi encontrada."),
@@ -25,19 +20,4 @@ public enum MotivoErroExecution implements MotivoErro<MotivoErroExecution> {
         return this.mensagem;
     }
 
-    @Override
-    public MotivoErroExecution getType() {
-        return this;
-    }
-
-    @Override
-    public MotivoErroExecution getByName(String name) {
-        if (name == null) {
-            return null;
-        }
-        return LOOKUP.get(name.toUpperCase().trim());
-    }
-
-    private static final Map<String, MotivoErroExecution> LOOKUP = Arrays.stream(values())
-            .collect(Collectors.toMap(MotivoErroExecution::name, Function.identity()));
 }

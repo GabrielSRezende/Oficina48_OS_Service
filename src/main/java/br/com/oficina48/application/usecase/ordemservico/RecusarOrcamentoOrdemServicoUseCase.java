@@ -36,17 +36,19 @@ public class RecusarOrcamentoOrdemServicoUseCase {
     @Transactional
     public void executar(OrcamentoReprovadoEvent evento) {
         OrdemServico os = buscarOrdemServicoPorIdUseCase.executar(evento.ordemServicoId());
-        recusar(os);
+        recusar(os, evento);
     }
 
-    private void recusar(OrdemServico ordemServico) {
+    private void recusar(OrdemServico ordemServico, OrcamentoReprovadoEvent evento) {
         StatusOrdemServico statusAnterior = ordemServico.getStatus();
 
         LocalDateTime entradaNoStatus = ordemServico.getDataUltimaAlteracaoOuAbertura();
 
         ordemServico.recusarOrcamento();
 
-        this.sqsProducer.enviarOrcamentoRecusadoParaExecution(new OrcamentoReprovadoEvent(ordemServico.getId(), ordemServico.getSagaId()));
+        ordemServico.setMotivoErro(evento.motivoErro());
+
+        this.sqsProducer.enviarOrcamentoRecusadoParaExecution(new OrcamentoReprovadoEvent(ordemServico.getId(), ordemServico.getSagaId(), null));
 
         this.repository.salvar(ordemServico);
 

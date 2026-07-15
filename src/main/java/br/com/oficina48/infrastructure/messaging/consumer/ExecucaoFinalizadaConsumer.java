@@ -24,7 +24,7 @@ public class ExecucaoFinalizadaConsumer {
         this.useCase = useCase;
     }
 
-    @SqsListener("${queue.execucao-finalizada:execucao-finalizada}")
+    @SqsListener("${queue.execucao-finalizada:execucao-finalizada}${SUFIXO_LOCAL:}")
     public void receber(ExecucaoFinalizadaEvent evento) {
         log.info("\nMensagem recebida em: execucao-finalizada. Mensagem: \n{}", evento);
         useCase.executar(evento);

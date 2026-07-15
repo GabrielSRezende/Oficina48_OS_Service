@@ -29,12 +29,8 @@ public class OrdemServico {
 
     //CRIAR COPIA
     public OrdemServico (OrdemServico other) {
-        this.dataAbertura = other.dataAbertura;
-        this.dataFechamento = other.dataFechamento;
-        this.dataUltimaAlteracao = other.dataUltimaAlteracao;
         this.veiculo = other.veiculo;
         this.observacoes = other.observacoes;
-        this.motivoErro = other.motivoErro;
     }
 
     public void editar(Veiculo veiculo, String observacoes) {
@@ -123,7 +119,11 @@ public class OrdemServico {
             return;
         }
 
-        this.motivoErro = MotivoErroExecution.valueOf(motivoErroName.trim().toUpperCase());
+        this.motivoErro = MotivoErroRegistry.valueOf(motivoErroName);
+    }
+
+    public void setMotivoErro(MotivoErro motivoErro) {
+        this.motivoErro = motivoErro;
     }
 
     public LocalDateTime getDataUltimaAlteracaoOuAbertura() {
