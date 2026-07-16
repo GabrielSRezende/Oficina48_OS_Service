@@ -8,6 +8,7 @@ import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -30,14 +31,12 @@ public class IniciarDiagnosticoOrdemServicoUseCase {
         this.sqsProducer = sqsProducer;
     }
 
+    @Transactional
     public void executar(Long id) {
         OrdemServico os = buscarOrdemServicoPorIdUseCase.executar(id);
         StatusOrdemServico statusAnterior = os.getStatus();
-        String sagaId = UUID.randomUUID().toString();
 
-        LocalDateTime entradaNoStatus = os.getDataUltimaAlteracao() != null
-                ? os.getDataUltimaAlteracao()
-                : os.getDataAbertura();
+        LocalDateTime entradaNoStatus = os.getDataUltimaAlteracaoOuAbertura();
 
         os.iniciarDiagnostico();
         repository.salvar(os);
@@ -45,7 +44,6 @@ public class IniciarDiagnosticoOrdemServicoUseCase {
         try {
             sqsProducer.enviarDiagnosticoSolicitado(new DiagnosticoSolicitadoEvent(
                     os.getSagaId(),
-                    UUID.randomUUID().toString(),
                     LocalDateTime.now(),
                     os.getId(),
                     os.getVeiculo().getId(),

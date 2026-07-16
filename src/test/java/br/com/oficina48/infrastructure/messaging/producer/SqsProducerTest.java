@@ -1,6 +1,7 @@
 package br.com.oficina48.infrastructure.messaging.producer;
 
 import br.com.oficina48.infrastructure.config.QueueProperties;
+import br.com.oficina48.infrastructure.messaging.EventMapper;
 import br.com.oficina48.infrastructure.messaging.event.DiagnosticoSolicitadoEvent;
 import br.com.oficina48.infrastructure.messaging.event.DiagnosticoItemEvent;
 import br.com.oficina48.infrastructure.messaging.event.ExecucaoSolicitadaEvent;
@@ -33,7 +34,8 @@ class SqsProducerTest {
             "diagnostico-finalizado",
             "orcamento-aprovado",
             "orcamento-solicitado",
-            "faturamento-solicitado"
+            "faturamento-solicitado",
+            "orcamento-reprovado-execution"
     );
 
     @Test
@@ -41,7 +43,6 @@ class SqsProducerTest {
         deveEnviarNaFilaConfigurada(
                 producer -> producer.enviarDiagnosticoSolicitado(new DiagnosticoSolicitadoEvent(
                         "saga-1",
-                        "evt-1",
                         LocalDateTime.now(),
                         10L,
                         20L,
@@ -82,25 +83,25 @@ class SqsProducerTest {
         );
     }
 
-//    @Test
-//    void deveEnviarFaturamentoSolicitadoNaFilaConfigurada() {
-//        deveEnviarNaFilaConfigurada(
-//                producer -> producer.enviarFaturamentoSolicitado(new FaturamentoSolicitadoEvent(
-//                        "saga-1",
-//                        "evt-1",
-//                        LocalDateTime.now(),
-//                        10L,
-//                        20L,
-//                        "ABC1234"
-//                )),
-//                QUEUE_PROPERTIES.faturamentoSolicitado()
-//        );
-//    }
+    @Test
+    void deveEnviarFaturamentoSolicitadoNaFilaConfigurada() {
+        deveEnviarNaFilaConfigurada(
+                producer -> producer.enviarFaturamentoSolicitado(new FaturamentoSolicitadoEvent(
+                        "saga-1",
+                        LocalDateTime.now(),
+                        10L,
+                        20L,
+                        "ABC1234",
+                        new BigDecimal("300")
+                )),
+                QUEUE_PROPERTIES.faturamentoSolicitado()
+        );
+    }
 
     private void deveEnviarNaFilaConfigurada(Consumer<SqsProducer> acao, String filaEsperada) {
         SqsTemplate sqsTemplate = mock(SqsTemplate.class);
-        ObjectMapper objectMapper = new ObjectMapper().findAndRegisterModules();
-        SqsProducer producer = new SqsProducer(sqsTemplate, objectMapper, QUEUE_PROPERTIES);
+        EventMapper eventMapper = mock(EventMapper.class);
+        SqsProducer producer = new SqsProducer(sqsTemplate, QUEUE_PROPERTIES, eventMapper);
 
         acao.accept(producer);
 

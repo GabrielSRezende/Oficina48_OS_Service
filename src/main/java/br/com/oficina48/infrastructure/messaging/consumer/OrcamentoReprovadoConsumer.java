@@ -27,6 +27,6 @@ public class OrcamentoReprovadoConsumer {
     @SqsListener("${queue.orcamento-reprovado:orcamento-reprovado}")
     public void receber(OrcamentoReprovadoEvent evento) {
         log.info("\nMensagem recebida em: orcamento-reprovado. Mensagem: \n{}", evento);
-        useCase.executar(evento);
+        this.useCase.executar(evento);
     }
 }

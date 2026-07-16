@@ -24,7 +24,6 @@ public class OrdemServicoController {
     private final IniciarDiagnosticoOrdemServicoUseCase iniciarDiagnosticoOrdemServicoUseCase;
     private final AguardarAprovacaoOrdemServicoUseCase aguardarAprovacaoOrdemServicoUseCase;
     private final FinalizarOrdemServicoUseCase finalizarOrdemServicoUseCase;
-    private final AvancarStatusOrdemServicoUseCase avancarStatusOrdemServicoUseCase;
     private final BuscarTodasOSClienteOrdemServicoUseCase buscarTodasOSClienteOrdemServicoUseCase;
     private final BuscarOrdemServicoClienteUseCase buscarOrdemServicoClienteUseCase;
     private final DeletarOrdemServicoUseCase deletarOrdemServicoUseCase;
@@ -39,7 +38,6 @@ public class OrdemServicoController {
             IniciarDiagnosticoOrdemServicoUseCase iniciarDiagnosticoOrdemServicoUseCase,
             AguardarAprovacaoOrdemServicoUseCase aguardarAprovacaoOrdemServicoUseCase,
             FinalizarOrdemServicoUseCase finalizarOrdemServicoUseCase,
-            AvancarStatusOrdemServicoUseCase avancarStatusOrdemServicoUseCase,
             BuscarTodasOSClienteOrdemServicoUseCase buscarTodasOSClienteOrdemServicoUseCase,
             BuscarOrdemServicoClienteUseCase buscarOrdemServicoClienteUseCase,
             DeletarOrdemServicoUseCase deletarOrdemServicoUseCase,
@@ -54,7 +52,6 @@ public class OrdemServicoController {
         this.iniciarDiagnosticoOrdemServicoUseCase = iniciarDiagnosticoOrdemServicoUseCase;
         this.aguardarAprovacaoOrdemServicoUseCase = aguardarAprovacaoOrdemServicoUseCase;
         this.finalizarOrdemServicoUseCase = finalizarOrdemServicoUseCase;
-        this.avancarStatusOrdemServicoUseCase = avancarStatusOrdemServicoUseCase;
         this.buscarTodasOSClienteOrdemServicoUseCase = buscarTodasOSClienteOrdemServicoUseCase;
         this.buscarOrdemServicoClienteUseCase = buscarOrdemServicoClienteUseCase;
         this.deletarOrdemServicoUseCase = deletarOrdemServicoUseCase;
@@ -125,12 +122,6 @@ public class OrdemServicoController {
         return ResponseEntity.noContent().build();
     }
 
-    @PostMapping("/{id}/avancar-status")
-    public ResponseEntity<Void> avancarStatus(@PathVariable("id") Long id) {
-        avancarStatusOrdemServicoUseCase.executar(id);
-        return ResponseEntity.noContent().build();
-    }
-
     @GetMapping("/cliente")
     public ResponseEntity<List<OrdemServicoResponse>> buscarTodasOSCliente() {
         String usuarioLogin = SecurityUtils.getUsuarioId();
@@ -157,12 +148,6 @@ public class OrdemServicoController {
     public ResponseEntity<StatusOrdemServico> consultarStatus(@PathVariable("id") Long id) {
         StatusOrdemServico status = consultarStatusOrdemServicoUseCase.executar(id);
         return ResponseEntity.ok(status);
-    }
-
-    @PostMapping("/{id}/recusar-orcamento")
-    public ResponseEntity<Void> recusarOrcamento(@PathVariable Long id) {
-        recusarOrcamentoOrdemServicoUseCase.executar(id);
-        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/{id}")

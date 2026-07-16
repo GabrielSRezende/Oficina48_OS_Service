@@ -2,12 +2,16 @@ package br.com.oficina48.infrastructure.entity;
 
 import br.com.oficina48.domain.enums.*;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "ordem_servico", schema = "ordem_servico")
+@Getter
+@Setter
 public class OrdemServicoEntity {
 
     @Id
@@ -44,92 +48,9 @@ public class OrdemServicoEntity {
     @Column(name = "valor_orcamento")
     private BigDecimal valorOrcamento;
 
-    public Long getId() {
-        return id;
-    }
-
-    public VeiculoEntity getVeiculo() {
-        return veiculo;
-    }
-
-    public StatusOrdemServico getStatus() {
-        return status;
-    }
-
-    public String getObservacoes() {
-        return observacoes;
-    }
-
-    public String getSagaId() {
-        return sagaId;
-    }
-
-    public LocalDateTime getDataAbertura() {
-        return dataAbertura;
-    }
-
-    public LocalDateTime getDataFechamento() {
-        return dataFechamento;
-    }
-
-    public LocalDateTime getDataUltimaAlteracao() {
-        return dataUltimaAlteracao;
-    }
-    
-    public LocalDateTime getDeletedAt() {
-        return deletedAt;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public void setVeiculo(VeiculoEntity veiculo) {
-        this.veiculo = veiculo;
-    }
-
-    public void setStatus(StatusOrdemServico status) {
-        this.status = status;
-    }
-
-    public void setObservacoes(String observacoes) {
-        this.observacoes = observacoes;
-    }
-
-    public void setSagaId(String sagaId) {
-        this.sagaId = sagaId;
-    }
-
-    public void setDataAbertura(LocalDateTime dataAbertura) {
-        this.dataAbertura = dataAbertura;
-    }
-
-    public void setDataFechamento(LocalDateTime dataFechamento) {
-        this.dataFechamento = dataFechamento;
-    }
-
-    public void setDataUltimaAlteracao(LocalDateTime dataUltimaAlteracao) {
-        this.dataUltimaAlteracao = dataUltimaAlteracao;
-    }
-
-    public void setDeletedAt(LocalDateTime deletedAt) {
-        this.deletedAt = deletedAt;
-    }
-
-    public String getMotivoErro() {
-        return motivoErro;
-    }
-
     public void setMotivoErro(MotivoErro motivoErro) {
         if (motivoErro == null) return;
         this.motivoErro = motivoErro.name();
     }
 
-    public BigDecimal getValorOrcamento() {
-        return valorOrcamento;
-    }
-
-    public void setValorOrcamento(BigDecimal valorOrcamento) {
-        this.valorOrcamento = valorOrcamento;
-    }
 }

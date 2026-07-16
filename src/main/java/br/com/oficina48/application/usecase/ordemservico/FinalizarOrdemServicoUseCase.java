@@ -34,28 +34,25 @@ public class FinalizarOrdemServicoUseCase {
 
     @Transactional
     public void executar(Long id) {
-        finalizar(buscarOrdemServicoPorIdUseCase.executar(id), null);
+        finalizar(buscarOrdemServicoPorIdUseCase.executar(id));
     }
 
     @Transactional
     public void executar(ExecucaoFinalizadaEvent evento) {
         OrdemServico os = buscarOrdemServicoPorIdUseCase.executar(evento.ordemServicoId());
-        finalizar(os, evento.eventId());
+        finalizar(os);
     }
 
-    private void finalizar(OrdemServico os, String eventId) {
+    private void finalizar(OrdemServico os) {
         StatusOrdemServico statusAnterior = os.getStatus();
 
-        LocalDateTime entradaNoStatus = os.getDataUltimaAlteracao() != null
-                ? os.getDataUltimaAlteracao()
-                : os.getDataAbertura();
+        LocalDateTime entradaNoStatus = os.getDataUltimaAlteracaoOuAbertura();
 
         os.finalizar();
         repository.salvar(os);
 
         sqsProducer.enviarFaturamentoSolicitado(new FaturamentoSolicitadoEvent(
                 os.getSagaId(),
-                UUID.randomUUID().toString(),
                 LocalDateTime.now(),
                 os.getId(),
                 os.getVeiculo().getId(),

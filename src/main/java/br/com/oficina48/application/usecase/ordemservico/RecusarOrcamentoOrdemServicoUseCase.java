@@ -3,56 +3,78 @@ package br.com.oficina48.application.usecase.ordemservico;
 import br.com.oficina48.domain.enums.StatusOrdemServico;
 import br.com.oficina48.domain.model.OrdemServico;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
+import br.com.oficina48.infrastructure.messaging.event.DiagnosticoSolicitadoEvent;
 import br.com.oficina48.infrastructure.messaging.event.OrcamentoReprovadoEvent;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.slf4j.MDC;
+import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
+import lombok.extern.slf4j.Slf4j;
+import org.slf4j.*;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
 
+@Slf4j
 public class RecusarOrcamentoOrdemServicoUseCase {
 
-    private static final Logger log = LoggerFactory.getLogger(FinalizarOrdemServicoUseCase.class);
-
     private final BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase;
+    private final CriarOrdemServicoUseCase criarOrdemServicoUseCase;
     private final OrdemServicoRepository repository;
+    private final SqsProducer sqsProducer;
 
-    public RecusarOrcamentoOrdemServicoUseCase(OrdemServicoRepository repository,
-            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase) {
+    public RecusarOrcamentoOrdemServicoUseCase(
+            OrdemServicoRepository repository,
+            BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
+            CriarOrdemServicoUseCase criarOrdemServicoUseCase,
+            SqsProducer sqsProducer
+    ) {
         this.repository = repository;
         this.buscarOrdemServicoPorIdUseCase = buscarOrdemServicoPorIdUseCase;
+        this.criarOrdemServicoUseCase = criarOrdemServicoUseCase;
+        this.sqsProducer = sqsProducer;
     }
 
-    public void executar(Long id) {
-        OrdemServico os = buscarOrdemServicoPorIdUseCase.executar(id);
-        recusar(os, "manual-" + os.getId() + "-" + System.nanoTime());
-    }
-
+    @Transactional
     public void executar(OrcamentoReprovadoEvent evento) {
         OrdemServico os = buscarOrdemServicoPorIdUseCase.executar(evento.ordemServicoId());
-        recusar(os, evento.eventId());
+        recusar(os, evento);
     }
 
-    private void recusar(OrdemServico os, String eventId) {
-        StatusOrdemServico statusAnterior = os.getStatus();
+    private void recusar(OrdemServico ordemServico, OrcamentoReprovadoEvent evento) {
+        StatusOrdemServico statusAnterior = ordemServico.getStatus();
 
-        LocalDateTime entradaNoStatus = os.getDataUltimaAlteracao() != null
-                ? os.getDataUltimaAlteracao()
-                : os.getDataAbertura();
+        LocalDateTime entradaNoStatus = ordemServico.getDataUltimaAlteracaoOuAbertura();
 
-        os.recusarOrcamento();
+        ordemServico.recusarOrcamento();
 
-        repository.salvar(os);
+        ordemServico.setMotivoErro(evento.motivoErro());
+
+        this.sqsProducer.enviarOrcamentoRecusadoParaExecution(new OrcamentoReprovadoEvent(ordemServico.getId(), ordemServico.getSagaId(), null));
+
+        this.repository.salvar(ordemServico);
+
+        this.criaNovaOrdemServicoEEnviaDiagnosticoSolicitado(ordemServico);
 
         long duracaoMs = Duration.between(entradaNoStatus, LocalDateTime.now()).toMillis();
 
-        MDC.put("ordemId", String.valueOf(os.getId()));
-        MDC.put("sagaId", os.getSagaId());
+        MDC.put("ordemId", String.valueOf(ordemServico.getId()));
+        MDC.put("sagaId", ordemServico.getSagaId());
         MDC.put("statusAnterior", statusAnterior.name());
-        MDC.put("status", os.getStatus().name());
+        MDC.put("status", ordemServico.getStatus().name());
         MDC.put("duracaoMs", String.valueOf(duracaoMs));
         log.info("ordem_status_alterado");
         MDC.clear();
+    }
+
+    private void criaNovaOrdemServicoEEnviaDiagnosticoSolicitado(OrdemServico ordemServicoCancelada) {
+        final var novaOrdemServico = this.criarOrdemServicoUseCase.executar(ordemServicoCancelada);
+
+        this.sqsProducer.enviarDiagnosticoSolicitado(new DiagnosticoSolicitadoEvent(
+                novaOrdemServico.getSagaId(),
+                LocalDateTime.now(),
+                novaOrdemServico.getId(),
+                novaOrdemServico.getVeiculo().getId(),
+                novaOrdemServico.getVeiculo().getPlaca(),
+                novaOrdemServico.getVeiculo().getModelo()
+        ));
     }
 }

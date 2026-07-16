@@ -1,11 +1,10 @@
 package br.com.oficina48.infrastructure.messaging.event;
 
-import java.time.LocalDateTime;
+import br.com.oficina48.domain.enums.MotivoErroBilling;
 
 public record OrcamentoReprovadoEvent(
+        Long ordemServicoId,
         String sagaId,
-        String eventId,
-        LocalDateTime occurredAt,
-        Long ordemServicoId
+        MotivoErroBilling motivoErro
 ) {
 }
