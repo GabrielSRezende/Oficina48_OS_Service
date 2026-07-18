@@ -1,0 +1,473 @@
+{
+  "info": {
+    "name": "Oficina48 - OS Service",
+    "description": "Collection de endpoints HTTP do microsserviço oficina48-os-service (Ordens de Serviço).\n\nContexto:\n- Orquestrador central da saga (OS SERVICE), responsável por Usuários, Clientes, Veículos e Ordens de Serviço.\n- Se comunica de forma assíncrona via SQS com o Execution Service e o Billing Service (filas: diagnostico-solicitado, execucao-solicitada, orcamento-solicitado, orcamento-aprovado, orcamento-reprovado, faturamento-solicitado, faturamento-concluido, faturamento-falhou, etc). Esta collection cobre apenas os endpoints HTTP expostos.\n- Segurança: SecurityConfig atual libera todas as requisições (permitAll). O endpoint `/ordens-servico/cliente` e `/ordens-servico/{id}/cliente` dependem de um usuário autenticado no SecurityContext (via `SecurityUtils.getUsuarioId()`), mas não há um filtro de autenticação/JWT ativo neste código - ajuste conforme a configuração real do seu ambiente.\n- Context-path: /api (spring.mvc.servlet.path). Porta padrão: 8080.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "d7e2b4a1-9f3c-4b7e-8a1d-oficina48osservice"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string",
+      "description": "Host + porta do OS service."
+    },
+    {
+      "key": "contextPath",
+      "value": "/api",
+      "type": "string"
+    },
+    { "key": "usuarioId", "value": "1", "type": "string" },
+    { "key": "clienteId", "value": "1", "type": "string" },
+    { "key": "veiculoId", "value": "1", "type": "string" },
+    { "key": "ordemServicoId", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Usuários",
+      "item": [
+        {
+          "name": "Criar Usuário",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Gabriel\",\n  \"email\": \"gabriel@email.com\",\n  \"senha\": \"Senha@123\",\n  \"perfis\": [1]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/usuarios/criar",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["usuarios", "criar"]
+            },
+            "description": "Cria um novo usuário. Retorna 201 Created com o header `Location` apontando para o recurso criado.\n\nValidações: nome e e-mail obrigatórios, e-mail válido, senha com no mínimo 8 caracteres, ao menos um perfil informado (IDs em `perfis`)."
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Usuários",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/usuarios",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["usuarios"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Usuário",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Gabriel Atualizado\",\n  \"email\": \"gabriel@email.com\",\n  \"senha\": \"NovaSenha@123\",\n  \"perfis\": [1, 2]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/usuarios/{{usuarioId}}",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["usuarios", "{{usuarioId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Usuário",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/usuarios/{{usuarioId}}",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["usuarios", "{{usuarioId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Criar Cliente",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"João da Silva\",\n  \"documento\": \"12345678900\",\n  \"telefone\": \"11999999999\",\n  \"usuarioId\": {{usuarioId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/clientes",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["clientes"]
+            },
+            "description": "Cria um novo cliente vinculado a um usuário. Retorna 201 Created com header `Location`."
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Clientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/clientes",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["clientes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Cliente por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/clientes/{{clienteId}}",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["clientes", "{{clienteId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Cliente por Documento",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/clientes/documento/12345678900",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["clientes", "documento", "12345678900"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Cliente",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"João da Silva Atualizado\",\n  \"documento\": \"12345678900\",\n  \"telefone\": \"11988887777\",\n  \"usuarioId\": {{usuarioId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/clientes/{{clienteId}}",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["clientes", "{{clienteId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/clientes/{{clienteId}}",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["clientes", "{{clienteId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Veículos",
+      "item": [
+        {
+          "name": "Criar Veículo",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"marca\": \"Fiat\",\n  \"modelo\": \"Uno\",\n  \"ano\": 2020,\n  \"placa\": \"ABC-1234\",\n  \"cor\": \"BRANCO\",\n  \"combustivel\": \"FLEX\",\n  \"quilometragem\": 45000,\n  \"renavam\": \"987654321\",\n  \"clienteId\": {{clienteId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/veiculos",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["veiculos"]
+            },
+            "description": "Cria um novo veículo vinculado a um cliente. Retorna 201 Created com header `Location`.\n\nValores possíveis para `cor`: BRANCO, PRETO, PRATA, CINZA, VERMELHO, AZUL, VERDE, AMARELO, BEGE, MARROM, LARANJA, ROSA, OUTROS.\nValores possíveis para `combustivel`: GASOLINA, ETANOL, FLEX, DIESEL, HIBRIDO, ELETRICO, GNV, OUTROS."
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Veículos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/veiculos",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["veiculos"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Veículo por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/veiculos/{{veiculoId}}",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["veiculos", "{{veiculoId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Veículos por Cliente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/veiculos/cliente/{{clienteId}}",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["veiculos", "cliente", "{{clienteId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Veículo",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"marca\": \"Fiat\",\n  \"modelo\": \"Uno\",\n  \"ano\": 2020,\n  \"placa\": \"ABC-1234\",\n  \"cor\": \"PRETO\",\n  \"combustivel\": \"FLEX\",\n  \"quilometragem\": 50000,\n  \"renavam\": \"987654321\",\n  \"clienteId\": {{clienteId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/veiculos/{{veiculoId}}",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["veiculos", "{{veiculoId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Veículo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/veiculos/{{veiculoId}}",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["veiculos", "{{veiculoId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Ordens de Serviço",
+      "item": [
+        {
+          "name": "Criar Ordem de Serviço",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"veiculoId\": {{veiculoId}},\n  \"observacoes\": \"Barulho estranho no motor ao acelerar.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/ordens-servico",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["ordens-servico"]
+            },
+            "description": "Cria uma nova Ordem de Serviço para um veículo. Status inicial: RECEBIDA. Retorna 201 Created com header `Location`."
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Ordens de Serviço",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/ordens-servico",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["ordens-servico"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Ordens de Serviço Ativas Ordenadas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/ordens-servico/ativas-ordenadas",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["ordens-servico", "ativas-ordenadas"]
+            },
+            "description": "Lista as ordens de serviço em andamento (não finalizadas/canceladas), ordenadas segundo a regra de negócio (ex.: prioridade/data de abertura)."
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Ordem de Serviço por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/ordens-servico/{{ordemServicoId}}",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["ordens-servico", "{{ordemServicoId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Editar Ordem de Serviço (completa)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"veiculoId\": {{veiculoId}},\n  \"observacoes\": \"Observações atualizadas após reavaliação.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/ordens-servico/{{ordemServicoId}}",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["ordens-servico", "{{ordemServicoId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Iniciar Diagnóstico",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/ordens-servico/{{ordemServicoId}}/iniciar-diagnostico",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["ordens-servico", "{{ordemServicoId}}", "iniciar-diagnostico"]
+            },
+            "description": "Transiciona a OS para EM_DIAGNOSTICO e dispara o evento `diagnostico-solicitado` para o Execution Service. Retorna 204 No Content."
+          },
+          "response": []
+        },
+        {
+          "name": "Aguardar Aprovação",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/ordens-servico/{{ordemServicoId}}/aguardar-aprovacao",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["ordens-servico", "{{ordemServicoId}}", "aguardar-aprovacao"]
+            },
+            "description": "Transiciona a OS para AGUARDANDO_APROVACAO, aguardando a decisão do cliente sobre o orçamento (processada pelo Billing Service). Retorna 204 No Content."
+          },
+          "response": []
+        },
+        {
+          "name": "Finalizar Ordem de Serviço",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/ordens-servico/{{ordemServicoId}}/finalizar",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["ordens-servico", "{{ordemServicoId}}", "finalizar"]
+            },
+            "description": "Finaliza a Ordem de Serviço após confirmação de faturamento/pagamento. Retorna 204 No Content."
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar Status da Ordem de Serviço",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/ordens-servico/{{ordemServicoId}}/consultar-status",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["ordens-servico", "{{ordemServicoId}}", "consultar-status"]
+            },
+            "description": "Retorna apenas o status atual (enum StatusOrdemServico: RECEBIDA, EM_DIAGNOSTICO, AGUARDANDO_APROVACAO, EM_EXECUCAO, FINALIZADA, ENTREGUE, CANCELADA)."
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Todas as OS do Cliente Logado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/ordens-servico/cliente",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["ordens-servico", "cliente"]
+            },
+            "description": "Retorna todas as OS do usuário autenticado (identificado via SecurityContext). Requer autenticação configurada no ambiente."
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar OS Específica do Cliente Logado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/ordens-servico/{{ordemServicoId}}/cliente",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["ordens-servico", "{{ordemServicoId}}", "cliente"]
+            },
+            "description": "Retorna uma OS específica pertencente ao usuário autenticado. Requer autenticação configurada no ambiente."
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Ordem de Serviço",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/ordens-servico/{{ordemServicoId}}",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["ordens-servico", "{{ordemServicoId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Diagnóstico / Teste",
+      "item": [
+        {
+          "name": "Forçar Erro de Teste",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{contextPath}}/test/error",
+              "host": ["{{baseUrl}}{{contextPath}}"],
+              "path": ["test", "error"]
+            },
+            "description": "Endpoint utilitário que apenas gera um log de erro estruturado (MDC) para validar observabilidade/logging. Retorna 200 OK com texto \"erro logado\"."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
