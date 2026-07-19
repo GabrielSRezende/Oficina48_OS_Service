@@ -71,6 +71,7 @@ CREATE TABLE IF NOT EXISTS ordem_servico.ordem_servico (
     saga_status VARCHAR(50),
     ultimo_evento_saga_id_processado VARCHAR(100),
     motivo_falha_saga TEXT,
+    motivo_erro VARCHAR(100),
     valor_orcamento DECIMAL(19,2),
     observacoes TEXT,
     deleted_at TIMESTAMP,
