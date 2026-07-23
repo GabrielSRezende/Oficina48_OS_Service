@@ -3,7 +3,11 @@ package br.com.oficina48.infrastructure.util;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
-public class SecurityUtils {
+public final class SecurityUtils {
+
+    private SecurityUtils() {
+        // Construtor privado para evitar instanciação
+    }
 
     public static String getUsuarioId() {
         Authentication auth = SecurityContextHolder

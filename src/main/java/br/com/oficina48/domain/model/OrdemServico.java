@@ -158,12 +158,4 @@ public class OrdemServico {
     private boolean isFinalizada() {
         return this.status.equals(StatusOrdemServico.FINALIZADA);
     }
-
-    private boolean isEntregue() {
-        return this.status.equals(StatusOrdemServico.ENTREGUE);
-    }
-
-    private boolean isCancelada() {
-        return this.status.equals(StatusOrdemServico.CANCELADA);
-    }
 }

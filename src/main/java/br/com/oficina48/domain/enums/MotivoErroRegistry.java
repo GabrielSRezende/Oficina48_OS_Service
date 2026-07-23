@@ -12,14 +12,16 @@ public final class MotivoErroRegistry {
     private MotivoErroRegistry() {
     }
 
-    public static MotivoErro<?> valueOf(String name) {
+    @SuppressWarnings("unchecked")
+    public static MotivoErro valueOf(String name) {
         String motivoNormalizado = name.trim().toUpperCase();
 
         for (Class<? extends Enum<?>> tipo : TIPOS_MOTIVO_ERRO) {
             try {
                 Enum<?> valor = Enum.valueOf((Class) tipo, motivoNormalizado);
-                return (MotivoErro<?>) valor;
+                return (MotivoErro) valor;
             } catch (IllegalArgumentException ignored) {
+                // Tenta a próxima classe de enum no registro
             }
         }
 
