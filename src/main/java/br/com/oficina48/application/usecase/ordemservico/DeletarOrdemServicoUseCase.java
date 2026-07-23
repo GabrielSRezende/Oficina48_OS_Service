@@ -1,6 +1,5 @@
 package br.com.oficina48.application.usecase.ordemservico;
 
-import br.com.oficina48.domain.model.OrdemServico;
 import br.com.oficina48.domain.repository.OrdemServicoRepository;
 
 public class DeletarOrdemServicoUseCase {
@@ -14,7 +13,7 @@ public class DeletarOrdemServicoUseCase {
     }
 
     public void executar(Long id) {
-        OrdemServico ordemServico = buscarOrdemServicoPorIdUseCase.executar(id);
+        buscarOrdemServicoPorIdUseCase.executar(id);
         repository.deletar(id);
     }
 }
