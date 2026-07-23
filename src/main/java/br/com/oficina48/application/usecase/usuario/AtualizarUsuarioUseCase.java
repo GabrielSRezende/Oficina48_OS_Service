@@ -5,7 +5,6 @@ import br.com.oficina48.domain.model.Usuario;
 import br.com.oficina48.domain.repository.UsuarioRepository;
 import br.com.oficina48.infrastructure.exception.BusinessException;
 import br.com.oficina48.infrastructure.exception.EntityAlreadyExistsException;
-import br.com.oficina48.infrastructure.exception.EntityNotFoundException;
 import br.com.oficina48.application.usecase.perfil.BuscarPerfilPorIdUseCase;
 
 import java.util.Set;

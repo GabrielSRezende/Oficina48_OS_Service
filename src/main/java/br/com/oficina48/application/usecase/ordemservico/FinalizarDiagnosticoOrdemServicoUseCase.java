@@ -6,8 +6,6 @@ import br.com.oficina48.domain.repository.OrdemServicoRepository;
 import br.com.oficina48.infrastructure.messaging.event.DiagnosticoFinalizadoEvent;
 import br.com.oficina48.infrastructure.messaging.event.OrcamentoSolicitadoEvent;
 import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Transactional;
 
 import br.com.oficina48.infrastructure.util.DateUtils;
@@ -15,8 +13,6 @@ import br.com.oficina48.infrastructure.util.DateUtils;
 import java.time.LocalDateTime;
 
 public class FinalizarDiagnosticoOrdemServicoUseCase {
-
-    private static final Logger log = LoggerFactory.getLogger(FinalizarDiagnosticoOrdemServicoUseCase.class);
 
     private final OrdemServicoRepository repository;
     private final BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase;

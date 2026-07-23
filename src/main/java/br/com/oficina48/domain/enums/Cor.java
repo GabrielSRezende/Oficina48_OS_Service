@@ -15,13 +15,13 @@ public enum Cor {
     ROSA("Rosa"),
     OUTROS("Outros");
 
-    private final String cor;
+    private final String descricao;
 
-    Cor(String cor) {
-        this.cor = cor;
+    Cor(String descricao) {
+        this.descricao = descricao;
     }
 
     public String getDescricao() {
-        return cor;
+        return descricao;
     }
 }

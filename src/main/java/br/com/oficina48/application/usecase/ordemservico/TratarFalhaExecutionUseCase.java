@@ -30,19 +30,12 @@ public class TratarFalhaExecutionUseCase {
         final var motivoErro = MotivoErroExecution.valueOf(evento.motivoErro());
 
         switch (motivoErro) {
-            case ORDEM_SERVICO_NAO_ENCONTRADA:
-            case SAGA_INVALIDA_OU_OBSOLETA:
-            case EQUIPAMENTO_DIAGNOSTICO_OFFLINE:
+            case DIAGNOSTICO_REJEITADO_PELO_CLIENTE, INSUMOS_INSUFICIENTES ->
+                os.setStatus(StatusOrdemServico.CANCELADA);
+            case ORDEM_SERVICO_NAO_ENCONTRADA, SAGA_INVALIDA_OU_OBSOLETA, EQUIPAMENTO_DIAGNOSTICO_OFFLINE, EXECUCAO_FALHOU_CONEXAO_REDE, STATUS_INVALIDO_PARA_OPERACAO ->
                 os.setStatus(StatusOrdemServico.RECEBIDA);
-                break;
-
-            case DIAGNOSTICO_REJEITADO_PELO_CLIENTE:
-                os.setStatus(StatusOrdemServico.CANCELADA);
-                break;
-
-            case INSUMOS_INSUFICIENTES:
-                os.setStatus(StatusOrdemServico.CANCELADA);
-                break;
+            default ->
+                os.setStatus(StatusOrdemServico.RECEBIDA);
         }
 
         os.setMotivoErro(motivoErro);
