@@ -8,6 +8,8 @@ import br.com.oficina48.infrastructure.repository.jpa.VeiculoJpaRepository;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import br.com.oficina48.infrastructure.util.DateUtils;
+
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -67,6 +69,6 @@ public class VeiculoRepositoryImpl implements VeiculoRepository {
         VeiculoEntity entity = jpaRepository.findByIdAndDeletedAtIsNull(id)
                 .orElseThrow();
 
-        entity.setDeletedAt(LocalDateTime.now());
+        entity.setDeletedAt(LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID));
     }
 }

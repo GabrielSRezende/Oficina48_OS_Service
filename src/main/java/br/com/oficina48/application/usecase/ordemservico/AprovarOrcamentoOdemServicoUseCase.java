@@ -11,12 +11,14 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.transaction.annotation.Transactional;
 
+import br.com.oficina48.infrastructure.util.DateUtils;
+
 import java.time.Duration;
 import java.time.LocalDateTime;
 
 public class AprovarOrcamentoOdemServicoUseCase {
 
-    private static final Logger log = LoggerFactory.getLogger(FinalizarOrdemServicoUseCase.class);
+    private static final Logger log = LoggerFactory.getLogger(AprovarOrcamentoOdemServicoUseCase.class);
 
     private final BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase;
     private final OrdemServicoRepository repository;
@@ -44,7 +46,7 @@ public class AprovarOrcamentoOdemServicoUseCase {
         try {
             sqsProducer.enviarExecucaoSolicitada(new ExecucaoSolicitadaEvent(
                     os.getSagaId(),
-                    LocalDateTime.now(),
+                    LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID),
                     os.getId()
             ));
         } catch (RuntimeException ex) {
@@ -52,7 +54,7 @@ public class AprovarOrcamentoOdemServicoUseCase {
             throw ex;
         }
 
-        long duracaoMs = Duration.between(entradaNoStatus, LocalDateTime.now()).toMillis();
+        long duracaoMs = Duration.between(entradaNoStatus, LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID)).toMillis();
 
         MDC.put("ordemId", String.valueOf(os.getId()));
         MDC.put("sagaId", os.getSagaId());

@@ -5,6 +5,8 @@ import br.com.oficina48.infrastructure.exception.BusinessException;
 import lombok.Getter;
 import lombok.Setter;
 
+import br.com.oficina48.infrastructure.util.DateUtils;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -25,6 +27,13 @@ public class OrdemServico {
     private BigDecimal valorOrcamento;
 
     public OrdemServico() {
+        this.status = StatusOrdemServico.RECEBIDA;
+    }
+
+    public OrdemServico(Veiculo veiculo, String observacoes) {
+        this.veiculo = veiculo;
+        this.observacoes = observacoes;
+        this.status = StatusOrdemServico.RECEBIDA;
     }
 
     //CRIAR COPIA
@@ -39,7 +48,7 @@ public class OrdemServico {
         }
         this.veiculo = veiculo;
         this.observacoes = observacoes;
-        this.dataUltimaAlteracao = LocalDateTime.now();
+        this.dataUltimaAlteracao = LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID);
     }
 
     private boolean podeEditar() {
@@ -51,7 +60,7 @@ public class OrdemServico {
             throw new BusinessException("Só pode iniciar diagnóstico se estiver RECEBIDA");
         }
         this.status = StatusOrdemServico.EM_DIAGNOSTICO;
-        this.dataUltimaAlteracao = LocalDateTime.now();
+        this.dataUltimaAlteracao = LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID);
     }
 
     public void aguardarAprovacao() {
@@ -59,7 +68,7 @@ public class OrdemServico {
             throw new BusinessException("Só pode aguardar aprovação após diagnóstico");
         }
         this.status = StatusOrdemServico.AGUARDANDO_APROVACAO;
-        this.dataUltimaAlteracao = LocalDateTime.now();
+        this.dataUltimaAlteracao = LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID);
     }
 
     public void iniciarExecucao() {
@@ -67,7 +76,7 @@ public class OrdemServico {
             throw new BusinessException("Só pode iniciar execução após aprovação");
         }
         this.status = StatusOrdemServico.EM_EXECUCAO;
-        this.dataUltimaAlteracao = LocalDateTime.now();
+        this.dataUltimaAlteracao = LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID);
     }
 
     public void finalizar() {
@@ -75,8 +84,8 @@ public class OrdemServico {
             throw new BusinessException("Só pode finalizar se estiver em execução");
         }
         this.status = StatusOrdemServico.FINALIZADA;
-        this.dataUltimaAlteracao = LocalDateTime.now();
-        this.dataFechamento = LocalDateTime.now();
+        this.dataUltimaAlteracao = LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID);
+        this.dataFechamento = LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID);
     }
 
     public void entregar() {
@@ -84,7 +93,7 @@ public class OrdemServico {
             throw new BusinessException("Só pode entregar após finalização");
         }
         status = StatusOrdemServico.ENTREGUE;
-        this.dataUltimaAlteracao = LocalDateTime.now();
+        this.dataUltimaAlteracao = LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID);
     }
 
     public void aprovarOrcamento() {
@@ -92,7 +101,7 @@ public class OrdemServico {
             throw new BusinessException("Só pode informar aprovação após aguardar aprovação");
         }
         status = StatusOrdemServico.EM_EXECUCAO;
-        this.dataUltimaAlteracao = LocalDateTime.now();
+        this.dataUltimaAlteracao = LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID);
     }
 
     public void recusarOrcamento() {
@@ -100,7 +109,7 @@ public class OrdemServico {
             throw new BusinessException("Só pode recusar orçamento após aguardar aprovação");
         }
         this.status = StatusOrdemServico.CANCELADA;
-        this.dataUltimaAlteracao = LocalDateTime.now();
+        this.dataUltimaAlteracao = LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID);
     }
 
     public void cancelar() {
@@ -110,7 +119,7 @@ public class OrdemServico {
         }
 
         status = StatusOrdemServico.CANCELADA;
-        this.dataUltimaAlteracao = LocalDateTime.now();
+        this.dataUltimaAlteracao = LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID);
     }
 
     public void setMotivoErro(String motivoErroName) {

@@ -8,6 +8,8 @@ import br.com.oficina48.infrastructure.repository.jpa.OrdemServicoJpaRepository;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import br.com.oficina48.infrastructure.util.DateUtils;
+
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -77,6 +79,6 @@ public class OrdemServicoRepositoryImpl implements OrdemServicoRepository {
     public void deletar(Long id) {
         OrdemServicoEntity entity = repo.findByIdAndDeletedAtIsNull(id)
                 .orElseThrow();
-        entity.setDeletedAt(LocalDateTime.now());
+        entity.setDeletedAt(LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID));
     }
 }

@@ -8,6 +8,8 @@ import br.com.oficina48.infrastructure.exception.BusinessException;
 import br.com.oficina48.infrastructure.exception.EntityAlreadyExistsException;
 import br.com.oficina48.infrastructure.exception.EntityNotFoundException;
 
+import br.com.oficina48.infrastructure.util.DateUtils;
+
 import java.time.LocalDateTime;
 
 public class CriarClienteUseCase {
@@ -43,7 +45,7 @@ public class CriarClienteUseCase {
         validarClientesComMesmoUsuarioUseCase.executar(cliente.getUsuario().getId());
 
         cliente.setUsuario(usuario);
-        cliente.setDataCadastro(LocalDateTime.now());
+        cliente.setDataCadastro(LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID));
 
         return repository.salvar(cliente);
     }
