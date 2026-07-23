@@ -15,7 +15,6 @@ import br.com.oficina48.application.usecase.ordemservico.FinalizarOrdemServicoUs
 import br.com.oficina48.application.usecase.ordemservico.IniciarDiagnosticoOrdemServicoUseCase;
 import br.com.oficina48.application.usecase.ordemservico.ListarOrdensServicoAtivasOrdenadasUseCase;
 import br.com.oficina48.application.usecase.ordemservico.ListarOrdensServicoUseCase;
-import br.com.oficina48.application.usecase.ordemservico.RecusarOrcamentoOrdemServicoUseCase;
 import br.com.oficina48.domain.enums.StatusOrdemServico;
 import br.com.oficina48.domain.model.OrdemServico;
 import br.com.oficina48.domain.model.Veiculo;

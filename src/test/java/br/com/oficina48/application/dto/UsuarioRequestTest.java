@@ -1,6 +1,5 @@
 package br.com.oficina48.application.dto;
 
-import br.com.oficina48.domain.model.Perfil;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
