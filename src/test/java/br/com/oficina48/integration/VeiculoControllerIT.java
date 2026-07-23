@@ -11,8 +11,6 @@ import br.com.oficina48.domain.repository.ClienteRepository;
 import br.com.oficina48.domain.repository.UsuarioRepository;
 import br.com.oficina48.domain.repository.VeiculoRepository;
 import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -56,9 +54,6 @@ class VeiculoControllerIT {
 
     @Autowired
     private PerfilRepository perfilRepository;
-
-    private final ObjectMapper objectMapper = JsonMapper.builder()
-            .build().findAndRegisterModules();
 
     private Perfil perfilAdmin;
 
@@ -127,10 +122,10 @@ class VeiculoControllerIT {
         cliente = clienteRepository.salvar(cliente);
 
         Veiculo veiculo1 = new Veiculo("Ford", "Fiesta", 2015, "BRA2E19", Cor.AZUL, Combustivel.GASOLINA, 20000, "12345678901", cliente);
-        veiculo1 = veiculoRepository.salvar(veiculo1);
+        veiculoRepository.salvar(veiculo1);
 
         Veiculo veiculo2 = new Veiculo("Chevrolet", "Onix", 2020, "XYZ3F22", Cor.VERMELHO, Combustivel.GASOLINA, 15000, "98765432109", cliente);
-        veiculo2 = veiculoRepository.salvar(veiculo2);
+        veiculoRepository.salvar(veiculo2);
 
         mockMvc.perform(get("/veiculos")
                 .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))

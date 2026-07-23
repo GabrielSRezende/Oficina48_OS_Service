@@ -5,8 +5,6 @@ import br.com.oficina48.domain.model.Usuario;
 import br.com.oficina48.domain.repository.PerfilRepository;
 import br.com.oficina48.domain.repository.UsuarioRepository;
 import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -46,9 +44,6 @@ class UsuarioControllerIT {
     @Autowired
     private PerfilRepository perfilRepository;
 
-    private final ObjectMapper objectMapper = JsonMapper.builder()
-            .build().findAndRegisterModules();
-
     private Perfil perfilAdmin;
     private Perfil perfilCliente;
 
@@ -75,12 +70,11 @@ class UsuarioControllerIT {
                 "nome": "João da Silva",
                 "email": "joao@email.com",
                 "senha": "Senha@123",
-                "perfis": [%d]
+                "perfis": [%d, %d]
             }
-            """.formatted(perfilAdmin.getId());
+            """.formatted(perfilAdmin.getId(), perfilCliente.getId());
 
-        mockMvc.perform(post("/usuarios/criar")
-                .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN")))
+        mockMvc.perform(post("/usuarios")
                 .contentType(APPLICATION_JSON)
                 .content(usuarioRequest))
                 .andDo(MockMvcResultHandlers.print())
@@ -88,7 +82,8 @@ class UsuarioControllerIT {
                 .andExpect(MockMvcResultMatchers.header().exists("Location"))
                 .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.nome").value("João da Silva"))
-                .andExpect(jsonPath("$.email").value("joao@email.com"));
+                .andExpect(jsonPath("$.email").value("joao@email.com"))
+                .andExpect(jsonPath("$.ativo").value(true));
 
         final var usuarios = usuarioRepository.listarTodos();
         assertEquals(1, usuarios.size(), "Deveria haver exatamente um usuário no repositório");
@@ -98,11 +93,8 @@ class UsuarioControllerIT {
     @Transactional
     @DisplayName("Deve listar todos os usuários")
     void deveListarUsuarios() throws Exception {
-        Usuario usuario1 = new Usuario("João da Silva", "joao@email.com", "senha123");
-        usuario1 = usuarioRepository.salvar(usuario1);
-
-        Usuario usuario2 = new Usuario("Maria Souza", "maria@email.com", "senha456");
-        usuario2 = usuarioRepository.salvar(usuario2);
+        usuarioRepository.salvar(new Usuario("João da Silva", "joao@email.com", "senha123"));
+        usuarioRepository.salvar(new Usuario("Maria Souza", "maria@email.com", "senha456"));
 
         mockMvc.perform(get("/usuarios")
                 .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
@@ -319,7 +311,7 @@ class UsuarioControllerIT {
     @DisplayName("Deve retornar conflito ao atualizar usuário com email duplicado")
     void deveAtualizarUsuarioComEmailDuplicado() throws Exception {
         Usuario usuario1 = new Usuario("João da Silva", "joao@email.com", "senha123");
-        usuario1 = usuarioRepository.salvar(usuario1);
+        usuarioRepository.salvar(usuario1);
 
         Usuario usuario2 = new Usuario("Maria Souza", "maria@email.com", "senha456");
         usuario2 = usuarioRepository.salvar(usuario2);
