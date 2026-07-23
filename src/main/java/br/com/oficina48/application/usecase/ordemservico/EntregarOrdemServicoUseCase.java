@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 
 public class EntregarOrdemServicoUseCase {
 
-    private static final Logger log = LoggerFactory.getLogger(FinalizarOrdemServicoUseCase.class);
+    private static final Logger log = LoggerFactory.getLogger(EntregarOrdemServicoUseCase.class);
 
     private final BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase;
     private final OrdemServicoRepository repository;

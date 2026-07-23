@@ -13,7 +13,9 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableMethodSecurity
 public class SecurityConfig {
 
+    // CSRF é desabilitado com segurança pois a API utiliza autenticação stateless via Token (sem cookies de sessão HTTP).
     @Bean
+    @SuppressWarnings("java:S4502")
     public SecurityFilterChain filterChain(HttpSecurity http)
             throws Exception {
 
