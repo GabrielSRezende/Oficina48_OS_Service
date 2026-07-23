@@ -14,6 +14,7 @@ import br.com.oficina48.infrastructure.util.DateUtils;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.ZonedDateTime;
 
 public class IniciarDiagnosticoOrdemServicoUseCase {
 
@@ -56,7 +57,7 @@ public class IniciarDiagnosticoOrdemServicoUseCase {
             throw ex;
         }
 
-        long duracaoMs = Duration.between(entradaNoStatus, LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID)).toMillis();
+        long duracaoMs = Duration.between(entradaNoStatus.atZone(DateUtils.DEFAULT_ZONE_ID), ZonedDateTime.now(DateUtils.DEFAULT_ZONE_ID)).toMillis();
 
         MDC.put("ordemId", String.valueOf(os.getId()));
         MDC.put("sagaId", os.getSagaId());
