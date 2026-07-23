@@ -1,5 +1,6 @@
 package br.com.oficina48.infrastructure.util;
 
+import br.com.oficina48.infrastructure.exception.BusinessException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -18,7 +19,7 @@ class SecurityUtilsTest {
     @Test
     void deveLancarExcecaoQuandoNaoAutenticado() {
         SecurityContextHolder.clearContext();
-        assertThrows(RuntimeException.class, SecurityUtils::getUsuarioId);
+        assertThrows(BusinessException.class, SecurityUtils::getUsuarioId);
     }
 
     @Test

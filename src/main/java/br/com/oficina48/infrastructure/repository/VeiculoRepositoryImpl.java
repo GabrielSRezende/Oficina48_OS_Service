@@ -13,7 +13,6 @@ import br.com.oficina48.infrastructure.util.DateUtils;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Repository
 public class VeiculoRepositoryImpl implements VeiculoRepository {
@@ -60,7 +59,7 @@ public class VeiculoRepositoryImpl implements VeiculoRepository {
         return jpaRepository.findAllByDeletedAtIsNull()
                 .stream()
                 .map(mapper::toModel)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     @Override
