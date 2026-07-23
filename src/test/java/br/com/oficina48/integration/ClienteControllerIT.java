@@ -1,14 +1,11 @@
 package br.com.oficina48.integration;
 
 import br.com.oficina48.domain.model.Cliente;
-import br.com.oficina48.domain.model.Perfil;
 import br.com.oficina48.domain.model.Usuario;
 import br.com.oficina48.domain.repository.ClienteRepository;
 import br.com.oficina48.domain.repository.PerfilRepository;
 import br.com.oficina48.domain.repository.UsuarioRepository;
 import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -50,9 +47,6 @@ class ClienteControllerIT {
 
     @Autowired
     private PerfilRepository perfilRepository;
-
-    private final ObjectMapper objectMapper = JsonMapper.builder()
-            .build().findAndRegisterModules();
 
     @BeforeEach
     void setUp() {
@@ -98,11 +92,11 @@ class ClienteControllerIT {
 
         Cliente cliente1 = new Cliente("João da Silva", "70488722500", "11999999999");
         cliente1.setUsuario(usuario);
-        cliente1 = clienteRepository.salvar(cliente1);
+        clienteRepository.salvar(cliente1);
 
         Cliente cliente2 = new Cliente("Maria Souza", "98765432100", "11888888888");
         cliente2.setUsuario(usuario);
-        cliente2 = clienteRepository.salvar(cliente2);
+        clienteRepository.salvar(cliente2);
 
         mockMvc.perform(get("/clientes")
                 .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
