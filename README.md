@@ -18,6 +18,7 @@ Desenvolvido como parte do **Tech Challenge – Pós Tech FIAP**, a aplicação 
 - [Deploy em Cloud com Terraform + Kubernetes](#️-deploy-em-cloud-com-terraform--kubernetes)
 - [Pipeline CI/CD](#-pipeline-cicd)
 - [Autenticação e Controle de Acesso](#-autenticação-e-controle-de-acesso)
+- [Análise de Qualidade e Cobertura (SonarQube)](#-análise-de-qualidade-e-cobertura-sonarqube)
 - [API – Postman Collection](#-api--postman-collection)
 
 ---
@@ -218,6 +219,14 @@ A API utiliza autenticação baseada em **JWT**. O token é gerado pela **Lambda
 |---|---|
 | **Administrador** | Acesso completo a todos os endpoints |
 | **Cliente** | Consulta de OS por ID e listagem das próprias OSs |
+
+---
+
+## 📊 Análise de Qualidade e Cobertura (SonarQube)
+
+### Métricas de Cobertura e Qualidade
+![SonarQube Dashboard](./docs/evidencias/sonarqube_01.png)
+![SonarQube Coverage](./docs/evidencias/sonarqube_02.png)
 
 ---
 
