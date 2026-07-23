@@ -36,7 +36,7 @@ public class UsuarioUseCaseConfig {
     }
 
     @Bean
-    public DeletarUsuarioUseCase DeletarUsuarioUseCase(UsuarioRepository repository, BuscarUsuarioPorIdUseCase buscarUsuarioPorIdUseCase) {
+    public DeletarUsuarioUseCase deletarUsuarioUseCase(UsuarioRepository repository, BuscarUsuarioPorIdUseCase buscarUsuarioPorIdUseCase) {
         return new DeletarUsuarioUseCase(repository, buscarUsuarioPorIdUseCase);
     }
 }

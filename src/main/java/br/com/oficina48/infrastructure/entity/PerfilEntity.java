@@ -15,7 +15,9 @@ public class PerfilEntity {
     private String nome;
     private LocalDateTime deletedAt;
 
-    public PerfilEntity() {}
+    public PerfilEntity() {
+        // Construtor sem argumentos exigido pelo JPA
+    }
 
     public PerfilEntity(Long id, String nome) {
         this.id = id;
