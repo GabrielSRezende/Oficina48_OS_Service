@@ -14,21 +14,43 @@ class PerfilMapperTest {
 
     @Test
     void deveMapearEntityParaModel() {
-        PerfilEntity entity = new PerfilEntity(1L, "ADMIN");
+        assertNull(mapper.toModel(null));
 
-        Perfil perfil = mapper.toModel(entity);
+        PerfilEntity entity = new PerfilEntity();
+        entity.setId(1L);
+        entity.setNome("ADMIN");
 
-        assertEquals(1L, perfil.getId());
-        assertEquals("ADMIN", perfil.getNome());
+        Perfil model = mapper.toModel(entity);
+        assertNotNull(model);
+        assertEquals(1L, model.getId());
+        assertEquals("ADMIN", model.getNome());
     }
 
     @Test
-    void deveMapearSet() {
-        Set<PerfilEntity> entities = Set.of(new PerfilEntity(1L, "USER"));
+    void deveMapearModelParaEntity() {
+        assertNull(mapper.toEntity(null));
 
-        Set<Perfil> perfis = mapper.toModelSet(entities);
+        Perfil model = new Perfil(1L, "ADMIN");
 
-        assertEquals(1, perfis.size());
-        assertEquals("USER", perfis.iterator().next().getNome());
+        PerfilEntity entity = mapper.toEntity(model);
+        assertNotNull(entity);
+        assertEquals(1L, entity.getId());
+        assertEquals("ADMIN", entity.getNome());
+    }
+
+    @Test
+    void deveMapearSets() {
+        assertTrue(mapper.toModelSet(null).isEmpty());
+        assertTrue(mapper.toEntitySet(null).isEmpty());
+
+        PerfilEntity entity = new PerfilEntity();
+        entity.setId(1L);
+        entity.setNome("ADMIN");
+
+        Set<Perfil> modelSet = mapper.toModelSet(Set.of(entity));
+        assertEquals(1, modelSet.size());
+
+        Set<PerfilEntity> entitySet = mapper.toEntitySet(modelSet);
+        assertEquals(1, entitySet.size());
     }
 }

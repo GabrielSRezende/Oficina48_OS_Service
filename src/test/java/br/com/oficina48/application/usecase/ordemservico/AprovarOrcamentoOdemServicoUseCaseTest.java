@@ -57,7 +57,8 @@ class AprovarOrcamentoOdemServicoUseCaseTest {
         when(buscar.executar(1L)).thenReturn(ordem);
         doThrow(new RuntimeException("falha")).when(sqsProducer).enviarExecucaoSolicitada(org.mockito.ArgumentMatchers.any());
 
-        assertThrows(RuntimeException.class, () -> useCase.executar(new OrcamentoAprovadoEvent("saga", "evt", LocalDateTime.now(), 1L)));
+        OrcamentoAprovadoEvent evento = new OrcamentoAprovadoEvent("saga", "evt", LocalDateTime.now(), 1L);
+        assertThrows(RuntimeException.class, () -> useCase.executar(evento));
         verify(repository, times(2)).salvar(ordem);
     }
 }

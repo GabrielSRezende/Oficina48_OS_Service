@@ -11,6 +11,8 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.transaction.annotation.Transactional;
 
+import br.com.oficina48.infrastructure.util.DateUtils;
+
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -36,7 +38,7 @@ public class CriarOrdemServicoUseCase {
         ordem.setVeiculo(veiculo);
         ordem.setObservacoes(request.observacoes());
         ordem.setStatus(StatusOrdemServico.RECEBIDA);
-        ordem.setDataAbertura(LocalDateTime.now());
+        ordem.setDataAbertura(LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID));
         ordem.setSagaId(UUID.randomUUID().toString());
 
         OrdemServico ordemSalva = this.repository.salvar(ordem);
@@ -55,8 +57,8 @@ public class CriarOrdemServicoUseCase {
         OrdemServico ordem = new OrdemServico(baseOrdemServico);
         ordem.setStatus(StatusOrdemServico.EM_DIAGNOSTICO);
         ordem.setSagaId(UUID.randomUUID().toString());
-        ordem.setDataAbertura(LocalDateTime.now());
-        ordem.setDataUltimaAlteracao(LocalDateTime.now());
+        ordem.setDataAbertura(LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID));
+        ordem.setDataUltimaAlteracao(LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID));
 
         OrdemServico ordemSalva = this.repository.salvar(ordem);
 

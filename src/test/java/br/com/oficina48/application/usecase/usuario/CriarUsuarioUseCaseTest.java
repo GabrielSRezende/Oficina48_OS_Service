@@ -48,7 +48,8 @@ class CriarUsuarioUseCaseTest {
         Usuario usuario = new Usuario("Nome", "a@b.com", "123");
         when(repository.buscarPorEmail("a@b.com")).thenReturn(Optional.of(new Usuario()));
 
-        assertThrows(EntityAlreadyExistsException.class, () -> useCase.executar(usuario, Set.of(1L)));
+        Set<Long> perfis = Set.of(1L);
+        assertThrows(EntityAlreadyExistsException.class, () -> useCase.executar(usuario, perfis));
     }
 
     @Test
@@ -61,6 +62,7 @@ class CriarUsuarioUseCaseTest {
         when(repository.buscarPorEmail("a@b.com")).thenReturn(Optional.empty());
         when(passwordEncoder.encode("123")).thenReturn("encoded");
 
-        assertThrows(BusinessException.class, () -> useCase.executar(usuario, Set.of()));
+        Set<Long> perfisVazios = Set.of();
+        assertThrows(BusinessException.class, () -> useCase.executar(usuario, perfisVazios));
     }
 }

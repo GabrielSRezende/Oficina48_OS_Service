@@ -41,8 +41,9 @@ class OrdemServicoTest {
     @Test
     void deveFalharAoEditarQuandoStatusInvalido() {
         OrdemServico ordem = ordem(StatusOrdemServico.FINALIZADA);
+        Veiculo novoVeiculo = new Veiculo();
 
-        assertThrows(IllegalStateException.class, () -> ordem.editar(new Veiculo(), "x"));
+        assertThrows(IllegalStateException.class, () -> ordem.editar(novoVeiculo, "x"));
     }
 
     @Test

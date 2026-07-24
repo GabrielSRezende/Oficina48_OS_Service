@@ -1,5 +1,7 @@
 package br.com.oficina48.domain.model;
 
+import br.com.oficina48.infrastructure.util.DateUtils;
+
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Optional;
@@ -57,7 +59,7 @@ public class Usuario {
         this.nome = nome;
         this.email = email;
         this.senha = senha;
-        this.criadoEm = LocalDateTime.now();
+        this.criadoEm = LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID);
         this.ativo = true;
     }
 

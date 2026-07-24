@@ -28,7 +28,9 @@ public class UsuarioEntity {
     )
     private Set<PerfilEntity> perfis = new HashSet<>();
 
-    public UsuarioEntity() {}
+    public UsuarioEntity() {
+        // Construtor sem argumentos exigido pelo JPA
+    }
 
     public Long getId() {
         return id;

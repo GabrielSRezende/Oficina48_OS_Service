@@ -3,6 +3,8 @@ package br.com.oficina48.domain.model;
 import br.com.oficina48.domain.validation.DocumentoValidator;
 import br.com.oficina48.infrastructure.exception.InvalidFieldException;
 
+import br.com.oficina48.infrastructure.util.DateUtils;
+
 import java.time.LocalDateTime;
 
 public class Cliente {
@@ -25,14 +27,14 @@ public class Cliente {
         this.nome = nome;
         setDocumento(documento);
         this.telefone = telefone;
-        this.dataCadastro = LocalDateTime.now();
+        this.dataCadastro = LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID);
     }
 
     public Cliente(String nome, String documento, String telefone, Long usuarioId) {
         this.nome = nome;
         setDocumento(documento);
         this.telefone = telefone;
-        this.dataCadastro = LocalDateTime.now();
+        this.dataCadastro = LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID);
         if (usuarioId != null) {
             this.usuario = new Usuario(usuarioId);
         }

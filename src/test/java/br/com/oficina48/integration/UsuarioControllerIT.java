@@ -5,11 +5,11 @@ import br.com.oficina48.domain.model.Usuario;
 import br.com.oficina48.domain.repository.PerfilRepository;
 import br.com.oficina48.domain.repository.UsuarioRepository;
 import br.com.oficina48.infrastructure.messaging.producer.SqsProducer;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -46,9 +46,6 @@ class UsuarioControllerIT {
     @Autowired
     private PerfilRepository perfilRepository;
 
-    private final ObjectMapper objectMapper = JsonMapper.builder()
-            .build().findAndRegisterModules();
-
     private Perfil perfilAdmin;
     private Perfil perfilCliente;
 
@@ -75,12 +72,11 @@ class UsuarioControllerIT {
                 "nome": "João da Silva",
                 "email": "joao@email.com",
                 "senha": "Senha@123",
-                "perfis": [%d]
+                "perfis": [%d, %d]
             }
-            """.formatted(perfilAdmin.getId());
+            """.formatted(perfilAdmin.getId(), perfilCliente.getId());
 
-        mockMvc.perform(post("/usuarios/criar")
-                .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN")))
+        mockMvc.perform(post("/usuarios")
                 .contentType(APPLICATION_JSON)
                 .content(usuarioRequest))
                 .andDo(MockMvcResultHandlers.print())
@@ -88,7 +84,8 @@ class UsuarioControllerIT {
                 .andExpect(MockMvcResultMatchers.header().exists("Location"))
                 .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.nome").value("João da Silva"))
-                .andExpect(jsonPath("$.email").value("joao@email.com"));
+                .andExpect(jsonPath("$.email").value("joao@email.com"))
+                .andExpect(jsonPath("$.ativo").value(true));
 
         final var usuarios = usuarioRepository.listarTodos();
         assertEquals(1, usuarios.size(), "Deveria haver exatamente um usuário no repositório");
@@ -98,11 +95,8 @@ class UsuarioControllerIT {
     @Transactional
     @DisplayName("Deve listar todos os usuários")
     void deveListarUsuarios() throws Exception {
-        Usuario usuario1 = new Usuario("João da Silva", "joao@email.com", "senha123");
-        usuario1 = usuarioRepository.salvar(usuario1);
-
-        Usuario usuario2 = new Usuario("Maria Souza", "maria@email.com", "senha456");
-        usuario2 = usuarioRepository.salvar(usuario2);
+        usuarioRepository.salvar(new Usuario("João da Silva", "joao@email.com", "senha123"));
+        usuarioRepository.salvar(new Usuario("Maria Souza", "maria@email.com", "senha456"));
 
         mockMvc.perform(get("/usuarios")
                 .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
@@ -156,39 +150,23 @@ class UsuarioControllerIT {
         assertEquals(0, usuarios.size(), "Não deveria haver usuários no repositório após deleção");
     }
 
-    @Test
+    @ParameterizedTest
+    @CsvSource({
+        "João da Silva, email_sem_arroba, Senha@123",
+        "João da Silva, joao@email.com, 123",
+        "'', joao@email.com, Senha@123"
+    })
     @Transactional
-    @DisplayName("Deve retornar erro ao criar usuário com email inválido")
-    void deveCriarUsuarioComEmailEmFormatoEstranho() throws Exception {
+    @DisplayName("Deve retornar erro ao criar usuário com dados inválidos")
+    void deveRetornarErroAoCriarUsuarioComDadosInvalidos(String nome, String email, String senha) throws Exception {
         String usuarioRequest = """
             {
-                "nome": "João da Silva",
-                "email": "email_sem_arroba",
-                "senha": "Senha@123",
+                "nome": "%s",
+                "email": "%s",
+                "senha": "%s",
                 "perfis": [%d]
             }
-            """.formatted(perfilAdmin.getId());
-
-        mockMvc.perform(post("/usuarios/criar")
-                .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN")))
-                .contentType(APPLICATION_JSON)
-                .content(usuarioRequest))
-                .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isBadRequest());
-    }
-
-    @Test
-    @Transactional
-    @DisplayName("Deve retornar erro ao criar usuário com senha fraca")
-    void deveCriarUsuarioComSenhaFraca() throws Exception {
-        String usuarioRequest = """
-            {
-                "nome": "João da Silva",
-                "email": "joao@email.com",
-                "senha": "123",
-                "perfis": [%d]
-            }
-            """.formatted(perfilAdmin.getId());
+            """.formatted(nome, email, senha, perfilAdmin.getId());
 
         mockMvc.perform(post("/usuarios/criar")
                 .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN")))
@@ -275,26 +253,6 @@ class UsuarioControllerIT {
     }
 
     @Test
-    @DisplayName("Deve retornar erro ao criar usuário com campos vazios")
-    void deveRetornarErroAoCriarUsuarioComCamposVazios() throws Exception {
-        String usuarioRequest = """
-            {
-                "nome": "",
-                "email": "joao@email.com",
-                "senha": "Senha@123",
-                "perfis": [%d]
-            }
-            """.formatted(perfilAdmin.getId());
-
-        mockMvc.perform(post("/usuarios/criar")
-                .with(SecurityMockMvcRequestPostProcessors.jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN")))
-                .contentType(APPLICATION_JSON)
-                .content(usuarioRequest))
-                .andDo(MockMvcResultHandlers.print())
-                .andExpect(status().isBadRequest());
-    }
-
-    @Test
     @DisplayName("Deve retornar erro ao criar usuário sem perfis")
     void deveRetornarErroAoCriarUsuarioSemPerfis() throws Exception {
         String usuarioRequest = """
@@ -319,7 +277,7 @@ class UsuarioControllerIT {
     @DisplayName("Deve retornar conflito ao atualizar usuário com email duplicado")
     void deveAtualizarUsuarioComEmailDuplicado() throws Exception {
         Usuario usuario1 = new Usuario("João da Silva", "joao@email.com", "senha123");
-        usuario1 = usuarioRepository.salvar(usuario1);
+        usuarioRepository.salvar(usuario1);
 
         Usuario usuario2 = new Usuario("Maria Souza", "maria@email.com", "senha456");
         usuario2 = usuarioRepository.salvar(usuario2);

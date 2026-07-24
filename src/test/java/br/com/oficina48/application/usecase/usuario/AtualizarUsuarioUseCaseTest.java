@@ -49,7 +49,9 @@ class AtualizarUsuarioUseCaseTest {
         when(buscarUsuario.executar(1L)).thenReturn(new Usuario(1L, "A", "a@a.com", "1", true, null));
         when(repository.buscarPorEmail("x@a.com")).thenReturn(Optional.of(new Usuario(2L, "B", "x@a.com", "1", true, null)));
 
-        assertThrows(EntityAlreadyExistsException.class, () -> useCase.executar(1L, new Usuario("Novo", "x@a.com", "1"), Set.of(1L)));
+        Usuario usuario = new Usuario("Novo", "x@a.com", "1");
+        Set<Long> perfis = Set.of(1L);
+        assertThrows(EntityAlreadyExistsException.class, () -> useCase.executar(1L, usuario, perfis));
     }
 
     @Test
@@ -62,6 +64,8 @@ class AtualizarUsuarioUseCaseTest {
         when(buscarUsuario.executar(1L)).thenReturn(new Usuario(1L, "A", "a@a.com", "1", true, null));
         when(repository.buscarPorEmail("x@a.com")).thenReturn(Optional.empty());
 
-        assertThrows(BusinessException.class, () -> useCase.executar(1L, new Usuario("Novo", "x@a.com", "1"), Set.of()));
+        Usuario usuario = new Usuario("Novo", "x@a.com", "1");
+        Set<Long> perfisVazios = Set.of();
+        assertThrows(BusinessException.class, () -> useCase.executar(1L, usuario, perfisVazios));
     }
 }

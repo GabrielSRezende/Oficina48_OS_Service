@@ -15,7 +15,6 @@ import br.com.oficina48.application.usecase.ordemservico.FinalizarOrdemServicoUs
 import br.com.oficina48.application.usecase.ordemservico.IniciarDiagnosticoOrdemServicoUseCase;
 import br.com.oficina48.application.usecase.ordemservico.ListarOrdensServicoAtivasOrdenadasUseCase;
 import br.com.oficina48.application.usecase.ordemservico.ListarOrdensServicoUseCase;
-import br.com.oficina48.application.usecase.ordemservico.RecusarOrcamentoOrdemServicoUseCase;
 import br.com.oficina48.domain.enums.StatusOrdemServico;
 import br.com.oficina48.domain.model.OrdemServico;
 import br.com.oficina48.domain.model.Veiculo;
@@ -50,11 +49,10 @@ class OrdemServicoControllerTest {
         BuscarOrdemServicoClienteUseCase buscarCliente = mock(BuscarOrdemServicoClienteUseCase.class);
         DeletarOrdemServicoUseCase deletar = mock(DeletarOrdemServicoUseCase.class);
         ConsultarStatusOrdemServicoUseCase consultarStatus = mock(ConsultarStatusOrdemServicoUseCase.class);
-        RecusarOrcamentoOrdemServicoUseCase recusar = mock(RecusarOrcamentoOrdemServicoUseCase.class);
         ListarOrdensServicoAtivasOrdenadasUseCase listarAtivas = mock(ListarOrdensServicoAtivasOrdenadasUseCase.class);
         OrdemServicoController controller = new OrdemServicoController(
                 mapper, criar, listar, buscarPorId, editar, iniciar, aguardar, finalizar,
-                buscarTodas, buscarCliente, deletar, consultarStatus, recusar, listarAtivas
+                buscarTodas, buscarCliente, deletar, consultarStatus, listarAtivas
         );
         MockHttpServletRequest request = new MockHttpServletRequest();
         request.setRequestURI("/ordens-servico");

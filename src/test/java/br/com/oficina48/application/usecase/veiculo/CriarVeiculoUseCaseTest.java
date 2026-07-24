@@ -32,8 +32,9 @@ class CriarVeiculoUseCaseTest {
     void deveLancarQuandoPlacaInvalida() {
         VeiculoRepository repository = mock(VeiculoRepository.class);
         CriarVeiculoUseCase useCase = new CriarVeiculoUseCase(repository);
+        Veiculo veiculoInvalido = novoVeiculo("INV");
 
-        assertThrows(InvalidFieldException.class, () -> useCase.executar(novoVeiculo("INV")));
+        assertThrows(InvalidFieldException.class, () -> useCase.executar(veiculoInvalido));
     }
 
     @Test

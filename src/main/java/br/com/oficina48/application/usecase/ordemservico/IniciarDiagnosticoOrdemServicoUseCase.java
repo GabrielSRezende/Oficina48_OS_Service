@@ -10,9 +10,11 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.transaction.annotation.Transactional;
 
+import br.com.oficina48.infrastructure.util.DateUtils;
+
 import java.time.Duration;
 import java.time.LocalDateTime;
-import java.util.UUID;
+import java.time.ZonedDateTime;
 
 public class IniciarDiagnosticoOrdemServicoUseCase {
 
@@ -44,7 +46,7 @@ public class IniciarDiagnosticoOrdemServicoUseCase {
         try {
             sqsProducer.enviarDiagnosticoSolicitado(new DiagnosticoSolicitadoEvent(
                     os.getSagaId(),
-                    LocalDateTime.now(),
+                    LocalDateTime.now(DateUtils.DEFAULT_ZONE_ID),
                     os.getId(),
                     os.getVeiculo().getId(),
                     os.getVeiculo().getPlaca(),
@@ -55,7 +57,7 @@ public class IniciarDiagnosticoOrdemServicoUseCase {
             throw ex;
         }
 
-        long duracaoMs = Duration.between(entradaNoStatus, LocalDateTime.now()).toMillis();
+        long duracaoMs = Duration.between(entradaNoStatus.atZone(DateUtils.DEFAULT_ZONE_ID), ZonedDateTime.now(DateUtils.DEFAULT_ZONE_ID)).toMillis();
 
         MDC.put("ordemId", String.valueOf(os.getId()));
         MDC.put("sagaId", os.getSagaId());

@@ -28,9 +28,9 @@ public class OrdemServicoController {
     private final BuscarOrdemServicoClienteUseCase buscarOrdemServicoClienteUseCase;
     private final DeletarOrdemServicoUseCase deletarOrdemServicoUseCase;
     private final ConsultarStatusOrdemServicoUseCase consultarStatusOrdemServicoUseCase;
-    private final RecusarOrcamentoOrdemServicoUseCase recusarOrcamentoOrdemServicoUseCase;
     private final ListarOrdensServicoAtivasOrdenadasUseCase listarOrdensServicoAtivasOrdenadasUseCase;
 
+    @SuppressWarnings("java:S107")
     public OrdemServicoController(OrdemServicoMapper mapper, CriarOrdemServicoUseCase criarOrdemServicoUseCase,
             ListarOrdensServicoUseCase listarOrdensServicoUseCase,
             BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase,
@@ -42,7 +42,6 @@ public class OrdemServicoController {
             BuscarOrdemServicoClienteUseCase buscarOrdemServicoClienteUseCase,
             DeletarOrdemServicoUseCase deletarOrdemServicoUseCase,
             ConsultarStatusOrdemServicoUseCase consultarStatusOrdemServicoUseCase,
-            RecusarOrcamentoOrdemServicoUseCase recusarOrcamentoOrdemServicoUseCase,
             ListarOrdensServicoAtivasOrdenadasUseCase listarOrdensServicoAtivasOrdenadasUseCase) {
         this.mapper = mapper;
         this.criarOrdemServicoUseCase = criarOrdemServicoUseCase;
@@ -56,7 +55,6 @@ public class OrdemServicoController {
         this.buscarOrdemServicoClienteUseCase = buscarOrdemServicoClienteUseCase;
         this.deletarOrdemServicoUseCase = deletarOrdemServicoUseCase;
         this.consultarStatusOrdemServicoUseCase = consultarStatusOrdemServicoUseCase;
-        this.recusarOrcamentoOrdemServicoUseCase = recusarOrcamentoOrdemServicoUseCase;
         this.listarOrdensServicoAtivasOrdenadasUseCase = listarOrdensServicoAtivasOrdenadasUseCase;
     }
 

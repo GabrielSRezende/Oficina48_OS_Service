@@ -4,6 +4,7 @@ import br.com.oficina48.infrastructure.exception.InvalidFieldException;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
+import java.time.Month;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -73,7 +74,7 @@ class ClienteTest {
     @Test
     void devePermitirSetarDataCadastroManual() {
         Cliente cliente = new Cliente();
-        LocalDateTime data = LocalDateTime.of(2025, 1, 1, 10, 0);
+        LocalDateTime data = LocalDateTime.of(2025, Month.JANUARY, 1, 10, 0);
 
         cliente.setDataCadastro(data);
 

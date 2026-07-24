@@ -8,12 +8,15 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.transaction.annotation.Transactional;
 
+import br.com.oficina48.infrastructure.util.DateUtils;
+
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.ZonedDateTime;
 
 public class AguardarAprovacaoOrdemServicoUseCase {
 
-    private static final Logger log = LoggerFactory.getLogger(FinalizarOrdemServicoUseCase.class);
+    private static final Logger log = LoggerFactory.getLogger(AguardarAprovacaoOrdemServicoUseCase.class);
 
     private final BuscarOrdemServicoPorIdUseCase buscarOrdemServicoPorIdUseCase;
     private final OrdemServicoRepository repository;
@@ -33,7 +36,7 @@ public class AguardarAprovacaoOrdemServicoUseCase {
         os.aguardarAprovacao();
         repository.salvar(os);
 
-        long duracaoMs = Duration.between(entradaNoStatus, LocalDateTime.now()).toMillis();
+        long duracaoMs = Duration.between(entradaNoStatus.atZone(DateUtils.DEFAULT_ZONE_ID), ZonedDateTime.now(DateUtils.DEFAULT_ZONE_ID)).toMillis();
 
         MDC.put("ordemId", String.valueOf(os.getId()));
         MDC.put("statusAnterior", statusAnterior.name());

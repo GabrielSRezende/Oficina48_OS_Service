@@ -10,13 +10,13 @@ public enum Combustivel {
     GNV("Gás Natural Veícular"),
     OUTROS("Outros");
 
-    private final String combustivel;
+    private final String descricao;
 
-    Combustivel(String combustivel) {
-        this.combustivel = combustivel;
+    Combustivel(String descricao) {
+        this.descricao = descricao;
     }
 
     public String getDescricao() {
-        return combustivel;
+        return descricao;
     }
 }

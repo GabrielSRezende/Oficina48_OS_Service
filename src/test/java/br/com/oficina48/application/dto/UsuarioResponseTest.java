@@ -1,11 +1,7 @@
 package br.com.oficina48.application.dto;
 
-import br.com.oficina48.domain.model.Perfil;
-import org.assertj.core.api.AbstractCollectionAssert;
-import org.assertj.core.api.ObjectAssert;
 import org.junit.jupiter.api.Test;
 
-import java.util.Collection;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
