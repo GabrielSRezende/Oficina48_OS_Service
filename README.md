@@ -4,7 +4,7 @@ Microsserviço responsável pelo núcleo de **Ordens de Serviço (OS)**, **clien
 
 Desenvolvido como parte do **Tech Challenge – Pós Tech FIAP**, a aplicação evoluiu de uma base funcional para um sistema cloud-native com práticas modernas de DevOps, IaC e orquestração de containers.
 
-> 🎬 **Demo:** [Assista no YouTube](https://www.youtube.com/watch?v=uH5_89PTvoM)
+> 🎬 **Demo:** [Assista no YouTube]([https://www.youtube.com/watch?v=uH5_89PTvoM](https://www.youtube.com/watch?v=IomfIlgQJkM&t=80s))
 
 ---
 
@@ -202,26 +202,6 @@ Developer Push → GitHub Actions
 
 ---
 
-## 🔐 Autenticação e Controle de Acesso
-
-A API utiliza autenticação baseada em **JWT**. O token é gerado pela **Lambda de autenticação** (`Oficina48_Lambda`) e validado via **API Gateway Lambda Authorizer**.
-
-### Credenciais de acesso (ambiente local/desenvolvimento)
-
-| Perfil | Login | Senha |
-|---|---|---|
-| Administrador | `admin@oficina48.com` | `123456` |
-| Cliente | `joao@oficina48.com` | `123456` |
-
-### Endpoints por perfil
-
-| Perfil | Acesso |
-|---|---|
-| **Administrador** | Acesso completo a todos os endpoints |
-| **Cliente** | Consulta de OS por ID e listagem das próprias OSs |
-
----
-
 ## 📊 Análise de Qualidade e Cobertura (SonarQube)
 
 ### Métricas de Cobertura e Qualidade
@@ -235,7 +215,7 @@ A API utiliza autenticação baseada em **JWT**. O token é gerado pela **Lambda
 A collection do Postman está disponível na raiz do projeto:
 
 ```
-Oficina.postman_collection.json
+/Postman/Oficina48_OS_Service.postman_collection.json
 ```
 
 **Variáveis configuradas na collection:**
