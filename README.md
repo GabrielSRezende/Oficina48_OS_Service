@@ -4,7 +4,33 @@ Microsserviço responsável pelo núcleo de **Ordens de Serviço (OS)**, **clien
 
 Desenvolvido como parte do **Tech Challenge – Pós Tech FIAP**, a aplicação evoluiu de uma base funcional para um sistema cloud-native com práticas modernas de DevOps, IaC e orquestração de containers.
 
+---
+
 > 🎬 **Demo:** [Assista no YouTube]([https://www.youtube.com/watch?v=uH5_89PTvoM](https://www.youtube.com/watch?v=IomfIlgQJkM&t=80s))
+
+## 🐳 Rodando localmente
+
+Este serviço faz parte do ecossistema **Oficina48**, composto por múltiplos microsserviços (OS Service, Billing Service, Execution Service) que se comunicam via SQS (LocalStack) e compartilham a mesma infraestrutura de containers.
+
+Para rodar este serviço **junto com os demais**, utilize o `docker-compose.yml` centralizado no repositório [`Oficina48_InfraKubernetes`](../Oficina48_InfraKubernetes):
+
+```bash
+cd ../Oficina48_InfraKubernetes
+docker compose up --build
+```
+
+> ⚠️ **Não existe um `docker-compose.yml` de execução isolada neste repositório.** O compose do `Oficina48_InfraKubernetes` espera que este repositório esteja clonado como uma pasta irmã (`../Oficina48_OS_Service`, `../Oficina48_Billing_Service`, `../Oficina48_Execution_Service`), pois o `build.context` de cada serviço referencia esse caminho relativo.
+
+**Estrutura de pastas esperada:**
+```
+Projetos/
+├── Oficina48_InfraKubernetes/   ← contém o docker-compose.yml
+├── Oficina48_OS_Service/
+├── Oficina48_Billing_Service/
+└── Oficina48_Execution_Service/
+```
+
+Após subir, este serviço estará disponível em `http://localhost:<PORTA>`.
 
 ---
 
